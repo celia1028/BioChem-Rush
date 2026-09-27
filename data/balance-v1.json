@@ -1,0 +1,37 @@
+{
+  "version": "0.1",
+  "days_per_round": 7,
+  "modules_per_day": 4,
+  "questions_per_module": 5,
+  "schedule_cost_policy": "reserve_all_before_start",
+  "initial_resources": {
+    "ATP": 60, "葡萄糖": 2, "脂肪酸": 2, "氨基酸": 0,
+    "核苷酸": 0, "维生素": 0, "糖代谢酶系": 1, "脂代谢酶系": 1
+  },
+  "modules": {
+    "1A": {"name": "糖", "cost": {"ATP": 6}, "reward": {"葡萄糖": 1}},
+    "1B": {"name": "脂肪", "cost": {"ATP": 42}, "reward": {"脂肪酸": 1}},
+    "1C": {"name": "蛋白质、蛋白质降解与氨基酸代谢", "cost": {"ATP": 4}, "reward": {"氨基酸": 1}},
+    "1D": {"name": "核酸、核酸降解和核苷酸代谢", "cost": {"ATP": 8}, "reward": {"核苷酸": 2}},
+    "2A": {"name": "糖代谢", "cost": {"葡萄糖": 1, "ATP": 2, "糖代谢酶系": 1}, "reward": {"ATP": 34}},
+    "2B": {"name": "脂代谢", "cost": {"脂肪酸": 1, "ATP": 2, "脂代谢酶系": 1}, "reward": {"ATP": 108}},
+    "2C": {"name": "维生素", "cost": {"ATP": 20}, "reward": {"维生素": 4}},
+    "2D": {"name": "酶、代谢调控和现代生物技术", "cost": {"ATP": 30}, "reward": {"糖代谢酶系": 3, "脂代谢酶系": 1}}
+  },
+  "trial": {
+    "cost": {"ATP": 20, "葡萄糖": 2, "脂肪酸": 2, "氨基酸": 2, "核苷酸": 4, "维生素": 4},
+    "questions": 20,
+    "pass_correct_answers": 15,
+    "failure_refund_percent": 50,
+    "success_yeast_reward": 1
+  },
+  "example_schedule": [
+    ["2B", "1B", "1C", "1D"],
+    ["2D", "2A", "1A", "2C"],
+    ["2B", "1B", "1C", "1D"],
+    ["2D", "2A", "1A", "2C"],
+    ["2A", "1A", "1B", "1C"],
+    ["2A", "1A", "1B", "1D"],
+    ["2A", "1A", "1A", "1A"]
+  ]
+}

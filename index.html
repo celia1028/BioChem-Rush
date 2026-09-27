@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101413">
+  <title>BioChem Rush · 酵母的一天</title>
+  <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game" aria-label="BioChem Rush 游戏主页">
+    <div class="diagonal" aria-hidden="true"></div>
+    <header class="day-panel outlined" aria-label="距离试炼还有 7 天" title="距离试炼的剩余天数"><span>DAY</span><strong id="day">07</strong></header>
+    <nav class="side-actions" aria-label="快捷功能">
+      <button class="side-button outlined" data-mark="c" aria-label="错题本" title="错题本"><span class="side-symbol" aria-hidden="true">c</span><span class="side-label">错题本</span></button>
+      <button class="side-button outlined" data-mark="b" aria-label="背包（尚未开放）" title="背包 · 尚未开放" disabled><span class="side-symbol" aria-hidden="true">b</span><span class="side-label">背包</span></button>
+      <button class="side-button outlined" data-mark="j" aria-label="图鉴（尚未开放）" title="图鉴 · 尚未开放" disabled><span class="side-symbol" aria-hidden="true">j</span><span class="side-label">图鉴</span></button>
+    </nav>
+    <section class="yeast-area" aria-label="我的酵母">
+      <img class="yeast" src="assets/yeast.svg" alt="头顶小芽的酵母" width="240" height="290">
+    </section>
+    <section class="status-area" aria-label="酵母状态">
+      <div class="status-bar" aria-label="可用 ATP，已扣除日程预留"><span class="status-emblem outlined">ATP</span><div class="status-track outlined"><span id="status-value" data-resource="ATP">—</span></div></div>
+      <dl class="secondary-resources outlined">
+        <div><dt title="维生素">w</dt><dd><span>维生素</span><strong data-resource="维生素">—</strong></dd></div>
+        <div><dt title="糖代谢酶系">e₁</dt><dd><span>糖代谢酶系</span><strong data-resource="糖代谢酶系">—</strong></dd></div>
+        <div><dt title="脂代谢酶系">e₂</dt><dd><span>脂代谢酶系</span><strong data-resource="脂代谢酶系">—</strong></dd></div>
+      </dl>
+    </section>
+    <section class="main-resources outlined" aria-label="可用材料，已扣除日程预留">
+      <div><span title="t">葡萄糖</span><strong data-resource="葡萄糖">—</strong></div><div><span title="z">脂肪酸</span><strong data-resource="脂肪酸">—</strong></div>
+      <div><span title="a">氨基酸</span><strong data-resource="氨基酸">—</strong></div><div><span title="h">核苷酸</span><strong data-resource="核苷酸">—</strong></div>
+    </section>
+    <section class="counter outlined" aria-label="今日模块记录">
+      <div class="counter-heading"><span>今日模块 · 按顺序进行</span><span id="selection-count">0 / 4</span></div>
+      <ol class="module-records" aria-label="按选择顺序记录的四个模块">
+        <li aria-label="第 1 格，尚未选择"></li><li aria-label="第 2 格，尚未选择"></li><li aria-label="第 3 格，尚未选择"></li><li aria-label="第 4 格，尚未选择"></li>
+      </ol>
+    </section>
+    <p class="schedule-hint" id="schedule-hint" role="status">选择 4 个模块，安排今天的学习。</p>
+    <section class="module-panel outlined" aria-label="学习模块">
+      <div class="module-tabs" role="tablist" aria-label="模块分组">
+        <button role="tab" aria-selected="true" id="group-1" aria-controls="module-grid">1 · 基础物质</button>
+        <button role="tab" aria-selected="false" id="group-2" aria-controls="module-grid" tabindex="-1">2 · 代谢与调控</button>
+      </div>
+      <div class="module-grid" id="module-grid" role="tabpanel" aria-labelledby="group-1">
+        <button class="module" data-letter="A"><span class="module-letter">A</span><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="B"><span class="module-letter">B</span><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="C"><span class="module-letter">C</span><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="D"><span class="module-letter">D</span><span class="module-name"></span><span class="module-cost"></span></button>
+      </div>
+    </section>
+    <footer class="bottom-actions"><button class="outlined" id="reset-schedule" data-mark="bottom-left" disabled>重置模块</button><button class="outlined primary-action" id="start-schedule" data-mark="bottom-right" disabled>开始日程</button></footer>
+    <aside class="right-rail" aria-label="酵母数量与等级">
+      <span class="thermometer-title">酵母</span>
+      <div class="thermometer" role="meter" aria-label="酵母数量" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-valuetext="1 只酵母，等级 1">
+        <div class="rail-track outlined"><div class="thermometer-fill"></div></div>
+        <div class="thermometer-ticks" aria-hidden="true"><span>10</span><span>7</span><span>4</span><span>1</span></div>
+      </div>
+      <div class="thermometer-bulb outlined"><strong id="yeast-count">1</strong></div>
+      <span class="level-label" id="level-label">Lv.1</span>
+    </aside>
+  </main>
+  <section class="study-page" id="study-page" aria-labelledby="study-title" hidden>
+    <header class="study-header"><button class="outlined" id="back-to-schedule">← 返回日程</button><span>DAY <strong id="study-day">07</strong></span></header>
+    <p class="eyebrow">TODAY'S SCHEDULE</p>
+    <h1 id="study-title" tabindex="-1">今天的学习日程</h1>
+    <p class="study-subtitle">4 个模块 · 每个模块 5 题 · 共 20 题</p>
+    <ol class="study-modules" id="study-modules"></ol>
+    <section class="question-placeholder outlined" aria-labelledby="question-placeholder-title">
+      <span class="empty-symbol" aria-hidden="true">?</span>
+      <h2 id="question-placeholder-title">题库准备中</h2>
+      <p>今天的模块已经排好。题库接入后，会在这里按顺序开始答题。</p>
+      <p>当前物资仅作日程预留，返回主页重置即可恢复可用数量。</p>
+    </section>
+  </section>
+  <p class="page-caption">BIOCHEM RUSH <span>·</span> 一只酵母的生化之旅</p>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
+  <script src="data/balance-v1.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
