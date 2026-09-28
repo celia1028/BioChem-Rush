@@ -7,6 +7,7 @@
   <title>BioChem Rush · 酵母的一天</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="quiz.css">
 </head>
 <body>
   <main class="game" aria-label="BioChem Rush 游戏主页">
@@ -62,22 +63,34 @@
       <span class="level-label" id="level-label">Lv.1</span>
     </aside>
   </main>
-  <section class="study-page" id="study-page" aria-labelledby="study-title" hidden>
-    <header class="study-header"><button class="outlined" id="back-to-schedule">← 返回日程</button><span>DAY <strong id="study-day">07</strong></span></header>
-    <p class="eyebrow">TODAY'S SCHEDULE</p>
-    <h1 id="study-title" tabindex="-1">今天的学习日程</h1>
-    <p class="study-subtitle">4 个模块 · 每个模块 5 题 · 共 20 题</p>
-    <ol class="study-modules" id="study-modules"></ol>
-    <section class="question-placeholder outlined" aria-labelledby="question-placeholder-title">
-      <span class="empty-symbol" aria-hidden="true">?</span>
-      <h2 id="question-placeholder-title">题库准备中</h2>
-      <p>今天的模块已经排好。题库接入后，会在这里按顺序开始答题。</p>
-      <p>当前物资仅作日程预留，返回主页重置即可恢复可用数量。</p>
+  <section class="quiz-page" id="study-page" aria-label="答题页面" hidden>
+    <aside class="quiz-sidebar" aria-label="酵母与答题记录">
+      <div class="quiz-portrait outlined"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
+      <div class="quiz-counter outlined" aria-label="当天答对题数"><span aria-hidden="true">✓</span><strong id="correct-count">0</strong></div>
+      <div class="quiz-counter outlined" aria-label="当天答错题数"><span aria-hidden="true">×</span><strong id="incorrect-count">0</strong></div>
+      <p class="quiz-day">DAY <strong id="study-day">07</strong></p>
+    </aside>
+    <header class="quiz-progress-area" aria-label="今日模块">
+      <div class="quiz-progress-rail" aria-hidden="true"><span id="quiz-progress-fill"></span></div>
+      <ol class="quiz-progress-nodes" id="study-modules"></ol>
+    </header>
+    <section class="quiz-question-panel outlined" aria-labelledby="study-title">
+      <div class="quiz-question-meta"><span id="quiz-module-label">今日学习</span><span id="quiz-question-count">20 题</span></div>
+      <div class="quiz-content" id="quiz-content">
+        <p class="placeholder-badge">口算占位题 · 用于流程测试</p>
+        <h1 id="study-title" tabindex="-1"></h1>
+        <fieldset class="quiz-options" id="quiz-options"><legend class="sr-only">选择答案</legend></fieldset>
+        <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+      </div>
+      <footer class="quiz-question-footer"><button class="outlined quiz-action" id="submit-answer" disabled>提交</button><button class="outlined quiz-action" id="next-question" disabled>下一题</button></footer>
     </section>
   </section>
   <p class="page-caption">BIOCHEM RUSH <span>·</span> 一只酵母的生化之旅</p>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
   <script src="data/balance-v1.js" defer></script>
+  <script src="data/placeholder-questions.js" defer></script>
+  <script src="quiz-engine.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="quiz-page.js" defer></script>
 </body>
 </html>
