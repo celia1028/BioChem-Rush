@@ -1,4 +1,4 @@
-/* Assemble one 20-question day without repeating a question ID. */
+/* Assemble a schedule from its subject banks without repeating a question ID. */
 (function (root) {
   "use strict";
   function shuffled(items, random = Math.random) {
@@ -9,19 +9,28 @@
     }
     return result;
   }
-  function forSchedule(modules, perModule, official, placeholders, random = Math.random) {
+  function forSchedule(modules, perModule, banks, scheduleSubjects, random = Math.random) {
     const used = new Set();
-    const realPool = shuffled(official, random);
-    const testPool = shuffled(placeholders, random);
     const result = [];
     for (const code of modules) {
-      const pool = code === '1A' ? realPool : testPool;
-      const available = pool.filter(question => !used.has(question.id));
-      if (available.length < perModule) throw new Error(`Not enough unique questions for ${code}`);
-      for (const question of available.slice(0, perModule)) {
-        used.add(question.id);
-        result.push(question);
+      const subjects = scheduleSubjects[code];
+      if (!subjects?.length || !Number.isInteger(perModule) || perModule < subjects.length) {
+        throw new Error(`Invalid question schedule for ${code}`);
       }
+      // Combined modules always include both subjects; shuffle which gets the extra question.
+      const priority = shuffled(subjects, random);
+      const block = [];
+      for (let index = 0; index < priority.length; index++) {
+        const subject = priority[index];
+        const count = Math.floor(perModule / subjects.length) + (index < perModule % subjects.length ? 1 : 0);
+        const available = shuffled(banks[subject] || [], random).filter(question => !used.has(question.id));
+        if (available.length < count) throw new Error(`Not enough unique questions for ${code} / ${subject}`);
+        for (const question of available.slice(0, count)) {
+          used.add(question.id);
+          block.push(question);
+        }
+      }
+      result.push(...shuffled(block, random));
     }
     return result;
   }

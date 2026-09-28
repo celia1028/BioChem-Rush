@@ -5,7 +5,7 @@ let wrongbook = [];
 let wrongbookSaved = true;
 try {
   const saved = JSON.parse(localStorage.getItem(wrongbookKey) || "[]");
-  if (Array.isArray(saved)) wrongbook = WrongbookData.dedupe(saved.filter(entry => entry && typeof entry.prompt === "string" && Array.isArray(entry.options) && Array.isArray(entry.answers) && Array.isArray(entry.selected)));
+  if (Array.isArray(saved)) wrongbook = WrongbookData.dedupe(saved.filter(entry => entry && !entry.placeholder && !String(entry.id || "").startsWith("arithmetic-") && typeof entry.prompt === "string" && Array.isArray(entry.options) && Array.isArray(entry.answers) && Array.isArray(entry.selected)));
 } catch { wrongbookSaved = false; }
 
 function saveWrongbook() {
@@ -19,7 +19,7 @@ function startQuiz() {
   const costs = reservedResources();
   if (Object.entries(costs).some(([name, amount]) => amount > state.resources[name])) return;
   // Construct first, then charge once. Selection is only a reservation until now.
-  const questions = QuestionBank.forSchedule(state.selected, balance.questions_per_module, window.BIOCHEM_SUGAR_QUESTIONS, window.BIOCHEM_QUESTIONS);
+  const questions = QuestionBank.forSchedule(state.selected, balance.questions_per_module, window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects);
   const session = QuizEngine.create(questions, state.selected, balance.questions_per_module);
   session.mode = "daily";
   session.day = state.dayRemaining;
@@ -58,11 +58,17 @@ function renderQuestion() {
   document.querySelector("#quiz-module-label").textContent = `${session.modules[moduleIndex]} · ${shortNames[session.modules[moduleIndex]]} · ${question.type === "single" ? "单选题" : "多选题"}`;
   document.querySelector("#quiz-question-count").textContent = `${session.index + 1} / ${session.questions.length}`;
   document.querySelector("#study-title").textContent = question.prompt;
-  document.querySelector(".placeholder-badge").hidden = !question.placeholder;
-  const image = document.querySelector("#study-question-image");
-  image.hidden = !question.image;
-  if (question.image) image.src = question.image;
-  else image.removeAttribute("src");
+  const images = question.images || (question.image ? [question.image] : []);
+  const imageGroup = document.querySelector("#study-question-images");
+  imageGroup.replaceChildren();
+  images.forEach((source, index) => {
+    const image = document.createElement("img");
+    image.className = "question-image";
+    image.src = source;
+    image.alt = images.length > 1 ? `题目配图 ${index + 1}` : "题目配图";
+    imageGroup.append(image);
+  });
+  imageGroup.hidden = !images.length;
   const fieldset = document.querySelector("#quiz-options");
   fieldset.replaceChildren();
   const legend = document.createElement("legend");

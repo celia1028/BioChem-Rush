@@ -77,13 +77,20 @@ function showBookQuestion(entry) {
   document.querySelector("#book-list-view").hidden = true;
   document.querySelector("#book-detail-view").hidden = false;
   document.querySelector("#book-back-list").hidden = false;
-  document.querySelector("#book-detail-meta").textContent = `${entry.subject} · ${entry.type === "multiple" ? "多选题" : "单选题"}${entry.id ? ` · ${entry.id}` : ""}${entry.placeholder ? " · 口算占位题" : ""}`;
+  document.querySelector("#book-detail-meta").textContent = `${entry.subject} · ${entry.type === "multiple" ? "多选题" : "单选题"}${entry.id ? ` · ${entry.id}` : ""}`;
   const title = document.querySelector("#book-question-title");
   title.textContent = entry.prompt;
-  const image = document.querySelector("#book-question-image");
-  image.hidden = !entry.image;
-  if (entry.image) image.src = entry.image;
-  else image.removeAttribute("src");
+  const images = entry.images || (entry.image ? [entry.image] : []);
+  const imageGroup = document.querySelector("#book-question-images");
+  imageGroup.replaceChildren();
+  images.forEach((source, index) => {
+    const image = document.createElement("img");
+    image.className = "book-question-image";
+    image.src = source;
+    image.alt = images.length > 1 ? `题目配图 ${index + 1}` : "题目配图";
+    imageGroup.append(image);
+  });
+  imageGroup.hidden = !images.length;
   const options = document.querySelector("#book-detail-options");
   options.replaceChildren();
   entry.options.forEach((text, index) => {
@@ -103,9 +110,7 @@ function showBookQuestion(entry) {
   });
   const letters = values => values.map(index => String.fromCharCode(65 + index)).join("、") || "未作答";
   document.querySelector("#book-answer-summary").textContent = `你的答案：${letters(entry.selected)}　正确答案：${letters(entry.answers)}`;
-  // Older saved placeholders can reuse the current bank's explanation by id.
-  const source = entry.placeholder ? window.BIOCHEM_QUESTIONS.find(question => question.id === entry.id) : null;
-  document.querySelector("#book-explanation").textContent = entry.explanation || source?.explanation || "这道题暂未提供解析。";
+  document.querySelector("#book-explanation").textContent = entry.explanation || "这道题暂未提供解析。";
   document.querySelector("#book-detail-question").scrollTop = 0;
   document.querySelector("#book-analysis").scrollTop = 0;
   title.focus({ preventScroll: true });

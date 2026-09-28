@@ -1,0 +1,1628 @@
+[
+  {
+    "id": "nucleic-acid-001",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "核酸的基本结构单位是核苷。",
+      "引起核酸变性的因素包括加热（高温）、极端 pH 和有机溶剂等。",
+      "DNA 双螺旋中存在 4 种不同的标准碱基对，T 总是与 A 配对，C 总是与 G 配对。",
+      "核酸的主要组成成分是碱基、五碳糖（核糖或脱氧核糖）和磷酸。"
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "explanation": "A 项：核酸的基本结构单位是核苷酸。C 项：DNA 双螺旋中的标准碱基对有 2 种，即 A—T 和 G—C。"
+  },
+  {
+    "id": "nucleic-acid-002",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列各项表述中，错误的是哪一项？（　）",
+    "options": [
+      "真核细胞中，DNA 主要位于细胞核中，RNA 主要位于细胞质中。",
+      "核酸分子中的糖苷键均为 α 型糖苷键，核苷与核苷之间通过 3′,5′-磷酸二酯键连接形成多聚体。",
+      "X 射线衍射分析表明，核苷中的碱基平面与糖环平面相互垂直。",
+      "核酸在 260 nm 附近有强吸收，是由于嘌呤碱基和嘧啶碱基中存在共轭双键。"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "B 项：核酸中的糖苷键为 β 型糖苷键。"
+  },
+  {
+    "id": "nucleic-acid-003",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "双链 DNA 中 G—C 对含量越高，Tₘ 越低。",
+      "双链 DNA 热变性后，或在 pH 2 以下、pH 12 以上时，OD₂₆₀ 增加；同样条件下，原题所述单链 DNA 的 OD₂₆₀ 不变。",
+      "DNA 样品的均一性越高，其熔解过程的温度范围越宽。",
+      "DNA 所处介质的离子强度越低，其熔解过程的温度范围越宽、熔解温度越低；因此 DNA 应保存在较高浓度的盐溶液中，原题所给浓度通常为 1 mol/L NaCl。"
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "explanation": "A 项：其他条件相同时，G—C 对含量越高，Tₘ 越高。C 项：DNA 样品越均一，熔解温度范围越窄。"
+  },
+  {
+    "id": "nucleic-acid-004",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列各项表述中，错误的是哪一项？（　）",
+    "options": [
+      "测定 DNA 一级结构的主要经典方法包括 Sanger 提出的双脱氧法，以及 Maxam 和 Gilbert 提出的化学断裂法。",
+      "硝酸纤维素膜可结合单链核酸，将 DNA 变性后转移到硝酸纤维素膜上再进行杂交，称为 Northern 印迹法。",
+      "核苷酸可被核苷酸酶水解为核苷和无机磷酸；核苷可被核苷磷酸化酶磷酸解为碱基和核糖-1-磷酸。",
+      "DNA 复性过程符合二级反应动力学，其 C₀t₁/₂ 与 DNA 的复杂程度成正比。"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "B 项：Northern 印迹法检测 RNA；检测 DNA 的对应方法为 Southern 印迹法。"
+  },
+  {
+    "id": "nucleic-acid-005",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "双链 DNA 的螺距为 3.4 nm、每圈约 10 个碱基对时，对应 B 型 DNA 的经典结构。",
+      "RNA 分子的双螺旋区及 RNA—DNA 杂交双链具有与 A 型 DNA 相似的结构，外形较粗短。",
+      "A. Rich 研究 d(CGCGCG) 寡聚体时发现的 Z 型 DNA 为右手螺旋，外形较细长。",
+      "常用二苯胺法测定 RNA 含量，用苔黑酚法测定 DNA 含量。"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "C 项：Z 型 DNA 为左手螺旋。D 项：二苯胺法测定 DNA，苔黑酚法测定 RNA。"
+  },
+  {
+    "id": "nucleic-acid-006",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列各项表述中，错误的是哪一项？（　）",
+    "options": [
+      "NAD⁺、FAD 和 CoA 都是腺苷酸的衍生物。",
+      "tRNA 的二级结构为三叶草形，由 4 个茎和 4 个环组成，反密码子位于反密码子环。",
+      "按原题记述，核酸最早于 1868 年由瑞士科学家米歇尔（F. Miescher）发现；他从外科绷带的脓细胞中分离细胞核，再获得含磷丰富的酸性化合物，称为核素（nuclein），原答案将其对应为核蛋白。",
+      "含酮基的嘧啶碱和嘌呤碱存在酮式与烯醇式互变异构，在生物体细胞内一般以烯醇式存在。"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "D 项：在生物体细胞内，这些碱基一般以酮式存在。"
+  },
+  {
+    "id": "nucleic-acid-007",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "cAMP 可由 ATP 经腺苷酸环化酶催化生成，并可被特异性磷酸二酯酶水解成 5′-AMP。",
+      "DNA 双螺旋结构的稳定主要依靠氢键、碱基堆积力和二硫键。",
+      "细胞内 DNA 双螺旋主要为 B 型，RNA 双螺旋及 DNA—RNA 杂交双螺旋主要为 A 型。",
+      "若双链 DNA 的一条链按 5′→3′ 方向写为 pCpTpGpGpApC，另一条链按 5′→3′ 方向应写为 pGpApCpCpTpG。"
+    ],
+    "answers": [
+      1,
+      3
+    ],
+    "explanation": "B 项：原答案为氢键、碱基堆积力和离子相互作用，不是二硫键。D 项：另一条链应为 pGpTpCpCpApG，两条链反向平行。"
+  },
+  {
+    "id": "nucleic-acid-008",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列各项表述中，错误的是哪一项？（　）",
+    "options": [
+      "细胞内 DNA 双螺旋主要为 A 型，RNA 双螺旋及 DNA—RNA 杂交双螺旋主要为 B 型。",
+      "若双链 DNA 的一条链按 5′→3′ 方向写为 pCpTpGpGpApC，另一条链按 5′→3′ 方向应写为 pGpTpCpCpApG。",
+      "tRNA 二级结构中的额外环（可变环）是 tRNA 分类的重要指标。",
+      "真核细胞 mRNA 的帽子结构可以防止 mRNA 被核酸酶降解，还与蛋白质合成的正确起始有关。"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "A 项：细胞内 DNA 双螺旋主要为 B 型，RNA 双螺旋和 DNA—RNA 杂交双螺旋主要为 A 型。"
+  },
+  {
+    "id": "nucleic-acid-009",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "脱氧核糖核苷中的糖环 3′ 位没有羟基。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "脱氧核糖核苷中的糖环 2′ 位没有羟基，3′ 位有羟基。"
+  },
+  {
+    "id": "nucleic-acid-010",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "开环 DNA 分子变性时会产生两个单链线状 DNA 分子。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原题所指一条链有缺口的开环 DNA，变性后形成一个单链线状 DNA 和一个单链环状 DNA。"
+  },
+  {
+    "id": "nucleic-acid-011",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "ATP 水解生成 ADP 与无机磷酸时的标准自由能变化（ΔG°′）是负值。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "该反应的标准自由能变化为负值。"
+  },
+  {
+    "id": "nucleic-acid-012",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "原核生物和真核生物的染色体均为 DNA 与组蛋白的复合体。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "不能将真核染色体的典型组蛋白包装方式概括到所有原核生物；原答案指出原核染色体 DNA 可与腐胺、精胺、亚精胺等结合。"
+  },
+  {
+    "id": "nucleic-acid-013",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "核酸的紫外吸收与溶液的 pH 无关。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "核酸的紫外吸收与溶液的 pH 有关。"
+  },
+  {
+    "id": "nucleic-acid-014",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "生物体内存在的游离核苷酸多为 5′-核苷酸。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "天然存在的游离核苷酸一般为 5′-核苷酸。"
+  },
+  {
+    "id": "nucleic-acid-015",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "用碱水解 RNA，可以得到 2′-与 3′-核苷酸的混合物。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "碱水解 RNA 时先形成 2′,3′-环核苷酸，再水解形成 2′-或 3′-核苷酸。"
+  },
+  {
+    "id": "nucleic-acid-016",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "Z 型 DNA 与 B 型 DNA 可以相互转变。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "在一定条件下，B 型 DNA 与 Z 型 DNA 可以发生构象转变。"
+  },
+  {
+    "id": "nucleic-acid-017",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "生物体内，天然存在的 DNA 分子多为负超螺旋。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "负超螺旋有利于 DNA 解链，便于复制、转录等过程。"
+  },
+  {
+    "id": "nucleic-acid-018",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "真核细胞染色体 DNA 结构特点之一是具有重复序列，高度重复序列一般位于着丝点附近，通常不转录。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "原答案以着丝点附近的高度重复序列为例进行判断。"
+  },
+  {
+    "id": "nucleic-acid-019",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "mRNA 是细胞内种类最多、含量最丰富的 RNA。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "mRNA 种类多，但细胞中含量最丰富的 RNA 为 rRNA。"
+  },
+  {
+    "id": "nucleic-acid-020",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "mRNA 是各种 RNA 中半衰期最长的一种。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案指出，在常见的 mRNA、tRNA、rRNA 中，mRNA 的半衰期通常较短。"
+  },
+  {
+    "id": "nucleic-acid-021",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "20 世纪 50 年代，Chargaff 等发现各种生物体 DNA 碱基组成既没有种属的特异性，也没有组织的特异性。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "DNA 碱基组成具有种属特异性，没有同一个体不同组织之间的组织特异性。"
+  },
+  {
+    "id": "nucleic-acid-022",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "各种 tRNA 的链长接近，大多数含有 76 个碱基对。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "应为大多数含有约 76 个核苷酸，而不是 76 个碱基对。"
+  },
+  {
+    "id": "nucleic-acid-023",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "对于提纯的 DNA 样品，测得 OD₂₆₀/OD₂₈₀ < 1.8，则说明样品中含有 RNA。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "该现象提示蛋白质残留；不能据此判断含有 RNA。"
+  },
+  {
+    "id": "nucleic-acid-024",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "核酸变性或降解时，出现减色效应。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "核酸变性或降解时，碱基堆积被破坏、碱基暴露，紫外吸收增加，称为增色效应。"
+  },
+  {
+    "id": "nucleic-acid-025",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "两个核酸样品 A 和 B，如果 A 的 OD₂₆₀/OD₂₈₀ 大于 B，那么 A 的纯度大于 B 的纯度。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "该比值不是越大越纯。原答案给出纯 DNA 的参考比值约为 1.8，纯 RNA 约为 2.0，判断时还须区分样品类型。"
+  },
+  {
+    "id": "nucleic-acid-026",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "在所有病毒中，迄今为止还没有发现既含有 RNA 又含有 DNA 的病毒。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案指出，一些 DNA 病毒颗粒还可包装病毒或宿主来源的 RNA；应区分病毒基因组类型与颗粒中包含的其他核酸。"
+  },
+  {
+    "id": "nucleic-acid-027",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "维持 DNA 双螺旋横向稳定性的作用力是螺旋内侧疏水力。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原题将横向稳定性对应于互补碱基对间的氢键。"
+  },
+  {
+    "id": "nucleic-acid-028",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "寡聚胸腺嘧啶脱氧核苷酸（OligoT）磁珠法常用于提取 mRNA。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "Oligo(dT) 可与多数真核 mRNA 的 poly(A) 尾配对，从而富集 mRNA。"
+  },
+  {
+    "id": "nucleic-acid-029",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "胰核糖核酸酶 A 水解 RNA，产物是（　）。",
+    "options": [
+      "3′-嘧啶核苷酸",
+      "5′-嘧啶核苷酸",
+      "3′-嘧啶核苷酸和以 3′-嘧啶核苷酸结尾的寡聚核苷酸",
+      "5′-嘧啶核苷酸和以 5′-嘧啶核苷酸结尾的寡聚核苷酸",
+      "3′-嘧啶核苷酸和 5′-嘧啶核苷酸"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "胰核糖核酸酶 A 切割嘧啶核苷酸 3′ 侧的磷酸二酯键，产物为 3′-嘧啶核苷酸及以其结尾的寡聚核苷酸。"
+  },
+  {
+    "id": "nucleic-acid-030",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下图中，哪一点代表双链 DNA 的 Tₘ？（　）",
+    "options": [
+      "图中 A 点",
+      "图中 B 点",
+      "图中 C 点",
+      "图中 D 点",
+      "都不对"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "Tₘ 对应热变性过程中光吸收总变化量达到一半时的温度，即图中的 C 点。",
+    "image": "assets/questions/nucleic-acid/03Q_02.png"
+  },
+  {
+    "id": "nucleic-acid-031",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "含有修饰核苷酸比例较多的核酸是（　）。",
+    "options": [
+      "质粒 DNA",
+      "线粒体 DNA",
+      "tRNA",
+      "mRNA",
+      "rRNA"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "tRNA 是含修饰碱基较丰富的一类核酸。"
+  },
+  {
+    "id": "nucleic-acid-032",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "核酸中含量相对恒定的元素是（　）。",
+    "options": [
+      "N",
+      "P",
+      "O",
+      "C",
+      "H"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "磷元素在核酸中的含量相对恒定，原答案给出的质量分数约为 9%—10%。"
+  },
+  {
+    "id": "nucleic-acid-033",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "吖啶染料可以引起下列哪种突变？（　）",
+    "options": [
+      "转换",
+      "颠换",
+      "移码突变",
+      "嘧啶二聚体",
+      "GC 与 AT 的专一性转换"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "吖啶染料可插入 DNA 碱基之间，引起移码突变。"
+  },
+  {
+    "id": "nucleic-acid-034",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列复合物中除哪个外，均为核酸与蛋白质组成的复合物？（　）",
+    "options": [
+      "核糖体",
+      "核小体",
+      "端粒酶",
+      "RNase P",
+      "核酶（ribozyme）"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "核酶是具有催化能力的 RNA，不能将其定义为核酸与蛋白质组成的复合物。"
+  },
+  {
+    "id": "nucleic-acid-035",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "新型冠状病毒（SARS-CoV-2）是一种（　）病毒。",
+    "options": [
+      "双链 DNA 病毒",
+      "单链 DNA 病毒",
+      "双链 RNA 病毒",
+      "正链 RNA 病毒",
+      "负链 RNA 病毒"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "其基因组为正链单链 RNA。"
+  },
+  {
+    "id": "nucleic-acid-036",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "胸腺嘧啶除了作为 DNA 的主要组分外，还经常出现在下列哪种 RNA 分子中？（　）",
+    "options": [
+      "mRNA",
+      "tRNA",
+      "rRNA",
+      "hnRNA",
+      "snRNA"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "tRNA 的 TΨC 环中含有胸腺嘧啶核苷。"
+  },
+  {
+    "id": "nucleic-acid-037",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "假尿苷中戊糖与碱基相连的糖苷键是（　）。",
+    "options": [
+      "N—N 键",
+      "N—C 键",
+      "C—C 键",
+      "C—O 键",
+      "N—O 键"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "假尿苷的糖与碱基通过 C—C 键连接，不同于通常的 N-糖苷键。"
+  },
+  {
+    "id": "nucleic-acid-038",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "反密码子 UGA 所识别的密码子是（　）。",
+    "options": [
+      "ACU",
+      "ACT",
+      "UCA",
+      "TCA",
+      "都不对"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "按原题反密码子以 5′→3′ 书写的约定，反向互补的密码子为 5′-UCA-3′。"
+  },
+  {
+    "id": "nucleic-acid-039",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "对 DNA 片段作物理图谱分析，需要用（　）。",
+    "options": [
+      "核酸外切酶",
+      "DNase I",
+      "DNA 连接酶",
+      "DNA 聚合酶 I",
+      "限制性内切酶"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "限制性内切酶可将 DNA 切成一组特定片段，用于确定酶切位点及构建物理图谱。"
+  },
+  {
+    "id": "nucleic-acid-040",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "亚硝酸引起基因突变的机制是（　）。",
+    "options": [
+      "还原作用",
+      "氧化作用",
+      "氧化脱氨作用",
+      "解链作用",
+      "染色体重排"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "按原题选项，选择脱氨作用对应的 C 项；例如胞嘧啶脱氨可变为尿嘧啶。"
+  },
+  {
+    "id": "nucleic-acid-041",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "反密码子 GΨA 所识别的密码子是（　）。",
+    "options": [
+      "CAU",
+      "UGC",
+      "CGU",
+      "UAC",
+      "都不对"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "Ψ 可与 A 配对，按反向互补关系，原答案为 UAC。"
+  },
+  {
+    "id": "nucleic-acid-042",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列 DNA 序列（只显示一条链）中，哪一种复杂度最高？（　）",
+    "options": [
+      "ACACACACACAC",
+      "ATGATGATGATG",
+      "TCAGTCAGTCAG",
+      "GTACGGTACGGT",
+      "CAGATAGGCCTA"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "复杂度与非重复序列长度有关，E 的重复程度最低。"
+  },
+  {
+    "id": "nucleic-acid-043",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "以下为真核细胞特有的 RNA 的是（　）。",
+    "options": [
+      "tRNA",
+      "mRNA",
+      "rRNA",
+      "tmRNA",
+      "snoRNA"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "按原题分类，snoRNA 为核仁小 RNA，参与真核 rRNA 前体的加工与修饰。"
+  },
+  {
+    "id": "nucleic-acid-044",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "以下哪个不是体外合成 RNA 的方法？（　）",
+    "options": [
+      "用 T4 RNA 连接酶合成",
+      "用多核苷酸磷酸化酶合成",
+      "用 T7 RNA 聚合酶合成",
+      "用逆转录酶合成",
+      "利用固相化学合成"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "逆转录酶通常用于以 RNA 为模板合成 cDNA。"
+  },
+  {
+    "id": "nucleic-acid-045",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "线粒体内的 DNA 的存在形式一般是（　）。",
+    "options": [
+      "共价闭环负超螺旋",
+      "共价闭环正超螺旋",
+      "共价闭环松弛型",
+      "线性负超螺旋",
+      "线性正超螺旋"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "按原题所采用的典型线粒体 DNA 模型，其为共价闭环负超螺旋。"
+  },
+  {
+    "id": "nucleic-acid-046",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "以下是五种由不同序列构成的 DNA 双螺旋，在相同条件下进行热变性，然后通过缓慢冷却复性。复性最快的序列是（　）。",
+    "options": [
+      "GCGCGC",
+      "GGCGCCGC",
+      "GGGGCCCG",
+      "GGGGCCCC",
+      "GCGGGCCG"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "原答案依据 A 序列复杂度最低，判定其复性最快。"
+  },
+  {
+    "id": "nucleic-acid-047",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "决定 DNA 双螺旋结构中碱基配对特异性的作用力是（　）。",
+    "options": [
+      "氢键",
+      "离子键",
+      "疏水作用力",
+      "范德瓦耳斯力",
+      "共价键"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "氢键具有方向性，是碱基互补配对特异性的基础。"
+  },
+  {
+    "id": "nucleic-acid-048",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "如果一种 mRNA 的序列是 UCAGCCGUC，那么其 DNA 编码链的序列是（　）。",
+    "options": [
+      "CTGCCGACT",
+      "AGUCGGCAG",
+      "GACGGCTGA",
+      "TCAGCCGTC",
+      "UCAGCCUGC"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "DNA 编码链与 mRNA 序列一致，仅将 U 替换为 T，因此为 TCAGCCGTC。"
+  },
+  {
+    "id": "nucleic-acid-049",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "DNA 的三级结构指的是（　）。",
+    "options": [
+      "双螺旋结构",
+      "α 螺旋",
+      "超螺旋结构",
+      "无规卷曲",
+      "三链螺旋结构"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "超螺旋是 DNA 三级结构的一种常见形式。"
+  },
+  {
+    "id": "nucleic-acid-050",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "维持 DNA 双螺旋结构纵向稳定的作用力是（　）。",
+    "options": [
+      "磷酸二酯键",
+      "碱基堆积力",
+      "碱基互补的氢键",
+      "酰胺键",
+      "糖苷键"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "相邻碱基对的堆积作用有助于维持双螺旋纵向稳定。"
+  },
+  {
+    "id": "nucleic-acid-051",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "tRNA 的 3′ 端共有的碱基序列为（　）。",
+    "options": [
+      "CCA-OH",
+      "ACC-OH",
+      "GGA-OH",
+      "AGG-OH",
+      "ACA-OH"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "成熟 tRNA 的氨基酸接受臂末端为 CCA-OH。"
+  },
+  {
+    "id": "nucleic-acid-052",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "连接 mRNA 起始核苷酸的 m⁷G 帽子结构中的桥连方式为（　）。",
+    "options": [
+      "3′,5′-磷酸二酯桥",
+      "5′,5′-三磷酸桥",
+      "3′,3′-三磷酸桥",
+      "3′,5′-三磷酸桥",
+      "5′,5′-磷酸二酯桥"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "7-甲基鸟苷通过特殊的 5′,5′-三磷酸桥连接到 mRNA 的 5′ 端。"
+  },
+  {
+    "id": "nucleic-acid-053",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "真核生物 rDNA 是哪一类 DNA？（　）",
+    "options": [
+      "单拷贝 DNA",
+      "高度重复的 DNA",
+      "中等重复的 DNA",
+      "混合序列 DNA",
+      "以上都不是"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "原题将编码 rRNA 的 rDNA 归为中等重复 DNA。"
+  },
+  {
+    "id": "nucleic-acid-054",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "只存在于真核细胞内的 RNA 有（　）。",
+    "options": [
+      "mRNA",
+      "7SL RNA",
+      "snRNA",
+      "siRNA"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "按原题分类，mRNA 为大部分生物共有，B、C、D 属于所列真核细胞 RNA。"
+  },
+  {
+    "id": "nucleic-acid-055",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "属于非编码 RNA 的有（　）。",
+    "options": [
+      "tRNA",
+      "rRNA",
+      "Xist RNA",
+      "RNAi"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "tRNA、rRNA 和 Xist RNA 不编码蛋白质；原答案也将 D 纳入。"
+  },
+  {
+    "id": "nucleic-acid-056",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "A-DNA 与 B-DNA 共同的性质有（　）。",
+    "options": [
+      "都是反平行",
+      "都遵守 Watson–Crick 碱基互补配对原则",
+      "只存在于活的细胞",
+      "碱基对都位于双螺旋的内部"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A-DNA 与 B-DNA 均可在体外获得，因此 C 不正确。"
+  },
+  {
+    "id": "nucleic-acid-057",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "能够导致 DNA 变性的因素有（　）。",
+    "options": [
+      "加热",
+      "强酸",
+      "解链酶的作用",
+      "尿素"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "按原题将双链结构解开归入变性的口径，四者均可破坏双链结构。"
+  },
+  {
+    "id": "nucleic-acid-058",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "能够提高一个双链 DNA 分子 Tₘ 的因素有（　）。",
+    "options": [
+      "提高盐浓度",
+      "增加 AT 碱基对的比例",
+      "加入甲酰胺",
+      "引入正超螺旋"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "explanation": "提高盐浓度可稳定双螺旋；正超螺旋使两条链更难解开。"
+  },
+  {
+    "id": "nucleic-acid-059",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "维持 DNA 双螺旋结构稳定的因素是（　）。",
+    "options": [
+      "碱基堆积力",
+      "氢键",
+      "离子键",
+      "范德瓦耳斯力"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "原答案将碱基堆积、氢键、离子相互作用及范德瓦耳斯力均纳入稳定因素。"
+  },
+  {
+    "id": "nucleic-acid-060",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "变性 DNA 的复性与许多因素有关，包括（　）。",
+    "options": [
+      "样品的均一度",
+      "DNA 的浓度",
+      "DNA 片段大小",
+      "温度"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "DNA 复性受样品性质、浓度、片段长度和温度等多种因素影响。"
+  },
+  {
+    "id": "nucleic-acid-061",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "有关核酸变性的叙述，错误的是（　）。",
+    "options": [
+      "升高温度是 DNA 变性的唯一因素",
+      "DNA 热变性是一种缓慢渐进过程",
+      "能引起 DNA 氢键断裂的因素都可以使其变性",
+      "变性是 DNA 独有的现象，RNA 则没有"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "多种因素可引起 DNA 变性；DNA 热变性常在较窄温度范围内发生；RNA 也可发生变性。"
+  },
+  {
+    "id": "nucleic-acid-062",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "以下哪几种大分子主要由 DNA 的中等重复序列编码？（　）",
+    "options": [
+      "大部分蛋白质",
+      "rRNA",
+      "组蛋白",
+      "tRNA"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "按原题的重复序列分类，rRNA、组蛋白和 tRNA 的基因属于中等重复序列，大部分蛋白质由单一序列编码。"
+  },
+  {
+    "id": "nucleic-acid-063",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "A、B、Z 型 DNA 双螺旋共有的性质有（　）。",
+    "options": [
+      "都是右手螺旋",
+      "两条链都呈反平行",
+      "都遵守 Chargaff 规则",
+      "都具有明显的大沟和小沟"
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "explanation": "三者的两条链均反向平行并符合碱基配对规律；Z-DNA 为左手螺旋，各构象的沟形态不同。"
+  },
+  {
+    "id": "nucleic-acid-064",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "嘌呤核苷有顺式、反式两种构象，天然核苷多为顺式。",
+      "给动物饲用 ³H 标记的胸腺嘧啶，在一定时间内可使 DNA 带有放射性，而 RNA 不带放射性。",
+      "三股螺旋 DNA 可由第三条链插入 DNA 双螺旋的大沟形成；原题所述模型的中间一条链为多聚嘌呤核苷酸链，第三条链与中间链通过 Hoogsteen 配对结合。",
+      "反密码子为 IGC 的 tRNA 可识别 GCU、GCA 和 GCG 三种密码子。"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "explanation": "A 项：天然核苷多为反式。D 项：原答案为 GCU、GCA 和 GCC；I 可与 U、A、C 配对。"
+  },
+  {
+    "id": "nucleic-acid-065",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下列各项表述中，错误的是哪一项？（　）",
+    "options": [
+      "微量碱基又称稀有碱基或修饰碱基，由核酸合成后的修饰产生，多为甲基化碱基，也有硫代、甲硫代、乙酰化及带其他侧链的碱基。",
+      "tRNA 的二级结构为倒 L 形，一端为氨基酸接受臂，另一端为反密码子。",
+      "1957 年 G. Felsenfeld 等发现，当双链核酸的一条链为全嘌呤核苷酸链、另一条链为全嘧啶核苷酸链时，在适当条件下可形成三股螺旋。",
+      "RNA 酶极其稳定；按原题方法，提取大分子 RNA 且实验器具不能高压灭活时，可使用 0.1% DEPC 处理。"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "B 项：tRNA 的三级结构为倒 L 形，二级结构为三叶草形。"
+  },
+  {
+    "id": "nucleic-acid-066",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "下列各项表述中，错误的是哪些？（　）",
+    "options": [
+      "1957 年 G. Felsenfeld 等发现，在适当条件下，由全嘌呤链与全嘧啶链形成的双链核酸可形成三股螺旋。",
+      "RNA 酶极其稳定；按原题方法，不能高压灭活的实验器具可用 0.1% DEPC 处理。",
+      "细菌中的环二鸟苷酸由两分子 ATP 缩合形成，是重要的第二信使。",
+      "原题所指含有 T 的典型细胞 RNA 是 mRNA。"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "C 项：环二鸟苷酸由两分子 GTP 缩合形成。D 项：原答案为 tRNA，其 TΨC 环含胸腺嘧啶核苷。"
+  },
+  {
+    "id": "nucleic-acid-067",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "核糖体的结构中含有核酶。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "核糖体中催化肽键形成的核心活性由 rRNA 承担。"
+  },
+  {
+    "id": "nucleic-acid-068",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "在 Z-DNA 双螺旋中，脱氧鸟苷酸（dG）的糖苷键呈顺式构象。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "Z-DNA 中鸟嘌呤核苷的糖苷键取顺式构象。"
+  },
+  {
+    "id": "nucleic-acid-069",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "snRNA、tRNA 和 rRNA 都属于 ncRNA。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "三者均为非编码 RNA，不承担 mRNA 的蛋白质编码功能。"
+  },
+  {
+    "id": "nucleic-acid-070",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "分别由 (AT)₅ 和 A₁₀ 形成的 DNA 双螺旋在相同条件下，稳定性完全相同。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案判定后者稳定性更高，说明即使碱基组成相同，碱基排列也会影响双螺旋稳定性。"
+  },
+  {
+    "id": "nucleic-acid-071",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "四链 DNA 的基本结构单元是鸟嘌呤四联体，4 个 G 通过 Watson–Crick 配对形成分子内或分子间的四螺旋结构。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "鸟嘌呤四联体中的 G 通过 Hoogsteen 型氢键相互作用结合。"
+  },
+  {
+    "id": "nucleic-acid-072",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "核糖核酸酶和脱氧核糖核酸酶分别作用于 RNA 和 DNA 中的磷酸二酯键，均属于特异性的磷酸二酯酶。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "两类核酸酶具有底物专一性，可水解相应核酸中的磷酸二酯键。"
+  },
+  {
+    "id": "nucleic-acid-073",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "具有对底物分子切割功能的都是蛋白质。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "某些 RNA 具有催化能力，如可催化剪切或自我剪接的核酶。"
+  },
+  {
+    "id": "nucleic-acid-074",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "从结构基因中的 DNA 序列可以直接推出相应的蛋白质序列。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "真核基因可能含有内含子，须结合转录及 RNA 加工信息确定成熟 mRNA 的编码序列。"
+  },
+  {
+    "id": "nucleic-acid-075",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "三维结构的破坏和生物活性的丧失是蛋白质变性和核酸变性的最重要标志。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案指出，DNA 的生物活性并不一定因双链变性而丧失，不能把二者完全等同。"
+  },
+  {
+    "id": "nucleic-acid-076",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "DNA 序列特异性结合蛋白一般在小沟里识别和结合 DNA。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案指出，序列特异性识别一般发生在大沟，大沟暴露的化学基团有利于识别碱基序列。"
+  },
+  {
+    "id": "nucleic-acid-077",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "相同序列的双链 RNA（U 替换成 T）比双链 DNA 的熔点更高。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "原答案判定相应双链 RNA 的熔点更高。"
+  },
+  {
+    "id": "nucleic-acid-078",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "rRNA 比 mRNA 稳定得多，是因为 rRNA 高度修饰，特别是 2′-羟基发生甲基化修饰。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "rRNA 的修饰，尤其是 2′-O-甲基化，有助于其稳定。"
+  },
+  {
+    "id": "nucleic-acid-079",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "真核生物成熟 mRNA 的两端均带有游离的 3′-OH。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "原题将 5′ 帽端 m⁷G 的游离 3′-OH 也计算在内：帽子通过 5′,5′-三磷酸桥连接，而 mRNA 的 3′ 末端也有 3′-OH。"
+  },
+  {
+    "id": "nucleic-acid-080",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "Xist RNA 的生物功能是 X 染色体的失活。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "原答案判为“错”，理由是其作用于雌性的 X 染色体，而不作用于雄性的 X 染色体。"
+  },
+  {
+    "id": "nucleic-acid-081",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "一个闭合环状 DNA 分子，只要其主链的共价键不发生断裂，连环数就不会改变。这一表述是否正确？",
+    "options": [
+      "是",
+      "否"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "连环数也称链接数，表示双链 DNA 两条链相互缠绕的次数；在两条链均不发生断裂时保持不变。"
+  },
+  {
+    "id": "nucleic-acid-082",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "真核细胞内的染色体 DNA 的存在形式是（　）。",
+    "options": [
+      "共价闭环负超螺旋",
+      "共价闭环正超螺旋",
+      "共价闭环松弛型",
+      "线性负超螺旋",
+      "线性正超螺旋"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "原题将真核染色体 DNA 概括为线性、具有负超螺旋的结构。"
+  },
+  {
+    "id": "nucleic-acid-083",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "与 DNA 呈特异性结合的蛋白质更倾向于在大沟与 DNA 结合，这是因为（　）。",
+    "options": [
+      "小沟太窄，蛋白质结合不上去",
+      "大沟能提供独特的疏水作用和范德瓦耳斯力，而小沟不能",
+      "大沟能提供具有较高特异性的氢键受体和供体",
+      "小沟具有太多的静电斥力",
+      "DNA 只有大沟，没有小沟"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "大沟中的氢键供体和受体等化学基团可提供碱基序列识别信息。"
+  },
+  {
+    "id": "nucleic-acid-084",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "下图代表 A-DNA 的是（　）。",
+    "options": [
+      "图中 A",
+      "图中 B",
+      "图中 C",
+      "图中 D",
+      "图中 E"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "C 图符合 A-DNA 右手螺旋、外形短粗等基本特征。",
+    "image": "assets/questions/nucleic-acid/07Q_03.png"
+  },
+  {
+    "id": "nucleic-acid-085",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "DNA 不能作为酶的主要原因是（　）。",
+    "options": [
+      "不能形成单链",
+      "含有 T",
+      "没有 U",
+      "缺乏 2′-OH",
+      "不能结合金属离子"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "原答案选 D，依据是许多 RNA 催化反应与 2′-OH 的亲核作用有关。"
+  },
+  {
+    "id": "nucleic-acid-086",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "非 Watson–Crick 碱基对发现于（　）。",
+    "options": [
+      "由逆转录酶催化产生的 RNA—DNA 杂交双链",
+      "Z-DNA 或 A-DNA",
+      "随机卷曲的 DNA",
+      "甲基化的 DNA",
+      "tRNA"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "tRNA 可含 G—U 等非 Watson–Crick 碱基对。"
+  },
+  {
+    "id": "nucleic-acid-087",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "原核生物特有的 RNA 是（　）。",
+    "options": [
+      "rRNA",
+      "mRNA",
+      "tmRNA",
+      "RNAi",
+      "tRNA"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "按原题分类，tmRNA 为原核生物特有的 RNA。"
+  },
+  {
+    "id": "nucleic-acid-088",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "有三种不同的双链 DNA 分子：分子 1 为 1000 bp，GC 含量 50%；分子 2 为 1000 bp，GC 含量 70%；分子 3 为 2000 bp，GC 含量 40%。在相同条件下进行热变性实验，预期的结果是（　）。",
+    "options": [
+      "分子 1 的 Tₘ 最高",
+      "分子 2 的 Tₘ 最高",
+      "分子 3 的 Tₘ 最高",
+      "分子 1 和 2 的 Tₘ 比分子 3 高",
+      "三种分子的 Tₘ 相同"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "原答案选 C，所给理由为“分子 3 含有的氢键数目最多”。"
+  },
+  {
+    "id": "nucleic-acid-089",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "干扰 RNA 在真核生物体内主要是干扰（　）。",
+    "options": [
+      "DNA 复制",
+      "DNA 转录",
+      "逆转录",
+      "转录后加工",
+      "翻译"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "按原题选项，RNA 干扰通过对靶 mRNA 的作用抑制其蛋白质表达，选 E。"
+  },
+  {
+    "id": "nucleic-acid-090",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "一个单链 DNA 分子含有的碱基组成为：20% A、25% T、30% G 和 25% C。将它的互补链合成，得到的双链 DNA 中 T 的含量为（　）。",
+    "options": [
+      "20%",
+      "22.5%",
+      "25%",
+      "27.5%",
+      "30%"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "互补链中 T 的比例等于原链 A 的比例，因此总 T 比例为 (25% + 20%)/2 = 22.5%。"
+  },
+  {
+    "id": "nucleic-acid-091",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "DNA 变性与蛋白质变性共同的性质是（　）。",
+    "options": [
+      "黏度下降",
+      "生物学活性丧失",
+      "浮力密度增加",
+      "次级键断裂",
+      "紫外吸收增加"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "二者均涉及维持高级结构的非共价相互作用被破坏。"
+  },
+  {
+    "id": "nucleic-acid-092",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "以下不属于修饰核苷的有（　）。",
+    "options": [
+      "图中 A",
+      "图中 B",
+      "图中 C",
+      "图中 D",
+      "图中 E"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "A 为二氢尿苷；B 为 2′-O-甲基腺苷；C 为假尿苷；D 为脱氧腺苷；E 为 2′-脱氧-2′-氟尿苷。D 属于正常 DNA 的组成核苷。",
+    "image": "assets/questions/nucleic-acid/07Q_11.png"
+  },
+  {
+    "id": "nucleic-acid-093",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "以下哪种核苷酸的碱基碱性很弱，不能形成两性离子？（　）",
+    "options": [
+      "腺苷酸",
+      "鸟苷酸",
+      "胞苷酸",
+      "尿苷酸",
+      "次黄苷酸"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "原答案指出尿苷酸的碱基碱性很弱，因此本题选 D。"
+  },
+  {
+    "id": "nucleic-acid-094",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "不使用生物化学试剂，而是直接读取 DNA 序列信息的是（　）。",
+    "options": [
+      "Sanger 测序",
+      "连接测序法",
+      "可逆终止子测序法",
+      "纳米孔测序",
+      "焦磷酸测序"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "纳米孔测序通过核酸穿过纳米孔时引起的电流信号变化识别序列。"
+  },
+  {
+    "id": "nucleic-acid-095",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "在真核细胞染色体的端粒 DNA 中，其 3′ 端一般由 5—8 bp 的短核苷酸序列串联重复构成。这种序列富含 G，可形成（　）。",
+    "options": [
+      "三螺旋结构",
+      "四螺旋结构",
+      "Z-DNA",
+      "镜像重复结构",
+      "发夹结构"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "富 G 序列可形成鸟嘌呤四联体，进一步构成 G-四链体。"
+  },
+  {
+    "id": "nucleic-acid-096",
+    "subject": "核酸",
+    "type": "single",
+    "prompt": "1965 年美国 R. Holley 等人首先用（　）测定了酵母丙氨酸 tRNA 的序列。",
+    "options": [
+      "测蛋白质氨基酸序列的方法（小片段重叠法）",
+      "用专一性核糖核酸酶裂解 RNA",
+      "用化学试剂裂解 RNA",
+      "逆转录成 cDNA",
+      "质谱法"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "原答案强调利用不同片段间的重叠关系拼接出完整序列，即小片段重叠法。"
+  },
+  {
+    "id": "nucleic-acid-097",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "和线状或开环 DNA 相比，超螺旋 DNA 结构（　）。",
+    "options": [
+      "黏度较低",
+      "浮力密度大",
+      "电泳速度较慢",
+      "变性时所需温度高"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "超螺旋 DNA 电泳速度较快，因此 C 不选。"
+  },
+  {
+    "id": "nucleic-acid-098",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "以下哪些 RNA 不存在于原核细胞中？（　）",
+    "options": [
+      "tRNA",
+      "mRNA",
+      "microRNA",
+      "snoRNA"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "按原题分类，microRNA 和 snoRNA 为所列真核 RNA，tRNA 与 mRNA 也存在于原核细胞。"
+  },
+  {
+    "id": "nucleic-acid-099",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "以下可以作为食品助鲜剂使用的是（　）。",
+    "options": [
+      "5′-肌苷酸二钠",
+      "5′-鸟苷酸二钠",
+      "抗坏血酸",
+      "谷氨酸钠"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "单核苷酸盐和谷氨酸盐可作为助鲜剂或增味剂。"
+  },
+  {
+    "id": "nucleic-acid-100",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "有利于 Z-DNA 形成的因素有（　）。",
+    "options": [
+      "高盐浓度",
+      "CG 交替碱基对",
+      "C 甲基化成 m⁵C",
+      "双螺旋缠绕不足"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "原答案将高盐、CG 交替序列、胞嘧啶甲基化及缠绕不足均列为有利因素。"
+  },
+  {
+    "id": "nucleic-acid-101",
+    "subject": "核酸",
+    "type": "multiple",
+    "prompt": "除了 Watson–Crick 碱基对之外，DNA 中嘌呤核苷酸的嘌呤环中哪些位置有可能形成氢键？（　）",
+    "options": [
+      "N3",
+      "N7",
+      "N9",
+      "N1"
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "explanation": "原答案指出 N1 用于 Watson–Crick 配对，N9 参与糖苷键，故本题选择 N3、N7。"
+  }
+]

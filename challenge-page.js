@@ -35,7 +35,7 @@ function advanceToChallenge() {
 }
 
 function startChallenge() {
-  const session = ChallengeEngine.begin(state, balance, window.BIOCHEM_QUESTIONS);
+  const session = ChallengeEngine.begin(state, balance, QuestionBank.forSchedule(ChallengeEngine.modules, balance.questions_per_module, window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects));
   if (!session) return;
   setQuizMode("challenge");
   document.querySelector(".game").hidden = true;
