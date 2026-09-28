@@ -12,6 +12,8 @@ const shortNames = {
 const shortResources = { "糖代谢酶系": "糖酶", "脂代谢酶系": "脂酶" };
 
 function showMessage(title, message) {
+  delete dialog.dataset.action;
+  document.querySelector("#dialog-done").textContent = "返回主页";
   document.querySelector("#dialog-title").textContent = title;
   document.querySelector("#dialog-kicker").textContent = "BIOCHEM RUSH";
   const paragraph = document.createElement("p");
@@ -40,6 +42,7 @@ function missingResources(code, reserved) {
 }
 
 function render() {
+  renderYeastMeter();
   document.querySelector("#day").textContent = String(state.dayRemaining).padStart(2, "0");
   document.querySelector(".day-panel").setAttribute("aria-label", `距离试炼还有 ${state.dayRemaining} 天`);
   const reserved = reservedResources();
@@ -82,11 +85,12 @@ function render() {
     button.title = `${code} ${module.name}\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
   });
   const gameOver = !Object.keys(balance.modules).some(code => !missingResources(code, Object.fromEntries(Object.keys(state.resources).map(name => [name, 0]))).length);
-  document.querySelector("#reset-schedule").disabled = state.selected.length === 0 && !gameOver && state.dayRemaining > 0;
-  document.querySelector("#reset-schedule").textContent = gameOver || state.dayRemaining === 0 ? "重新开始" : "重置模块";
-  document.querySelector("#start-schedule").disabled = !full || state.dayRemaining === 0;
+  document.querySelector("#reset-schedule").disabled = state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver);
+  document.querySelector("#reset-schedule").textContent = gameOver && state.dayRemaining > 0 ? "重新开始" : "重置模块";
+  document.querySelector("#start-schedule").disabled = state.dayRemaining > 0 && !full;
+  document.querySelector("#start-schedule").textContent = state.dayRemaining === 0 ? "进入试炼" : "开始日程";
   const hasNextOption = Object.keys(balance.modules).some(code => !missingResources(code, reserved).length);
-  document.querySelector("#schedule-hint").textContent = state.dayRemaining === 0 ? "本轮学习完成 · 试炼页面待接入，可重新开始测试。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 已预留 ${reserved.ATP} ATP`
+  document.querySelector("#schedule-hint").textContent = state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 已预留 ${reserved.ATP} ATP`
     : !hasNextOption ? "可用资源不足以排满日程，请重置后重新安排。"
       : state.selected.length ? `还可选择 ${balance.modules_per_day - state.selected.length} 个 · 已预留 ${reserved.ATP} ATP`
         : "先选 4 个模块，再开始答题。选择时预留物资。";
@@ -117,21 +121,24 @@ document.querySelector("#reset-schedule").addEventListener("click", () => {
   if (document.querySelector("#reset-schedule").textContent === "重新开始") {
     state.resources = { ...balance.initial_resources };
     state.dayRemaining = balance.days_per_round;
+    state.yeastCount = 1;
+    state.quiz = null;
   }
   state.selected = [];
   render();
   groupTabs[state.group - 1].focus();
 });
-document.querySelector("#start-schedule").addEventListener("click", () => startQuiz());
+document.querySelector("#start-schedule").addEventListener("click", () => state.dayRemaining === 0 ? advanceToChallenge() : startQuiz());
 document.querySelector('[data-mark="c"]').addEventListener("click", () => openWrongbook());
+dialog.addEventListener("close", () => {
+  const action = dialog.dataset.action;
+  delete dialog.dataset.action;
+  document.querySelector("#dialog-done").textContent = "返回主页";
+  if (action === "challenge") advanceToChallenge();
+});
 document.querySelector("#dialog-done").addEventListener("click", () => dialog.close());
 
-if (balance) {
-  state.resources = { ...balance.initial_resources };
-  const day = String(balance.days_per_round).padStart(2, "0");
-  document.querySelector("#day").textContent = day;
-  document.querySelector("#study-day").textContent = day;
-  document.querySelector(".day-panel").setAttribute("aria-label", `距离试炼还有 ${balance.days_per_round} 天`);
+function renderYeastMeter() {
   const maximum = Math.max(10, Math.ceil(state.yeastCount / 10) * 10);
   const meter = document.querySelector(".thermometer");
   meter.setAttribute("aria-valuemax", maximum);
@@ -143,6 +150,14 @@ if (balance) {
   document.querySelectorAll(".thermometer-ticks span").forEach((tick, index) => {
     tick.textContent = Math.round(maximum - index * (maximum - 1) / 3);
   });
+}
+
+if (balance) {
+  state.resources = { ...balance.initial_resources };
+  const day = String(balance.days_per_round).padStart(2, "0");
+  document.querySelector("#day").textContent = day;
+  document.querySelector("#study-day").textContent = day;
+  document.querySelector(".day-panel").setAttribute("aria-label", `距离试炼还有 ${balance.days_per_round} 天`);
   render();
 } else {
   [...moduleButtons, ...groupTabs].forEach(button => { button.disabled = true; });

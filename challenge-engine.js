@@ -1,0 +1,43 @@
+/* Trial entry and settlement are independent from the page rendering. */
+(function (root) {
+  "use strict";
+  const quiz = typeof module !== "undefined" && module.exports ? require('./quiz-engine.js') : root.QuizEngine;
+  const modules = ['DNA', 'RNA', 'PRO', 'REG'];
+  const api = {
+    modules,
+    shortfall(resources, cost) {
+      return Object.fromEntries(Object.entries(cost).filter(([name, amount]) => (resources[name] || 0) < amount).map(([name, amount]) => [name, amount - (resources[name] || 0)]));
+    },
+    begin(state, config, questions) {
+      if (state.dayRemaining !== 0 || (state.quiz && !state.quiz.finished)) return null;
+      if (Object.keys(api.shortfall(state.resources, config.trial.cost)).length) return null;
+      if (questions.length !== config.trial.questions) throw new Error('Trial question count mismatch');
+      const session = quiz.create(questions, modules, config.trial.questions / modules.length);
+      session.mode = 'challenge';
+      session.paidCost = { ...config.trial.cost };
+      session.settled = false;
+      session.rewards = {};
+      session.day = 0;
+      for (const [name, amount] of Object.entries(session.paidCost)) state.resources[name] -= amount;
+      state.quiz = session;
+      return session;
+    },
+    settle(state, config) {
+      const session = state.quiz;
+      if (!session || session.mode !== 'challenge' || !session.finished || session.settled) return null;
+      const passed = session.correct >= config.trial.pass_correct_answers;
+      const refund = {};
+      if (passed) state.yeastCount += config.trial.success_yeast_reward;
+      else for (const [name, amount] of Object.entries(session.paidCost)) {
+        refund[name] = amount * config.trial.failure_refund_percent / 100;
+        state.resources[name] += refund[name];
+      }
+      session.settled = true;
+      state.dayRemaining = config.days_per_round;
+      state.selected = [];
+      return { passed, refund, correct: session.correct, total: session.questions.length, percent: session.correct / session.questions.length * 100 };
+    }
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.ChallengeEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);

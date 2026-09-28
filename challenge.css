@@ -1,0 +1,63 @@
+/* Layout shared with the daily question page; based on challenge.aseprite. */
+.is-challenge .quiz-sidebar { top: 2%; height: 92%; }
+.is-challenge .quiz-counter, .is-challenge .quiz-day { display: none; }
+.is-challenge .challenge-status {
+  position: absolute;
+  left: 21.8%;
+  top: 1.7%;
+  width: 48.5%;
+  height: 8%;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: .6cqw 2.2cqw;
+  font-size: 3cqw;
+}
+.is-challenge .quiz-progress-area { left: 21.8%; top: 12.4%; width: 65.1%; height: 5.8%; }
+.is-challenge .quiz-question-panel { left: 18.4%; top: 21.5%; width: 76.6%; height: 73%; }
+.challenge-growth { position: absolute; top: 24%; bottom: 24%; left: 44%; width: 16%; }
+.challenge-growth-track { position: relative; height: 100%; width: 1.4cqw; margin: auto; border: 3px solid var(--ink); border-radius: 12px; }
+.challenge-growth-fill { position: absolute; bottom: 3px; left: 3px; right: 3px; height: 0; background: var(--quiz-correct); }
+.challenge-growth-tick { position: absolute; left: -7px; right: -7px; bottom: 28%; height: 4px; background: var(--ink); }
+.challenge-offspring { position: absolute; bottom: 0; }
+@media (max-width: 760px) {
+  .is-challenge .quiz-sidebar { top: 20px; left: 5%; width: 90%; height: 76px; display: flex; align-items: center; justify-content: space-between; }
+  .is-challenge .quiz-portrait { width: 74px; height: 70px; flex-shrink: 0; }
+  .is-challenge .challenge-offspring { position: static; }
+  .challenge-growth { position: relative; top: auto; bottom: auto; left: auto; width: 36%; height: 18px; }
+  .challenge-growth-track { width: 100%; height: 100%; }
+  .challenge-growth-tick { left: 28%; right: auto; bottom: -7px; top: -7px; width: 3px; height: auto; }
+  .is-challenge .challenge-status { left: 5%; top: 117px; width: 90%; height: 40px; padding: 6px 16px; gap: 18px; font-size: 23px; border-width: 2px; }
+  .is-challenge .quiz-progress-area { left: 6%; top: 175px; width: 88%; height: 32px; }
+  .is-challenge .quiz-question-panel { left: 5%; top: 230px; width: 90%; height: 720px; }
+  .is-challenge { min-height: 978px; }
+}
+
+/* Both question modes share the stacked actions in quiz.css. */
+.is-challenge .challenge-status { font-size: 1.5cqw; letter-spacing: .04em; }
+.challenge-growth-track { overflow: visible; }
+.challenge-growth-fill { bottom: 0; left: 0; right: 0; border-radius: 6px; height: var(--accuracy, 0%); }
+.challenge-growth-tick { bottom: 75%; }
+.challenge-growth-tick span { position: absolute; top: -6px; right: 100%; padding-right: 7px; font-size: .75cqw; color: var(--muted); }
+.challenge-percentage { position: absolute; left: calc(100% + .6cqw); top: 50%; transform: translateY(-50%); color: var(--quiz-correct); font-size: 1.2cqw; font-weight: bold; white-space: nowrap; }
+.is-challenge .quiz-content { padding-top: .7cqw; }
+.is-challenge .quiz-content h1 { font-size: 2cqw; margin: .7cqw 0 1cqw; }
+.is-challenge .quiz-option { min-height: 5.7cqw; padding: .6cqw 1cqw; }
+.is-challenge .quiz-content .quiz-feedback { margin-top: .7cqw; }
+@media(max-width:760px) {
+  .is-challenge .challenge-status { font-size: 13px; letter-spacing: 0; justify-content: center; }
+  .challenge-growth-tick { bottom: -7px; left: 75%; }
+  .challenge-growth-tick span { top: -12px; right: auto; left: 50%; transform: translateX(-50%); font-size: 8px; padding: 0; }
+  .challenge-growth-fill { width: var(--accuracy, 0%); height: 100%; }
+  .challenge-percentage { left: 50%; top: auto; bottom: -24px; transform: translateX(-50%); font-size: 13px; }
+  .is-challenge .quiz-content { padding-top: 16px; }
+  .is-challenge .quiz-content h1 { font-size: 22px; margin: 16px 0; }
+  .is-challenge .quiz-option { min-height: 76px; padding: 10px; }
+  .is-challenge .quiz-content .quiz-feedback { margin-top: 14px; }
+  .is-challenge .quiz-question-panel { height: 785px; }
+  .is-challenge { min-height: 1045px; }
+}
+.challenge-growth-tick { bottom: var(--threshold, 75%); }
+@media(max-width:760px) {
+  .challenge-growth-tick { bottom: -7px; left: var(--threshold, 75%); }
+}

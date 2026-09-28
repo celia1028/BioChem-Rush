@@ -1,6 +1,6 @@
 "use strict";
 
-const wrongbookKey = "biochem-rush.wrongbook.v1";
+const wrongbookKey = window.BIOCHEM_PREVIEW ? "biochem-rush.preview-wrongbook.v1" : "biochem-rush.wrongbook.v1";
 let wrongbook = [];
 let wrongbookSaved = true;
 try {
@@ -20,10 +20,12 @@ function startQuiz() {
   if (Object.entries(costs).some(([name, amount]) => amount > state.resources[name])) return;
   // Construct first, then charge once. Selection is only a reservation until now.
   const session = QuizEngine.create(window.BIOCHEM_QUESTIONS, state.selected, balance.questions_per_module);
+  session.mode = "daily";
   session.day = state.dayRemaining;
   session.rewards = {};
   state.quiz = session;
   for (const [name, amount] of Object.entries(costs)) state.resources[name] -= amount;
+  setQuizMode("daily");
   document.querySelector(".game").hidden = true;
   document.querySelector("#study-page").hidden = false;
   document.querySelector("#study-day").textContent = String(session.day).padStart(2, "0");
@@ -87,8 +89,9 @@ function renderQuestion() {
   document.querySelector("#quiz-feedback").className = "quiz-feedback";
   document.querySelector("#submit-answer").disabled = true;
   document.querySelector("#next-question").disabled = true;
-  document.querySelector("#next-question").textContent = session.index === session.questions.length - 1 ? "完成日程" : "下一题";
+  document.querySelector("#next-question").textContent = session.index === session.questions.length - 1 ? (session.mode === "challenge" ? "完成试炼" : "完成日程") : "下一题";
   renderProgress();
+  if (session.mode === "challenge") renderChallengeRate();
   document.querySelector("#study-title").focus({ preventScroll: true });
 }
 
@@ -107,10 +110,10 @@ function submitQuestion() {
     option.querySelector(".option-marker").textContent = correctOption ? "✓ 正确答案" : wrongSelected ? "× 选择有误" : "";
   });
   if (!result.correct) {
-    wrongbook.push({ ...question, selected: [...session.selected], module: result.module, day: session.day, recordedAt: new Date().toISOString() });
+    wrongbook.push({ ...question, subject: WrongbookData.subjectFor(question, result.module, session.index % session.perModule), selected: [...session.selected], module: result.module, mode: session.mode, day: session.day, recordedAt: new Date().toISOString() });
     saveWrongbook();
   }
-  if (result.moduleCompleted) {
+  if (result.moduleCompleted && session.mode !== "challenge") {
     // QuizEngine.submit rejects re-submission, so rewards cannot be duplicated.
     for (const [name, amount] of Object.entries(balance.modules[result.module].reward)) {
       state.resources[name] += amount;
@@ -125,55 +128,32 @@ function submitQuestion() {
   feedback.className = `quiz-feedback ${result.correct ? "feedback-correct" : "feedback-incorrect"}`;
   document.querySelector("#submit-answer").disabled = true;
   document.querySelector("#next-question").disabled = false;
+  if (session.mode === "challenge") renderChallengeRate();
 }
 
 function finishDay() {
   const session = state.quiz;
+  if (session.daySettled) return;
+  session.daySettled = true;
   state.dayRemaining = Math.max(0, state.dayRemaining - 1);
   state.selected = [];
   document.querySelector("#study-page").hidden = true;
   document.querySelector(".game").hidden = false;
   render();
-  showMessage("今日学习完成", `答对 ${session.correct} 题，答错 ${session.incorrect} 题。获得：${resourceList(session.rewards)}。${state.dayRemaining ? `距离试炼还有 ${state.dayRemaining} 天。` : "本轮 7 天学习已完成，试炼页面待接入。"}`);
+  showMessage("今日学习完成", `答对 ${session.correct} 题，答错 ${session.incorrect} 题。获得：${resourceList(session.rewards)}。${state.dayRemaining ? `距离试炼还有 ${state.dayRemaining} 天。` : "本轮 7 天学习已完成，接下来进入试炼。"}`);
+  if (state.dayRemaining === 0) {
+    dialog.dataset.action = "challenge";
+    document.querySelector("#dialog-done").textContent = "进入试炼";
+  }
   window.scrollTo({ top: 0 });
-}
-
-function openWrongbook() {
-  document.querySelector("#dialog-title").textContent = "错题本";
-  document.querySelector("#dialog-kicker").textContent = `${wrongbook.length} 道错题`;
-  const content = document.querySelector("#dialog-content");
-  content.replaceChildren();
-  if (!wrongbook.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "还没有错题。答错的题目会自动记录在这里。";
-    content.append(empty);
-  }
-  [...wrongbook].reverse().forEach(entry => {
-    const card = document.createElement("article");
-    card.className = "wrongbook-entry";
-    const title = document.createElement("h2");
-    title.textContent = entry.prompt;
-    const meta = document.createElement("p");
-    meta.className = "wrongbook-meta";
-    meta.textContent = `${entry.module} · DAY ${entry.day}${entry.placeholder ? " · 口算占位题" : ""}`;
-    const options = document.createElement("p");
-    options.textContent = entry.options.map((text, index) => `${String.fromCharCode(65 + index)}. ${text}`).join("　");
-    const answer = document.createElement("p");
-    answer.textContent = `你的答案：${entry.selected.map(index => String.fromCharCode(65 + index)).join("、")}；正确答案：${entry.answers.map(index => String.fromCharCode(65 + index)).join("、")}`;
-    card.append(meta, title, options, answer);
-    content.append(card);
-  });
-  if (!wrongbookSaved) {
-    const note = document.createElement("p");
-    note.textContent = "浏览器存储暂不可用，本次新增的错题仅保留在当前页面。";
-    content.append(note);
-  }
-  dialog.showModal();
 }
 
 document.querySelector("#submit-answer").addEventListener("click", submitQuestion);
 document.querySelector("#next-question").addEventListener("click", () => {
   if (!state.quiz || !QuizEngine.next(state.quiz)) return;
-  if (state.quiz.finished) finishDay();
+  if (state.quiz.finished) {
+    if (state.quiz.mode === "challenge") finishChallenge();
+    else finishDay();
+  }
   else renderQuestion();
 });

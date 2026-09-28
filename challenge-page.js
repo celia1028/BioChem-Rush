@@ -1,0 +1,69 @@
+"use strict";
+
+Object.assign(shortNames, {
+  DNA: "DNA 生物合成", RNA: "RNA 生物合成",
+  PRO: "蛋白质生物合成", REG: "基因表达调控"
+});
+
+function setQuizMode(mode) {
+  const challenge = mode === "challenge";
+  const page = document.querySelector("#study-page");
+  page.classList.toggle("is-challenge", challenge);
+  page.setAttribute("aria-label", challenge ? "试炼页面" : "答题页面");
+  for (const selector of ["#challenge-growth", ".challenge-offspring", "#challenge-status"]) {
+    document.querySelector(selector).hidden = !challenge;
+  }
+  const percent = balance.trial.pass_correct_answers / balance.trial.questions * 100;
+  document.querySelector("#challenge-status").textContent = `正确率达到${percent}%才能获得新的酵母`;
+  const tick = document.querySelector(".challenge-growth-tick");
+  tick.style.setProperty("--threshold", `${percent}%`);
+  tick.querySelector("span").textContent = `${percent}%`;
+}
+
+function advanceToChallenge() {
+  if (state.dayRemaining !== 0) return;
+  if (state.quiz && !state.quiz.finished) return;
+  const missing = ChallengeEngine.shortfall(state.resources, balance.trial.cost);
+  if (Object.keys(missing).length) {
+    state.dayRemaining = balance.days_per_round;
+    state.selected = [];
+    render();
+    showMessage("本次试炼已跳过", `进入试炼还缺少：${resourceList(missing)}。物资已保留，进入下一轮 ${balance.days_per_round} 天。`);
+    return;
+  }
+  startChallenge();
+}
+
+function startChallenge() {
+  const session = ChallengeEngine.begin(state, balance, window.BIOCHEM_QUESTIONS);
+  if (!session) return;
+  setQuizMode("challenge");
+  document.querySelector(".game").hidden = true;
+  document.querySelector("#study-page").hidden = false;
+  renderQuestion();
+  window.scrollTo({ top: 0 });
+}
+
+function renderChallengeRate() {
+  const session = state.quiz;
+  // Deliberately use all 20 questions, not only the submitted questions.
+  const percent = session.correct / session.questions.length * 100;
+  document.querySelector("#challenge-growth-fill").style.setProperty("--accuracy", `${percent}%`);
+  document.querySelector("#challenge-percentage").textContent = `${Number(percent.toFixed(1))}%`;
+  const meter = document.querySelector(".challenge-growth-track");
+  meter.setAttribute("aria-valuenow", percent);
+  meter.setAttribute("aria-valuetext", `答对 ${session.correct} / ${session.questions.length} 题，正确率 ${percent}%`);
+}
+
+function finishChallenge() {
+  const result = ChallengeEngine.settle(state, balance);
+  if (!result) return;
+  document.querySelector("#study-page").hidden = true;
+  document.querySelector(".game").hidden = false;
+  render();
+  const message = result.passed
+    ? `答对 ${result.correct} / ${result.total} 题，正确率 ${result.percent}%。获得 ${balance.trial.success_yeast_reward} 只新酵母！目前共有 ${state.yeastCount} 只，等级 ${state.yeastCount}。`
+    : `答对 ${result.correct} / ${result.total} 题，正确率 ${result.percent}%，本次未升级。返还 ${balance.trial.failure_refund_percent}% 入场物资：${resourceList(result.refund)}。`;
+  showMessage(result.passed ? "试炼通过" : "试炼未通过", `${message}进入下一轮 ${balance.days_per_round} 天。`);
+  window.scrollTo({ top: 0 });
+}

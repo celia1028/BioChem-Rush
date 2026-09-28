@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const book = require('../wrongbook-data.js');
+const questions = require('../data/placeholder-questions.js');
+assert.equal(book.subjects.length, 17);
+assert.equal(new Set(book.subjects).size, 17);
+assert.deepEqual(new Set(Object.values(book.scheduleSubjects).flat()), new Set(book.subjects));
+assert.deepEqual(book.scheduleSubjects['2A'], ['糖代谢', '生物能学与生物氧化']);
+assert.deepEqual(book.scheduleSubjects['2C'], ['维生素']);
+assert.equal(book.subjectFor({subject:'蛋白质降解和氨基酸代谢'}, '1C'), '蛋白质降解和氨基酸代谢');
+assert.equal(book.subjectFor({}, '1C'), '待分类', 'Do not guess a real question subject from a combined schedule');
+assert.equal(book.normalize({id:'arithmetic-2', placeholder:true, module:'1C'}).subject, '蛋白质降解和氨基酸代谢');
+assert.equal(book.normalize({id:'arithmetic-17', placeholder:true, module:'REG'}).subject, '现代生物技术');
+for (const question of questions) assert(question.explanation?.length > 0);
+console.log('PASS: 17 subjects, confirmed schedule mapping, explicit subject precedence, legacy placeholder classification and explanations.');

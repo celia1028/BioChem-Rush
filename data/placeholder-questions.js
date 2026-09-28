@@ -1,5 +1,17 @@
 // Arithmetic placeholders for testing; replace with the user's biochemistry bank.
 (function (root) {
+  const explanations = [
+    "7 + 5 = 12，因此选 A。", "8 + 6 = 14，因此选 B。",
+    "A：3 × 4 = 12；B：6 + 6 = 12；C：18 − 5 = 13；D：24 ÷ 2 = 12。因此选 A、B、D。",
+    "19 − 7 = 12，因此选 C。", "6 × 7 = 42，因此选 D。", "36 ÷ 4 = 9，因此选 A。",
+    "A：4 × 5 = 20；B：30 − 12 = 18；C：100 ÷ 5 = 20；D：11 + 9 = 20。因此选 A、C、D。",
+    "15 + 9 = 24，因此选 B。", "50 − 18 = 32，因此选 C。", "8 × 8 = 64，因此选 D。",
+    "72 ÷ 9 = 8，因此选 A。", "27 + 16 = 43，因此选 B。",
+    "A：3 × 3 = 9；B：18 ÷ 2 = 9；C：14 − 6 = 8；D：4 + 5 = 9。因此选 A、B、D。",
+    "91 − 46 = 45，因此选 C。", "12 × 5 = 60，因此选 D。", "84 ÷ 7 = 12，因此选 A。",
+    "38 + 27 = 65，因此选 B。", "100 − 37 = 63，因此选 C。", "9 × 6 = 54，因此选 D。",
+    "A：4 × 4 = 16；B：32 ÷ 2 = 16；C：25 − 8 = 17；D：7 + 9 = 16。因此选 A、B、D。"
+  ];
   const questions = [
     ["7 + 5 = ?", ["12", "11", "13", "10"], [0]],
     ["8 + 6 = ?", ["13", "14", "15", "16"], [1]],
@@ -21,7 +33,7 @@
     ["100 − 37 = ?", ["61", "62", "63", "64"], [2]],
     ["9 × 6 = ?", ["45", "48", "56", "54"], [3]],
     ["选出所有结果等于 16 的算式。", ["4 × 4", "32 ÷ 2", "25 − 8", "7 + 9"], [0, 1, 3]]
-  ].map(([prompt, options, answers], index) => ({ id: `arithmetic-${index + 1}`, type: answers.length > 1 ? "multiple" : "single", prompt, options, answers, placeholder: true }));
+  ].map(([prompt, options, answers], index) => ({ id: `arithmetic-${index + 1}`, type: answers.length > 1 ? "multiple" : "single", prompt, options, answers, explanation: explanations[index], placeholder: true }));
   if (typeof module !== "undefined" && module.exports) module.exports = questions;
   else root.BIOCHEM_QUESTIONS = questions;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,50 @@
+/* book.aseprite / book2.aseprite: persistent subject rail and two reading views. */
+.book-page { width: min(1280px, 100%); height: min(760px, calc(100svh - 90px)); min-height: 510px; background: var(--bg); box-shadow: 0 0 0 1px #293128; display: grid; grid-template-rows: 44px minmax(0, 1fr); padding: 12px 2.3% 22px; gap: 12px; }
+.book-toolbar { display: flex; align-items: center; gap: 18px; }
+.book-toolbar h1 { font-size: 18px; font-weight: normal; margin: 0 auto 0 0; }
+.book-toolbar button { padding: 8px 12px; border: 1px solid var(--ink); font-size: 13px; }
+.book-layout { display: grid; grid-template-columns: 16% minmax(0, 1fr); gap: 5%; min-height: 0; }
+.book-sidebar { display: grid; grid-template-rows: minmax(90px, 24%) minmax(0, 1fr); gap: 24px; min-height: 0; }
+.book-portrait { display: grid; place-items: center; }
+.book-portrait img { width: 88%; height: 100%; min-height: 0; object-fit: contain; }
+.book-subjects { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.book-subject { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; min-height: 44px; padding: 10px 8px; border-bottom: 2px solid var(--ink); font-size: 13px; line-height: 1.6; }
+.book-subject > span:first-child { overflow-wrap: anywhere; }
+.book-count { color: var(--muted); font-size: 11px; flex-shrink: 0; }
+.book-subject[aria-pressed="true"] { color: var(--accent); background: #283429; box-shadow: inset 4px 0 var(--accent); }
+.book-pane { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.book-list-title { font-size: 14px; font-weight: normal; color: var(--muted); margin: 0; padding: 14px 18px; border-bottom: 2px solid var(--ink); }
+.book-questions { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.book-question-row { display: block; width: 100%; height: 54px; text-align: left; padding: 12px 18px; border-bottom: 2px solid var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+.book-empty { color: var(--muted); text-align: center; padding: 40px 16px; line-height: 1.8; }
+.book-detail-question { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 28px; overscroll-behavior: contain; }
+.book-detail-meta { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+.book-question-title { font-size: 21px; line-height: 1.7; font-weight: normal; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 20px; }
+.book-detail-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.book-detail-options li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 2px 18px; line-height: 1.6; }
+.book-detail-options li > span:nth-child(2) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.book-option-circle { width: 36px; height: 36px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; grid-row: span 2; }
+.book-detail-options small { grid-column: 2; font-size: 11px; }
+.book-correct .book-option-circle { color: var(--bg); background: #7cda95; border-color: #7cda95; }
+.book-incorrect .book-option-circle { color: var(--bg); background: #f28b86; border-color: #f28b86; }
+.book-correct small { color: #7cda95; }.book-incorrect small { color: #f28b86; }
+.book-analysis { flex: 0 0 29%; min-height: 120px; overflow-y: auto; border-top: var(--line) solid var(--ink); padding: 16px 28px; overscroll-behavior: contain; }
+.book-analysis h3 { font-size: 16px; margin: 0 0 10px; font-weight: normal; }
+.book-analysis p { font-size: 14px; line-height: 1.8; margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.book-answer-summary { color: var(--accent); }
+.book-storage-note { color: #f28b86; font-size: 12px; }
+.book-page button:focus-visible { outline-offset: -4px; }
+@media (max-width: 760px) {
+  .book-page { height: calc(100svh - 85px); min-height: 500px; padding: 10px; }
+  .book-layout { grid-template-columns: 105px minmax(0, 1fr); gap: 12px; }
+  .book-sidebar { grid-template-rows: 95px minmax(0, 1fr); gap: 14px; }
+  .book-toolbar { gap: 8px; }.book-toolbar h1 { font-size: 16px; }.book-toolbar button { font-size: 11px; padding: 8px; }
+  .book-subject { font-size: 11px; padding: 8px 6px; }.book-count { font-size: 10px; }
+  .book-pane, .book-subjects, .book-portrait { border-width: 2px; }
+  .book-list-title { font-size: 12px; padding: 12px 10px; }
+  .book-question-row { font-size: 13px; padding: 10px; height: 48px; }
+  .book-detail-question { padding: 14px 10px; }.book-question-title { font-size: 17px; }
+  .book-detail-options li { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 8px; font-size: 13px; }
+  .book-option-circle { width: 26px; height: 26px; }.book-detail-options small { font-size: 10px; }
+  .book-analysis { padding: 12px 10px; border-width: 2px; }.book-analysis p { font-size: 12px; }
+}
