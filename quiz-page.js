@@ -5,7 +5,7 @@ let wrongbook = [];
 let wrongbookSaved = true;
 try {
   const saved = JSON.parse(localStorage.getItem(wrongbookKey) || "[]");
-  if (Array.isArray(saved)) wrongbook = saved.filter(entry => entry && typeof entry.prompt === "string" && Array.isArray(entry.options) && Array.isArray(entry.answers) && Array.isArray(entry.selected));
+  if (Array.isArray(saved)) wrongbook = WrongbookData.dedupe(saved.filter(entry => entry && typeof entry.prompt === "string" && Array.isArray(entry.options) && Array.isArray(entry.answers) && Array.isArray(entry.selected)));
 } catch { wrongbookSaved = false; }
 
 function saveWrongbook() {
@@ -19,7 +19,8 @@ function startQuiz() {
   const costs = reservedResources();
   if (Object.entries(costs).some(([name, amount]) => amount > state.resources[name])) return;
   // Construct first, then charge once. Selection is only a reservation until now.
-  const session = QuizEngine.create(window.BIOCHEM_QUESTIONS, state.selected, balance.questions_per_module);
+  const questions = QuestionBank.forSchedule(state.selected, balance.questions_per_module, window.BIOCHEM_SUGAR_QUESTIONS, window.BIOCHEM_QUESTIONS);
+  const session = QuizEngine.create(questions, state.selected, balance.questions_per_module);
   session.mode = "daily";
   session.day = state.dayRemaining;
   session.rewards = {};
@@ -57,6 +58,11 @@ function renderQuestion() {
   document.querySelector("#quiz-module-label").textContent = `${session.modules[moduleIndex]} · ${shortNames[session.modules[moduleIndex]]} · ${question.type === "single" ? "单选题" : "多选题"}`;
   document.querySelector("#quiz-question-count").textContent = `${session.index + 1} / ${session.questions.length}`;
   document.querySelector("#study-title").textContent = question.prompt;
+  document.querySelector(".placeholder-badge").hidden = !question.placeholder;
+  const image = document.querySelector("#study-question-image");
+  image.hidden = !question.image;
+  if (question.image) image.src = question.image;
+  else image.removeAttribute("src");
   const fieldset = document.querySelector("#quiz-options");
   fieldset.replaceChildren();
   const legend = document.createElement("legend");
@@ -77,7 +83,7 @@ function renderQuestion() {
     value.className = "option-text";
     value.textContent = text;
     const marker = document.createElement("span");
-    marker.className = "option-marker";
+    marker.className = "option-marker sr-only";
     input.addEventListener("change", () => {
       QuizEngine.choose(session, index, input.checked);
       document.querySelector("#submit-answer").disabled = !session.selected.length;
@@ -85,7 +91,8 @@ function renderQuestion() {
     label.append(input, circle, value, marker);
     fieldset.append(label);
   });
-  document.querySelector("#quiz-feedback").textContent = question.type === "multiple" ? "请选择所有正确选项，少选或多选都计为答错。" : "选择答案后，点击提交。";
+  document.querySelector("#quiz-feedback").textContent = "";
+  document.querySelector("#quiz-feedback").hidden = true;
   document.querySelector("#quiz-feedback").className = "quiz-feedback";
   document.querySelector("#submit-answer").disabled = true;
   document.querySelector("#next-question").disabled = true;
@@ -110,7 +117,7 @@ function submitQuestion() {
     option.querySelector(".option-marker").textContent = correctOption ? "✓ 正确答案" : wrongSelected ? "× 选择有误" : "";
   });
   if (!result.correct) {
-    wrongbook.push({ ...question, subject: WrongbookData.subjectFor(question, result.module, session.index % session.perModule), selected: [...session.selected], module: result.module, mode: session.mode, day: session.day, recordedAt: new Date().toISOString() });
+    wrongbook = WrongbookData.upsert(wrongbook, { ...question, subject: WrongbookData.subjectFor(question, result.module, session.index % session.perModule), selected: [...session.selected], module: result.module, mode: session.mode, day: session.day, recordedAt: new Date().toISOString() });
     saveWrongbook();
   }
   if (result.moduleCompleted && session.mode !== "challenge") {
@@ -124,6 +131,7 @@ function submitQuestion() {
   document.querySelector("#incorrect-count").textContent = session.incorrect;
   const answer = question.answers.map(index => String.fromCharCode(65 + index)).join("、");
   const feedback = document.querySelector("#quiz-feedback");
+  feedback.hidden = false;
   feedback.textContent = result.correct ? "回答正确！" : `回答错误 · 正确答案：${answer} · 已加入错题本`;
   feedback.className = `quiz-feedback ${result.correct ? "feedback-correct" : "feedback-incorrect"}`;
   document.querySelector("#submit-answer").disabled = true;

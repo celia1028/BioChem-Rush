@@ -77,9 +77,13 @@ function showBookQuestion(entry) {
   document.querySelector("#book-list-view").hidden = true;
   document.querySelector("#book-detail-view").hidden = false;
   document.querySelector("#book-back-list").hidden = false;
-  document.querySelector("#book-detail-meta").textContent = `${entry.subject} · ${entry.type === "multiple" ? "多选题" : "单选题"}${entry.placeholder ? " · 口算占位题" : ""}`;
+  document.querySelector("#book-detail-meta").textContent = `${entry.subject} · ${entry.type === "multiple" ? "多选题" : "单选题"}${entry.id ? ` · ${entry.id}` : ""}${entry.placeholder ? " · 口算占位题" : ""}`;
   const title = document.querySelector("#book-question-title");
   title.textContent = entry.prompt;
+  const image = document.querySelector("#book-question-image");
+  image.hidden = !entry.image;
+  if (entry.image) image.src = entry.image;
+  else image.removeAttribute("src");
   const options = document.querySelector("#book-detail-options");
   options.replaceChildren();
   entry.options.forEach((text, index) => {

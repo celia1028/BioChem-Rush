@@ -21,7 +21,20 @@
     const index = placeholderIndex ? (Number(placeholderIndex[1]) - 1) % 5 : 0;
     return { ...entry, subject: subjectFor(entry, entry.module, index) };
   }
-  const api = { subjects, scheduleSubjects, subjectFor, normalize };
+  function identity(entry) {
+    return typeof entry.id === "string" && entry.id ? entry.id : JSON.stringify([entry.subject, entry.prompt, entry.options]);
+  }
+  function dedupe(entries) {
+    const latest = new Map();
+    for (const entry of entries) {
+      const key = identity(entry);
+      latest.delete(key);
+      latest.set(key, entry);
+    }
+    return [...latest.values()];
+  }
+  function upsert(entries, entry) { return dedupe([...entries, entry]); }
+  const api = { subjects, scheduleSubjects, subjectFor, normalize, dedupe, upsert };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WrongbookData = api;
 })(typeof window !== "undefined" ? window : globalThis);

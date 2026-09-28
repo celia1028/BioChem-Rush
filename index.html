@@ -7,9 +7,9 @@
   <title>BioChem Rush · 酵母的一天</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="quiz.css?v=2">
-  <link rel="stylesheet" href="challenge.css?v=2">
-  <link rel="stylesheet" href="wrongbook.css?v=1">
+  <link rel="stylesheet" href="quiz.css?v=5">
+  <link rel="stylesheet" href="challenge.css?v=3">
+  <link rel="stylesheet" href="wrongbook.css?v=2">
 </head>
 <body>
   <main class="game" aria-label="BioChem Rush 游戏主页">
@@ -87,10 +87,10 @@
       <div class="quiz-content" id="quiz-content">
         <p class="placeholder-badge">口算占位题 · 用于流程测试</p>
         <h1 id="study-title" tabindex="-1"></h1>
+        <img class="question-image" id="study-question-image" alt="题目结构式" hidden>
         <fieldset class="quiz-options" id="quiz-options"><legend class="sr-only">选择答案</legend></fieldset>
-        <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
       </div>
-      <footer class="quiz-question-footer"><button class="outlined quiz-action" id="submit-answer" disabled>提交</button><button class="outlined quiz-action" id="next-question" disabled>下一题</button></footer>
+      <footer class="quiz-question-footer"><p class="quiz-feedback" id="quiz-feedback" role="status" hidden></p><button class="outlined quiz-action" id="submit-answer" disabled>提交</button><button class="outlined quiz-action" id="next-question" disabled>下一题</button></footer>
     </section>
   </section>
   <section class="book-page" id="wrongbook-page" aria-labelledby="book-heading" hidden>
@@ -108,6 +108,7 @@
         <div class="book-detail-question" id="book-detail-question">
           <p class="book-detail-meta" id="book-detail-meta"></p>
           <h2 class="book-question-title" id="book-question-title" tabindex="-1"></h2>
+          <img class="book-question-image" id="book-question-image" alt="题目结构式" hidden>
           <ol class="book-detail-options" id="book-detail-options" aria-label="选项与作答记录"></ol>
         </div>
         <section class="book-analysis" id="book-analysis" aria-labelledby="book-analysis-title">
@@ -123,11 +124,13 @@
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
   <script src="data/balance-v1.js" defer></script>
   <script src="data/placeholder-questions.js?v=2" defer></script>
-  <script src="wrongbook-data.js" defer></script>
+  <script src="data/questions/糖类.js?v=2" defer></script>
+  <script src="question-bank.js" defer></script>
+  <script src="wrongbook-data.js?v=2" defer></script>
   <script src="quiz-engine.js" defer></script>
   <script src="challenge-engine.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="quiz-page.js?v=2" defer></script>
+  <script src="quiz-page.js?v=4" defer></script>
   <script src="challenge-page.js" defer></script>
   <script src="wrongbook-page.js" defer></script>
 </body>
