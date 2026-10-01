@@ -2,9 +2,20 @@
 (function (root) {
   "use strict";
   const api = {
-    create(questions, modules, perModule = 5) {
-      if (questions.length !== modules.length * perModule) throw new Error("Question count does not match schedule");
-      return { questions, modules: [...modules], perModule, index: 0, selected: [], submitted: false, finished: false, correct: 0, incorrect: 0, results: [] };
+    create(questions, modules, quantities) {
+      const moduleCounts = Array.isArray(quantities) ? [...quantities] : modules.map(() => quantities);
+      if (!modules.length || moduleCounts.length !== modules.length || moduleCounts.some(count => !Number.isInteger(count) || count < 1)) throw new Error("Invalid module question counts");
+      let total = 0;
+      const moduleEnds = moduleCounts.map(count => total += count);
+      if (questions.length !== total) throw new Error("Question count does not match schedule");
+      return { questions, modules: [...modules], moduleCounts, moduleEnds, index: 0, selected: [], submitted: false, finished: false, correct: 0, incorrect: 0, results: [] };
+    },
+    moduleIndex(session) {
+      return session.moduleEnds.findIndex(end => session.index < end);
+    },
+    moduleQuestionIndex(session) {
+      const index = api.moduleIndex(session);
+      return session.index - (index > 0 ? session.moduleEnds[index - 1] : 0);
     },
     choose(session, index, checked = true) {
       if (session.submitted || session.finished) return;
@@ -17,11 +28,11 @@
       if (session.finished || session.submitted || !session.selected.length) return null;
       const question = session.questions[session.index];
       const correct = session.selected.length === question.answers.length && question.answers.every(index => session.selected.includes(index));
-      const result = { questionId: question.id, selected: [...session.selected], correct, module: session.modules[Math.floor(session.index / session.perModule)] };
+      const result = { questionId: question.id, selected: [...session.selected], correct, module: session.modules[api.moduleIndex(session)] };
       session.results.push(result);
       session[correct ? "correct" : "incorrect"] += 1;
       session.submitted = true;
-      return { ...result, moduleCompleted: (session.index + 1) % session.perModule === 0 };
+      return { ...result, moduleCompleted: session.index + 1 === session.moduleEnds[api.moduleIndex(session)] };
     },
     next(session) {
       if (!session.submitted || session.finished) return false;

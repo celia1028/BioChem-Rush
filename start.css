@@ -1,0 +1,21 @@
+/* start.aseprite: two-line title, biohazard seal and two centered buttons. */
+.start-page { position: relative; width: min(1280px, 100%); aspect-ratio: 16 / 9; container-type: inline-size; background: var(--bg); box-shadow: 0 0 0 1px #293128; }
+.start-title { position: absolute; left: 28%; top: 6%; width: 40%; margin: 0; font-weight: normal; font-size: 8.6cqw; line-height: 1.05; letter-spacing: -.045em; }
+.start-title-top { display: block; }
+.start-title-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: .4cqw; }
+.start-emblem { width: 11cqw; height: 11cqw; flex-shrink: 0; border: .35cqw solid var(--ink); border-radius: 50%; padding: 1cqw; }
+.start-action { position: absolute; left: 36.5%; width: 24%; height: 10%; border: .35cqw solid var(--ink); border-radius: 2cqw; font-size: 2cqw; letter-spacing: .16em; }
+#start-game { top: 52.3%; }
+#exit-game { top: 70%; }
+.start-action:hover { background: var(--ink); color: var(--bg); }
+.start-action:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+.exit-page { width: min(720px, 100%); text-align: center; padding: 48px 24px; line-height: 1.8; }
+.exit-page h1 { font-size: 24px; font-weight: normal; }.exit-page p { color: var(--muted); }
+.exit-page button { padding: 12px 24px; border: 2px solid var(--ink); margin-top: 20px; }
+@media(max-width:760px) {
+  .start-page { aspect-ratio: auto; height: min(720px, calc(100svh - 80px)); min-height: 420px; }
+  .start-title { left: 12%; top: 12%; width: 76%; font-size: 16cqw; }
+  .start-emblem { width: 21cqw; height: 21cqw; border-width: 3px; padding: 2cqw; }
+  .start-action { left: 20%; width: 60%; height: 10%; min-height: 44px; border-width: 3px; border-radius: 20px; font-size: 20px; }
+  #start-game { top: 55%; } #exit-game { top: 74%; }
+}

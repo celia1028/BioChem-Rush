@@ -4,7 +4,7 @@ const balance = window.BIOCHEM_BALANCE;
 const dialog = document.querySelector("#detail-dialog");
 const moduleButtons = [...document.querySelectorAll(".module")];
 const groupTabs = [...document.querySelectorAll('[role="tab"]')];
-const state = { group: 1, selected: [], resources: {}, yeastCount: 1, dayRemaining: 7, quiz: null };
+const state = { group: 1, selected: [], resources: {}, yeastCount: 1, dayRemaining: 7, quiz: null, questionAttempts: new Map() };
 const shortNames = {
   "1A": "糖", "1B": "脂肪", "1C": "蛋白质与氨基酸", "1D": "核酸与核苷酸",
   "2A": "糖代谢", "2B": "脂代谢", "2C": "维生素", "2D": "酶与代谢调控"
@@ -63,7 +63,7 @@ function render() {
       const codeLabel = document.createElement("strong");
       codeLabel.textContent = code;
       const name = document.createElement("span");
-      name.textContent = shortNames[code];
+      name.textContent = `${shortNames[code]} · ${balance.modules[code].questions} 题`;
       slot.append(codeLabel, name);
     }
   });
@@ -81,8 +81,8 @@ function render() {
     button.setAttribute("aria-label", `添加 ${code} ${module.name}`);
     button.querySelector(".module-name").textContent = shortNames[code];
     button.querySelector(".module-cost").textContent = missing.length && !full
-      ? missing.join(" · ") : `消耗 ${resourceList(module.cost, true)}`;
-    button.title = `${code} ${module.name}\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
+      ? missing.join(" · ") : `消耗 ${resourceList(module.cost, true)} · ${module.questions} 题`;
+    button.title = `${code} ${module.name} · ${module.questions} 题\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
   });
   const gameOver = !Object.keys(balance.modules).some(code => !missingResources(code, Object.fromEntries(Object.keys(state.resources).map(name => [name, 0]))).length);
   document.querySelector("#reset-schedule").disabled = state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver);
@@ -90,7 +90,7 @@ function render() {
   document.querySelector("#start-schedule").disabled = state.dayRemaining > 0 && !full;
   document.querySelector("#start-schedule").textContent = state.dayRemaining === 0 ? "进入试炼" : "开始日程";
   const hasNextOption = Object.keys(balance.modules).some(code => !missingResources(code, reserved).length);
-  document.querySelector("#schedule-hint").textContent = state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 已预留 ${reserved.ATP} ATP`
+  document.querySelector("#schedule-hint").textContent = state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 共 ${state.selected.reduce((sum, code) => sum + balance.modules[code].questions, 0)} 题 · 已预留 ${reserved.ATP} ATP`
     : !hasNextOption ? "可用资源不足以排满日程，请重置后重新安排。"
       : state.selected.length ? `还可选择 ${balance.modules_per_day - state.selected.length} 个 · 已预留 ${reserved.ATP} ATP`
         : "先选 4 个模块，再开始答题。选择时预留物资。";
@@ -123,6 +123,7 @@ document.querySelector("#reset-schedule").addEventListener("click", () => {
     state.dayRemaining = balance.days_per_round;
     state.yeastCount = 1;
     state.quiz = null;
+    state.questionAttempts = new Map();
   }
   state.selected = [];
   render();

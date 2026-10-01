@@ -19,8 +19,9 @@ function startQuiz() {
   const costs = reservedResources();
   if (Object.entries(costs).some(([name, amount]) => amount > state.resources[name])) return;
   // Construct first, then charge once. Selection is only a reservation until now.
-  const questions = QuestionBank.forSchedule(state.selected, balance.questions_per_module, window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects);
-  const session = QuizEngine.create(questions, state.selected, balance.questions_per_module);
+  const counts = state.selected.map(code => balance.modules[code].questions);
+  const questions = QuestionBank.forSchedule(state.selected, counts, window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects, Math.random, state.questionAttempts);
+  const session = QuizEngine.create(questions, state.selected, counts);
   session.mode = "daily";
   session.day = state.dayRemaining;
   session.rewards = {};
@@ -36,7 +37,7 @@ function startQuiz() {
 
 function renderProgress() {
   const session = state.quiz;
-  const current = Math.floor(session.index / session.perModule);
+  const current = QuizEngine.moduleIndex(session);
   const list = document.querySelector("#study-modules");
   list.replaceChildren();
   session.modules.forEach((code, index) => {
@@ -52,7 +53,7 @@ function renderProgress() {
 function renderQuestion() {
   const session = state.quiz;
   const question = session.questions[session.index];
-  const moduleIndex = Math.floor(session.index / session.perModule);
+  const moduleIndex = QuizEngine.moduleIndex(session);
   document.querySelector("#correct-count").textContent = session.correct;
   document.querySelector("#incorrect-count").textContent = session.incorrect;
   document.querySelector("#quiz-module-label").textContent = `${session.modules[moduleIndex]} · ${shortNames[session.modules[moduleIndex]]} · ${question.type === "single" ? "单选题" : "多选题"}`;
@@ -114,6 +115,7 @@ function submitQuestion() {
   const result = QuizEngine.submit(session);
   if (!result) return;
   const question = session.questions[session.index];
+  state.questionAttempts.set(question.id, (state.questionAttempts.get(question.id) || 0) + 1);
   document.querySelectorAll(".quiz-option").forEach((option, index) => {
     option.querySelector("input").disabled = true;
     const correctOption = question.answers.includes(index);
@@ -123,7 +125,7 @@ function submitQuestion() {
     option.querySelector(".option-marker").textContent = correctOption ? "✓ 正确答案" : wrongSelected ? "× 选择有误" : "";
   });
   if (!result.correct) {
-    wrongbook = WrongbookData.upsert(wrongbook, { ...question, subject: WrongbookData.subjectFor(question, result.module, session.index % session.perModule), selected: [...session.selected], module: result.module, mode: session.mode, day: session.day, recordedAt: new Date().toISOString() });
+    wrongbook = WrongbookData.upsert(wrongbook, { ...question, subject: WrongbookData.subjectFor(question, result.module, QuizEngine.moduleQuestionIndex(session)), selected: [...session.selected], module: result.module, mode: session.mode, day: session.day, recordedAt: new Date().toISOString() });
     saveWrongbook();
   }
   if (result.moduleCompleted && session.mode !== "challenge") {

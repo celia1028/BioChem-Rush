@@ -12,7 +12,7 @@
       if (state.dayRemaining !== 0 || (state.quiz && !state.quiz.finished)) return null;
       if (Object.keys(api.shortfall(state.resources, config.trial.cost)).length) return null;
       if (questions.length !== config.trial.questions) throw new Error('Trial question count mismatch');
-      const session = quiz.create(questions, modules, config.trial.questions / modules.length);
+      const session = quiz.create(questions, modules, modules.map(code => config.trial.module_questions[code]));
       session.mode = 'challenge';
       session.paidCost = { ...config.trial.cost };
       session.settled = false;

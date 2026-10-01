@@ -35,7 +35,7 @@ function advanceToChallenge() {
 }
 
 function startChallenge() {
-  const session = ChallengeEngine.begin(state, balance, QuestionBank.forSchedule(ChallengeEngine.modules, balance.questions_per_module, window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects));
+  const session = ChallengeEngine.begin(state, balance, QuestionBank.forSchedule(ChallengeEngine.modules, ChallengeEngine.modules.map(code => balance.trial.module_questions[code]), window.BIOCHEM_QUESTION_BANK, WrongbookData.scheduleSubjects, Math.random, state.questionAttempts));
   if (!session) return;
   setQuizMode("challenge");
   document.querySelector(".game").hidden = true;
@@ -46,7 +46,7 @@ function startChallenge() {
 
 function renderChallengeRate() {
   const session = state.quiz;
-  // Deliberately use all 20 questions, not only the submitted questions.
+  // Accuracy uses the full trial length, including unanswered questions.
   const percent = session.correct / session.questions.length * 100;
   document.querySelector("#challenge-growth-fill").style.setProperty("--accuracy", `${percent}%`);
   document.querySelector("#challenge-percentage").textContent = `${Number(percent.toFixed(1))}%`;

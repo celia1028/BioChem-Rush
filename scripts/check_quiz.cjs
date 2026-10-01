@@ -5,8 +5,12 @@ const bank = require('../data/questions/all.js');
 const mapping = require('../wrongbook-data.js').scheduleSubjects;
 const balance = require('../data/balance-v1.json');
 const modules = ['2B', '1B', '1C', '1D'];
-const questions = draw.forSchedule(modules, 5, bank, mapping);
-const s = engine.create(questions, modules);
+const counts = modules.map(code => balance.modules[code].questions);
+const questions = draw.forSchedule(modules, counts, bank, mapping);
+const s = engine.create(questions, modules, counts);
+const ends = counts.map((_, index) => counts.slice(0, index + 1).reduce((sum, n) => sum + n, 0));
+assert.throws(() => engine.create(questions, modules, [1, 2]));
+assert.throws(() => engine.create(questions, modules, [4, 4, 0, 6]));
 function wrongAnswers(q) {
   const extra = q.options.findIndex((_, index) => !q.answers.includes(index));
   return extra >= 0 ? [extra] : q.answers.slice(0, -1);
@@ -17,13 +21,17 @@ let rewardCount = 0;
 const stock = { ...balance.initial_resources };
 for (const code of modules) for (const [name, cost] of Object.entries(balance.modules[code].cost)) stock[name] -= cost;
 assert(Object.values(stock).every(value => value >= 0));
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < questions.length; i++) {
   const q = questions[i];
   const choices = i === 1 ? wrongAnswers(q) : q.answers;
   for (const index of choices) engine.choose(s, index);
-  assert.equal(Math.floor(s.index / 5), Math.floor(i / 5));
+  assert.equal(engine.moduleIndex(s), ends.findIndex(end => i < end));
+  const start = engine.moduleIndex(s) > 0 ? ends[engine.moduleIndex(s) - 1] : 0;
+  assert.equal(engine.moduleQuestionIndex(s), i - start);
   const result = engine.submit(s);
   assert.equal(result.correct, i !== 1);
+  assert.equal(result.moduleCompleted, ends.includes(i + 1));
+  assert.equal(result.module, modules[ends.findIndex(end => i < end)]);
   assert.equal(engine.submit(s), null, 'No double scoring or double reward');
   engine.choose(s, 3);
   assert.deepEqual(s.selected, choices, 'Cannot edit after submission');
@@ -33,14 +41,14 @@ for (let i = 0; i < 20; i++) {
   }
   assert(engine.next(s));
 }
-assert.equal(s.correct, 19);
+assert.equal(s.correct, questions.length - 1);
 assert.equal(s.incorrect, 1);
-assert.equal(s.results.length, 20);
+assert.equal(s.results.length, questions.length);
 assert.equal(rewardCount, 4);
-assert.equal(stock.ATP, 112);
-assert.equal(stock.脂肪酸, 2);
-assert.equal(stock.氨基酸, 1);
-assert.equal(stock.核苷酸, 2);
+assert.equal(stock.ATP, 64);
+assert.equal(stock.脂肪酸, 4);
+assert.equal(stock.氨基酸, 2);
+assert.equal(stock.核苷酸, 1);
 assert.equal(s.finished, true);
 assert.equal(engine.next(s), false);
 const multi = bank['糖类'].find(q => q.type === 'multiple' && q.answers.length < q.options.length);
@@ -53,4 +61,13 @@ const t = engine.create([multi], ['1A'], 1);
 engine.choose(t, 0); engine.choose(t, 0, false);
 assert.deepEqual(t.selected, []);
 assert.equal(engine.submit(t), null);
-console.log('PASS: real 20-question schedule, exact single/multiple grading, locks, 4 module boundaries, single settlement and inventory totals.');
+console.log('PASS: variable-length real schedule, exact single/multiple grading, locks, 4 module boundaries, single settlement and inventory totals.');
+
+const repeated = engine.create(bank['糖类'].slice(0,8), ['1A','1A','1A','1A'], [2,2,2,2]);
+const boundaries = [];
+for (let index=0; index<8; index++) {
+  repeated.questions[index].answers.forEach(answer => engine.choose(repeated, answer));
+  if (engine.submit(repeated).moduleCompleted) boundaries.push(index+1);
+  engine.next(repeated);
+}
+assert.deepEqual(boundaries, [2,4,6,8]);
