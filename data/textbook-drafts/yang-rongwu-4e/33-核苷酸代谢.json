@@ -1,0 +1,945 @@
+[
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于从头与补救合成，哪些说法正确？",
+    "options": [
+      "从头合成从简单小分子构建核苷酸，步骤及能耗较多",
+      "补救利用已有碱基或核苷",
+      "不同细胞可对两条路径具有不同依赖",
+      "核苷酸既作核酸原料，也有供能和辅酶等用途",
+      "补救合成必须先完全氧化碱基再重新建环",
+      "从头合成不用ATP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "从头合成从简单小分子构建核苷酸，步骤及能耗较多；补救利用已有碱基或核苷；不同细胞可对两条路径具有不同依赖；核苷酸既作核酸原料，也有供能和辅酶等用途。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤环的原子来源，哪些说法正确？",
+    "options": [
+      "Gly提供C4、C5和N7",
+      "Gln提供N3和N9",
+      "Asp提供N1，CO₂提供C6",
+      "N¹⁰-甲酰THF提供C2和C8",
+      "全部四个氮原子均来自游离氨",
+      "Gly只提供嘌呤C6"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Gly提供C4、C5和N7；Gln提供N3和N9；Asp提供N1，CO₂提供C6；N¹⁰-甲酰THF提供C2和C8。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "嘌呤环C2和C8来自____，C6来自____，N1来自____。",
+    "options": [],
+    "answers": [
+      [
+        "N10-甲酰四氢叶酸",
+        "N¹⁰-甲酰四氢叶酸",
+        "甲酰四氢叶酸"
+      ],
+      [
+        "CO₂",
+        "CO2",
+        "无机碳"
+      ],
+      [
+        "天冬氨酸",
+        "Asp"
+      ]
+    ],
+    "explanation": "一碳单位供两个甲酰碳，无机碳供C6，Asp只保留其氨基氮进入N1。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于PRPP形成与功能，哪些说法正确？",
+    "options": [
+      "ATP磷酸化核糖C5形成PRPP",
+      "核糖-5-磷酸主要可来自PPP",
+      "PRPP合酶将ATP的焦磷酸部分转至核糖C1",
+      "ATP转为AMP",
+      "PRPP也参与补救、嘧啶及某些氨基酸和辅酶合成",
+      "PRPP只用于GMP合成"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "核糖-5-磷酸主要可来自PPP；PRPP合酶将ATP的焦磷酸部分转至核糖C1；ATP转为AMP；PRPP也参与补救、嘧啶及某些氨基酸和辅酶合成。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤合成的承诺步骤，哪些说法正确？",
+    "options": [
+      "PPAT用Asp提供N9",
+      "Gln:PRPP酰胺转移酶PPAT替换PRPP的焦磷酸基",
+      "形成5-磷酸核糖胺",
+      "Gln侧链氮成为N9",
+      "嘌呤环在磷酸核糖上逐步装配",
+      "先完整合成游离嘌呤环后才接核糖是嘌呤从头的通常方式"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Gln:PRPP酰胺转移酶PPAT替换PRPP的焦磷酸基；形成5-磷酸核糖胺；Gln侧链氮成为N9；嘌呤环在磷酸核糖上逐步装配。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于GAR、FGAR和FGAM形成，哪些说法正确？",
+    "options": [
+      "Gly加入形成GAR并消耗ATP",
+      "甲酰THF供甲酰基形成FGAR",
+      "第二个Gln氮加入形成FGAM并耗ATP",
+      "这些反应逐步引入C4/C5/N7、C8和N3",
+      "FGAR甲酰碳来自尿素",
+      "FGAM形成不涉及任何氮供体"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Gly加入形成GAR并消耗ATP；甲酰THF供甲酰基形成FGAR；第二个Gln氮加入形成FGAM并耗ATP；这些反应逐步引入C4/C5/N7、C8和N3。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于AIR、CAIR与SAICAR形成，哪些说法正确？",
+    "options": [
+      "AIR羧化必须依赖Rubisco和光照",
+      "FGAM闭合咪唑环形成AIR并耗ATP",
+      "无机碳加入形成CAIR",
+      "Asp加入形成SAICAR并消耗ATP",
+      "哺乳动物CAIR/SAICAR步骤可由多功能蛋白衔接",
+      "SAICAR直接就是AMP"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "FGAM闭合咪唑环形成AIR并耗ATP；无机碳加入形成CAIR；Asp加入形成SAICAR并消耗ATP；哺乳动物CAIR/SAICAR步骤可由多功能蛋白衔接。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于IMP环闭合的最后步骤，哪些说法正确？",
+    "options": [
+      "AICAR接受第二个甲酰基形成FAICAR",
+      "FAICAR环化形成IMP",
+      "IMP是两大嘌呤支路的共同前体",
+      "第二甲酰基成为N9",
+      "IMP首先还原成尿酸才可形成AMP",
+      "SAICAR去延胡索酸形成AICAR"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "SAICAR去延胡索酸形成AICAR；AICAR接受第二个甲酰基形成FAICAR；FAICAR环化形成IMP；IMP是两大嘌呤支路的共同前体。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "关于IMP到AMP，哪一项说法错误？",
+    "options": [
+      "IMP与Asp形成腺苷酸琥珀酸",
+      "此步骤消耗GTP",
+      "再裂解释放延胡索酸并形成AMP",
+      "Asp提供AMP的外环氨基氮",
+      "Gln提供该步唯一氨基氮"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "IMP与Asp形成腺苷酸琥珀酸；此步骤消耗GTP；再裂解释放延胡索酸并形成AMP；Asp提供AMP的外环氨基氮。 错误选项所述“Gln提供该步唯一氨基氮”不成立。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于IMP到GMP，哪些说法正确？",
+    "options": [
+      "IMP脱氢形成XMP",
+      "XMP从Gln获得氮形成GMP",
+      "GMP合成酶消耗ATP至AMP和PPi",
+      "AMP/GMP支路交叉使用GTP/ATP有助于平衡两类核苷酸",
+      "XMP只是脱去核糖的黄嘌呤",
+      "GMP分支只用GTP而AMP分支只用ATP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "IMP脱氢形成XMP；XMP从Gln获得氮形成GMP；GMP合成酶消耗ATP至AMP和PPi；AMP/GMP支路交叉使用GTP/ATP有助于平衡两类核苷酸。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "IMP合成AMP的支路消耗____，合成GMP的支路消耗____。",
+    "options": [],
+    "answers": [
+      [
+        "GTP"
+      ],
+      [
+        "ATP"
+      ]
+    ],
+    "explanation": "交叉耗能有利于腺嘌呤和鸟嘌呤核苷酸池的协调。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤小体与嘌呤核苷酸循环，哪些说法正确？",
+    "options": [
+      "嘌呤小体是固定双层脂膜细胞器",
+      "嘌呤核苷酸循环直接将尿素变为ATP",
+      "嘌呤合成酶可暂时聚集成嘌呤小体",
+      "线粒体附近的聚集有利于底物及一碳单位供应",
+      "肌肉AMP脱氨成IMP，再经Asp恢复AMP",
+      "该循环可形成延胡索酸以补充TCA中间物"
+    ],
+    "answers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "嘌呤合成酶可暂时聚集成嘌呤小体；线粒体附近的聚集有利于底物及一碳单位供应；肌肉AMP脱氨成IMP，再经Asp恢复AMP；该循环可形成延胡索酸以补充TCA中间物。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶从头合成的原子来源与顺序，哪些说法正确？",
+    "options": [
+      "先形成嘧啶环，再与PRPP连接",
+      "氨甲酰磷酸提供C2与N3",
+      "Asp提供N1及C4/C5/C6",
+      "最先形成的核苷酸为OMP，再脱羧生成UMP",
+      "嘧啶环全部在核糖上逐步装配",
+      "Gly提供嘧啶环三个碳"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "先形成嘧啶环，再与PRPP连接；氨甲酰磷酸提供C2与N3；Asp提供N1及C4/C5/C6；最先形成的核苷酸为OMP，再脱羧生成UMP。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于CPS2与ATCase，哪些说法正确？",
+    "options": [
+      "ATCase直接形成dTMP",
+      "哺乳动物胞质CPS2用Gln、无机碳及两个ATP",
+      "ATCase使氨甲酰磷酸与Asp形成氨甲酰Asp",
+      "哺乳动物主要调控位点为CPS2",
+      "经典细菌ATCase是重要调控位点",
+      "CPS2以NAG为唯一激活剂并用于尿素循环"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "哺乳动物胞质CPS2用Gln、无机碳及两个ATP；ATCase使氨甲酰磷酸与Asp形成氨甲酰Asp；哺乳动物主要调控位点为CPS2；经典细菌ATCase是重要调控位点。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于二氢乳清酸到UMP，哪些说法正确？",
+    "options": [
+      "OMP脱羧形成UMP",
+      "DHODH将乳清酸还原成UDP",
+      "OMP脱羧先去掉全部核糖",
+      "氨甲酰Asp闭环生成二氢乳清酸",
+      "哺乳动物DHODH在线粒体内膜将其氧化为乳清酸",
+      "乳清酸磷酸核糖转移酶用PRPP形成OMP"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "氨甲酰Asp闭环生成二氢乳清酸；哺乳动物DHODH在线粒体内膜将其氧化为乳清酸；乳清酸磷酸核糖转移酶用PRPP形成OMP；OMP脱羧形成UMP。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶合成的多功能酶和CTP，哪些说法正确？",
+    "options": [
+      "哺乳动物CAD包含CPS2、ATCase、二氢乳清酸酶功能",
+      "UMP合酶含OPRT与OMP脱羧酶两种功能",
+      "UMP先磷酸化至UTP",
+      "CTP合酶用Gln及ATP使UTP转为CTP",
+      "CAD的D就是线粒体DHODH并与其他两功能同链",
+      "CTP合酶直接将CMP还原为dCTP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "哺乳动物CAD包含CPS2、ATCase、二氢乳清酸酶功能；UMP合酶含OPRT与OMP脱羧酶两种功能；UMP先磷酸化至UTP；CTP合酶用Gln及ATP使UTP转为CTP。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "哺乳动物前三步嘧啶合成多功能酶简称____，后两步多功能酶叫____。",
+    "options": [],
+    "answers": [
+      [
+        "CAD"
+      ],
+      [
+        "UMP合酶",
+        "UMP synthase"
+      ]
+    ],
+    "explanation": "CAD与线粒体DHODH分开；UMP合酶完成加磷酸核糖及OMP脱羧。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶合成的酶聚集，哪些说法正确？",
+    "options": [
+      "CTP及ADP可使其活性受到反馈限制",
+      "所有相分离都必使任何酶不可逆变性",
+      "嘧啶小体永远没有动态解聚能力",
+      "酶可形成动态代谢子以提高代谢协调",
+      "CTP合酶的聚集状态可随底物和产物改变",
+      "UTP及ATP可促进教材所述活性聚集状态"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "酶可形成动态代谢子以提高代谢协调；CTP合酶的聚集状态可随底物和产物改变；UTP及ATP可促进教材所述活性聚集状态；CTP及ADP可使其活性受到反馈限制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤碱基补救，哪些说法正确？",
+    "options": [
+      "HGPRT使次黄嘌呤形成IMP",
+      "HGPRT也使鸟嘌呤形成GMP",
+      "反应产生PPi，水解有利于向前",
+      "HGPRT直接使腺嘌呤形成AMP",
+      "APRT不用磷酸核糖而只用游离葡萄糖",
+      "APRT使腺嘌呤与PRPP形成AMP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "APRT使腺嘌呤与PRPP形成AMP；HGPRT使次黄嘌呤形成IMP；HGPRT也使鸟嘌呤形成GMP；反应产生PPi，水解有利于向前。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "次黄嘌呤和鸟嘌呤的磷酸核糖补救酶简称____，供体为____。",
+    "options": [],
+    "answers": [
+      [
+        "HGPRT",
+        "HPRT"
+      ],
+      [
+        "PRPP"
+      ]
+    ],
+    "explanation": "HGPRT把磷酸核糖转给两种嘌呤碱基，形成IMP/GMP。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于核苷补救和dTMP补救，哪些说法正确？",
+    "options": [
+      "许多核苷药物须先经胞内磷酸化活化",
+      "核苷激酶把核苷直接变成游离碱基",
+      "所有核苷类似物无须活化即可充当聚合酶NTP底物",
+      "核苷磷酸化酶可逆地联系碱基、核糖-1-磷酸与核苷",
+      "核苷激酶消耗ATP形成核苷酸",
+      "胸苷激酶使胸苷形成dTMP"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "核苷磷酸化酶可逆地联系碱基、核糖-1-磷酸与核苷；核苷激酶消耗ATP形成核苷酸；胸苷激酶使胸苷形成dTMP；许多核苷药物须先经胞内磷酸化活化。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于NMP与NDP激酶，哪些说法正确？",
+    "options": [
+      "ATP常作为其他NTP合成的磷酸供体",
+      "部分ATP/GTP可直接由能量代谢生成",
+      "NDP激酶只磷酸化GDP而不能作用其他NDP",
+      "NMP直接转NTP总是只需一个磷酸转移",
+      "NMP激酶通常有碱基选择性，部分可接受核糖和脱氧核糖底物",
+      "NDP激酶对多种碱基与戊糖较宽容"
+    ],
+    "answers": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "NMP激酶通常有碱基选择性，部分可接受核糖和脱氧核糖底物；NDP激酶对多种碱基与戊糖较宽容；ATP常作为其他NTP合成的磷酸供体；部分ATP/GTP可直接由能量代谢生成。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于核糖核苷酸还原酶RNR，哪些说法正确？",
+    "options": [
+      "改变的是核糖2′位羟基",
+      "其催化依赖自由基化学",
+      "不同类别RNR的自由基系统并不全都相同",
+      "它把核苷酸的嘌呤环还原成嘧啶环",
+      "所有RNR都必须作用于NMP",
+      "常将NDP还原为dNDP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "常将NDP还原为dNDP；改变的是核糖2′位羟基；其催化依赖自由基化学；不同类别RNR的自由基系统并不全都相同。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "关于大肠杆菌经典I类RNR，哪一项说法错误？",
+    "options": [
+      "酪氨酸自由基和二铁中心有重要作用",
+      "Cys相关反应传递自由基并形成还原所需氧化还原变化",
+      "催化后酶内二硫键需要重新还原",
+      "酪氨酸自由基是需要每轮外源重新补充的核苷酸底物",
+      "R1与R2相互配合"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "R1与R2相互配合；酪氨酸自由基和二铁中心有重要作用；Cys相关反应传递自由基并形成还原所需氧化还原变化；催化后酶内二硫键需要重新还原。 错误选项所述“酪氨酸自由基是需要每轮外源重新补充的核苷酸底物”不成立。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于RNR还原力与抑制，哪些说法正确？",
+    "options": [
+      "羟基脲的主要作用是激活核糖2′羟基再生",
+      "硫氧还蛋白或谷氧还蛋白可参与还原酶再生",
+      "最终还原力可来自NADPH",
+      "硫氧还蛋白还原酶参与电子传递",
+      "羟基脲可破坏经典RNR的自由基而抑制反应",
+      "最终还原剂必须是O₂"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "硫氧还蛋白或谷氧还蛋白可参与还原酶再生；最终还原力可来自NADPH；硫氧还蛋白还原酶参与电子传递；羟基脲可破坏经典RNR的自由基而抑制反应。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "经典RNR系统的最终电子来源常为____，电子可经____传给还原酶。",
+    "options": [],
+    "answers": [
+      [
+        "NADPH"
+      ],
+      [
+        "硫氧还蛋白",
+        "thioredoxin",
+        "谷氧还蛋白",
+        "glutaredoxin"
+      ]
+    ],
+    "explanation": "NADPH经相应还原系统维持载电子小蛋白和RNR还原态。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于dTMP从头形成，哪些说法正确？",
+    "options": [
+      "N⁵,N¹⁰-亚甲基THF供一碳并参与还原",
+      "该叶酸转成DHF",
+      "DHFR以NADPH使DHF再生为THF",
+      "胸苷酸合酶直接把UMP转成TTP",
+      "亚甲基THF供碳后原样不变，无须再生",
+      "dUMP由胸苷酸合酶甲基化为dTMP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "dUMP由胸苷酸合酶甲基化为dTMP；N⁵,N¹⁰-亚甲基THF供一碳并参与还原；该叶酸转成DHF；DHFR以NADPH使DHF再生为THF。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "dUMP变dTMP由____催化，一碳供体为____。",
+    "options": [],
+    "answers": [
+      [
+        "胸苷酸合酶",
+        "thymidylate synthase",
+        "TS"
+      ],
+      [
+        "N5,N10-亚甲基四氢叶酸",
+        "N⁵,N¹⁰-亚甲基四氢叶酸",
+        "亚甲基四氢叶酸"
+      ]
+    ],
+    "explanation": "dTMP形成依赖叶酸一碳代谢，并将还原型叶酸氧化为DHF。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于dUTP酶和叶酸一碳再生，哪些说法正确？",
+    "options": [
+      "丝氨酸羟甲基转移酶生成甲羟戊酸",
+      "dUTP酶水解dUTP生成dUMP与PPi",
+      "降低dUTP有助于减少U误入DNA",
+      "Ser羟甲基转移酶可用Ser使THF获得亚甲基",
+      "该转移酶需要PLP并产生Gly",
+      "dUTP浓度越高越能防止U误入DNA"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "dUTP酶水解dUTP生成dUMP与PPi；降低dUTP有助于减少U误入DNA；Ser羟甲基转移酶可用Ser使THF获得亚甲基；该转移酶需要PLP并产生Gly。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤合成的反馈，哪些说法正确？",
+    "options": [
+      "GMP反馈限制GMP支路",
+      "AMP同时强烈激活自己支路与共同路径",
+      "GMP越多，IMP→GMP通量越不受限制",
+      "IMP、AMP及GMP可限制早期从头合成",
+      "PRPP可激活PPAT",
+      "AMP反馈抑制AMP支路"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "IMP、AMP及GMP可限制早期从头合成；PRPP可激活PPAT；AMP反馈抑制AMP支路；GMP反馈限制GMP支路。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶合成的反馈，哪些说法正确？",
+    "options": [
+      "细菌和哺乳动物调节位点及机制完全一样",
+      "经典细菌ATCase受CTP反馈抑制",
+      "ATP可激活细菌ATCase以协调嘌呤和嘧啶",
+      "哺乳动物CPS2受UTP相关反馈抑制",
+      "PRPP可激活哺乳动物CPS2",
+      "NAG是哺乳动物CPS2的主要反馈抑制产物"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "经典细菌ATCase受CTP反馈抑制；ATP可激活细菌ATCase以协调嘌呤和嘧啶；哺乳动物CPS2受UTP相关反馈抑制；PRPP可激活哺乳动物CPS2。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于RNR的活性与特异性位点，哪些说法正确？",
+    "options": [
+      "S位点和C位点是同一个无法区分的功能位点",
+      "A位点控制整体开关，ATP激活、dATP抑制",
+      "S位点调节不同NDP底物的选择",
+      "C位点是真正发生催化的底物位点",
+      "此分工有助于维持平衡的dNTP池",
+      "A位点只选择GDP而不影响总活性"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "A位点控制整体开关，ATP激活、dATP抑制；S位点调节不同NDP底物的选择；C位点是真正发生催化的底物位点；此分工有助于维持平衡的dNTP池。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于RNR特异性反馈顺序，哪些说法正确？",
+    "options": [
+      "dTTP在S位点促进GDP还原",
+      "dGTP在S位点促进ADP还原",
+      "dATP积累后在A位点关闭整体活性",
+      "dTTP只能抑制GDP还原",
+      "dGTP在A位点是整个还原酶的唯一开关",
+      "ATP/dATP在S位点可偏向还原CDP和UDP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "ATP/dATP在S位点可偏向还原CDP和UDP；dTTP在S位点促进GDP还原；dGTP在S位点促进ADP还原；dATP积累后在A位点关闭整体活性。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "大肠杆菌经典RNR的A位点由____激活、由____抑制；S位点结合dTTP时偏向还原____。",
+    "options": [],
+    "answers": [
+      [
+        "ATP"
+      ],
+      [
+        "dATP"
+      ],
+      [
+        "GDP"
+      ]
+    ],
+    "explanation": "总活性开关和底物特异性分工，使四类DNA前体保持平衡。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于核苷酸分解的前几步，哪些说法正确？",
+    "options": [
+      "游离碱基也可由补救途径再利用",
+      "所有分解步骤都只能用水不能用Pi",
+      "碱基一旦游离就永远不能再合成核苷酸",
+      "核苷酸酶去除磷酸形成核苷",
+      "核苷磷酸化酶可形成碱基和核糖-1-磷酸",
+      "糖磷酸可进入其他碳代谢"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "核苷酸酶去除磷酸形成核苷；核苷磷酸化酶可形成碱基和核糖-1-磷酸；糖磷酸可进入其他碳代谢；游离碱基也可由补救途径再利用。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘌呤到尿酸的路径，哪些说法正确？",
+    "options": [
+      "次黄嘌呤经黄嘌呤最终形成尿酸",
+      "腺嘌呤必须直接转成尿素",
+      "鸟嘌呤先变成胸腺嘧啶再生成尿酸",
+      "AMP可先脱氨成为IMP",
+      "腺苷可由ADA脱氨为肌苷",
+      "鸟嘌呤脱氨生成黄嘌呤"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "AMP可先脱氨成为IMP；腺苷可由ADA脱氨为肌苷；鸟嘌呤脱氨生成黄嘌呤；次黄嘌呤经黄嘌呤最终形成尿酸。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于黄嘌呤氧化酶，哪些说法正确？",
+    "options": [
+      "新引入底物的氧来自水",
+      "其唯一辅基是PLP",
+      "进入尿酸的氧必直接来自分子氧",
+      "含钼辅因子、FAD及铁硫中心",
+      "作用于次黄嘌呤及黄嘌呤",
+      "氧化酶形式可把电子交给O₂形成活性氧产物"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "含钼辅因子、FAD及铁硫中心；作用于次黄嘌呤及黄嘌呤；氧化酶形式可把电子交给O₂形成活性氧产物；新引入底物的氧来自水。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "关于不同生物的嘌呤排氮终点，哪一项说法错误？",
+    "options": [
+      "人等类人猿缺乏功能尿酸酶，尿酸是主要终产物",
+      "很多其他哺乳动物可继续形成尿囊素",
+      "某些动物可经尿囊酸进一步形成尿素",
+      "具有脲酶的生物可将尿素再分解为氨与CO₂",
+      "所有灵长类物种均必完全缺乏尿酸酶"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "人等类人猿缺乏功能尿酸酶，尿酸是主要终产物；很多其他哺乳动物可继续形成尿囊素；某些动物可经尿囊酸进一步形成尿素；具有脲酶的生物可将尿素再分解为氨与CO₂。 错误选项所述“所有灵长类物种均必完全缺乏尿酸酶”不成立。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶分解与嘌呤分解的差别，哪些说法正确？",
+    "options": [
+      "胸腺嘧啶可形成β-氨基异丁酸",
+      "这些产物通常比尿酸更易溶于水",
+      "嘧啶和嘌呤均只能形成完整环尿酸",
+      "胸腺嘧啶直接形成赖氨酸",
+      "嘧啶环可以被还原后水解打开",
+      "尿嘧啶可形成β-丙氨酸"
+    ],
+    "answers": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "嘧啶环可以被还原后水解打开；尿嘧啶可形成β-丙氨酸；胸腺嘧啶可形成β-氨基异丁酸；这些产物通常比尿酸更易溶于水。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于嘧啶分解的酶顺序，哪些说法正确？",
+    "options": [
+      "糖和开环后的碳骨架可再进入碳代谢",
+      "DPD把U氧化为T并合成ATP",
+      "β-脲基丙酸酶主要在嘌呤闭环阶段作用",
+      "DPD以NADPH还原U或T形成二氢嘧啶",
+      "二氢嘧啶酶水解开环",
+      "β-脲基丙酸酶释放CO₂和氨"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "DPD以NADPH还原U或T形成二氢嘧啶；二氢嘧啶酶水解开环；β-脲基丙酸酶释放CO₂和氨；糖和开环后的碳骨架可再进入碳代谢。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于高尿酸的代谢机制，哪些说法正确？",
+    "options": [
+      "HGPRT缺陷必使尿酸生成减少",
+      "痛风的唯一可能原因是过量食用嘧啶",
+      "过度合成或排泄减少均可升高尿酸",
+      "PRPP合酶反馈不敏感可增加从头通量",
+      "HGPRT缺陷减少碱基补救并使PRPP升高",
+      "尿酸盐结晶可参与痛风炎症"
+    ],
+    "answers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "过度合成或排泄减少均可升高尿酸；PRPP合酶反馈不敏感可增加从头通量；HGPRT缺陷减少碱基补救并使PRPP升高；尿酸盐结晶可参与痛风炎症。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于别嘌醇作用，哪些说法正确？",
+    "options": [
+      "它强烈刺激黄嘌呤氧化酶产尿酸",
+      "其活性代谢物可紧密抑制黄嘌呤氧化还原酶",
+      "抑制次黄嘌呤/黄嘌呤向尿酸转化",
+      "改变嘌呤代谢也可增加补救、减少从头通量",
+      "作用目标是降低尿酸生成",
+      "别嘌醇主要激活尿素循环使尿酸变为尿素"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "其活性代谢物可紧密抑制黄嘌呤氧化还原酶；抑制次黄嘌呤/黄嘌呤向尿酸转化；改变嘌呤代谢也可增加补救、减少从头通量；作用目标是降低尿酸生成。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于ADA缺陷型SCID，哪些说法正确？",
+    "options": [
+      "高dATP可抑制RNR",
+      "dNTP合成受阻影响DNA复制和淋巴细胞增殖",
+      "ADA缺陷是SCID的一类病因",
+      "所有SCID都只由ADA一个基因造成",
+      "ADA缺陷使RNR永久最高活性",
+      "ADA缺陷可使脱氧腺苷及dATP积累"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "ADA缺陷可使脱氧腺苷及dATP积累；高dATP可抑制RNR；dNTP合成受阻影响DNA复制和淋巴细胞增殖；ADA缺陷是SCID的一类病因。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于Lesch-Nyhan与乳清酸尿症，哪些说法正确？",
+    "options": [
+      "可出现高尿酸及神经行为异常",
+      "UMP合酶缺陷可引起遗传性乳清酸尿症",
+      "尿苷补救形成UMP/UTP可绕过合成阻断并反馈限制上游",
+      "Lesch-Nyhan的唯一缺陷是CPS2",
+      "乳清酸尿症由HGPRT缺陷造成",
+      "严重HGPRT缺陷与Lesch-Nyhan综合征相关"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "严重HGPRT缺陷与Lesch-Nyhan综合征相关；可出现高尿酸及神经行为异常；UMP合酶缺陷可引起遗传性乳清酸尿症；尿苷补救形成UMP/UTP可绕过合成阻断并反馈限制上游。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "严重HGPRT缺陷对应____综合征，遗传性UMP合酶缺陷对应____症。",
+    "options": [],
+    "answers": [
+      [
+        "Lesch-Nyhan",
+        "莱施-奈汉"
+      ],
+      [
+        "乳清酸尿",
+        "乳清酸尿症",
+        "orotic aciduria"
+      ]
+    ],
+    "explanation": "二者分别涉及嘌呤补救和嘧啶从头合成，不应混同。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "关于抗核苷酸代谢药的共同原理，哪一项说法错误？",
+    "options": [
+      "带多个负电荷的直接核苷酸通常较难跨膜",
+      "所有抗代谢物只影响癌细胞而绝不影响正常细胞",
+      "高速增殖细胞对核苷酸供应更敏感",
+      "类似物可抑制合成酶或影响聚合酶",
+      "核苷类似物常须胞内磷酸化"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "高速增殖细胞对核苷酸供应更敏感；类似物可抑制合成酶或影响聚合酶；核苷类似物常须胞内磷酸化；带多个负电荷的直接核苷酸通常较难跨膜。 错误选项所述“所有抗代谢物只影响癌细胞而绝不影响正常细胞”不成立。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "关于叶酸和Gln类似物，哪一项说法错误？",
+    "options": [
+      "甲氧苄啶对细菌DHFR具有选择性",
+      "Gln类似物可影响PPAT、GMP合酶、CPS2或CTP合酶等",
+      "DHFR抑制只影响胆固醇而不影响核苷酸",
+      "MTX等可抑制DHFR，限制还原叶酸再生",
+      "嘌呤转甲酰及dTMP合成都依赖叶酸"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "MTX等可抑制DHFR，限制还原叶酸再生；嘌呤转甲酰及dTMP合成都依赖叶酸；甲氧苄啶对细菌DHFR具有选择性；Gln类似物可影响PPAT、GMP合酶、CPS2或CTP合酶等。 错误选项所述“DHFR抑制只影响胆固醇而不影响核苷酸”不成立。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于碱基类似物的活化与靶点，哪些说法正确？",
+    "options": [
+      "FdUMP可稳定酶-底物-叶酸复合物，阻断dTMP形成",
+      "直接抑制胸苷酸合酶的关键5-FU代谢物是核糖型FUMP",
+      "5-FU只作为黄嘌呤氧化酶激活剂",
+      "巯嘌呤类可经补救转为核苷酸形式",
+      "其代谢物可影响共同路径及IMP分支",
+      "5-FU活性代谢物FdUMP抑制胸苷酸合酶"
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "巯嘌呤类可经补救转为核苷酸形式；其代谢物可影响共同路径及IMP分支；5-FU活性代谢物FdUMP抑制胸苷酸合酶；FdUMP可稳定酶-底物-叶酸复合物，阻断dTMP形成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于核苷类似物和降解风险，哪些说法正确？",
+    "options": [
+      "阿糖胞苷活化为araCTP后干扰DNA合成",
+      "DPD不足会影响5-FU代谢并增加严重毒性风险",
+      "AZT通过增强3′OH亲核性使DNA延伸加速",
+      "5-FU降解和DPD无关",
+      "AZT缺乏正常3′OH，活化后可阻断DNA延伸",
+      "ddI的活性核苷酸代谢物可影响逆转录"
+    ],
+    "answers": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "AZT缺乏正常3′OH，活化后可阻断DNA延伸；ddI的活性核苷酸代谢物可影响逆转录；阿糖胞苷活化为araCTP后干扰DNA合成；DPD不足会影响5-FU代谢并增加严重毒性风险。",
+    "difficulty": "进阶"
+  }
+]

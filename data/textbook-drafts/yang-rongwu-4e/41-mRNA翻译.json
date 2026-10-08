@@ -1,0 +1,1364 @@
+[
+  {
+    "type": "multiple",
+    "prompt": "【多选】核糖体的大小及主要rRNA组成，哪些正确？",
+    "options": [
+      "真核细胞质80S由40S和60S构成",
+      "真核细胞质小亚基含18S、大亚基含28S/5.8S/5S",
+      "沉降系数S可以直接按30+50=80算出细菌核糖体大小",
+      "细菌70S由30S和50S亚基构成",
+      "细菌小亚基有16S、大亚基有23S和5S rRNA"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "S反映沉降行为，不可简单相加；核糖体由RNA与蛋白构成，核心结构在进化上高度保守。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】古菌和细胞器核糖体的比较，哪些正确？",
+    "options": [
+      "哺乳动物线粒体核糖体必为细胞质型80S",
+      "所有细胞器核糖体都只含18S和28S rRNA",
+      "古菌常为70S但组分序列与真核更亲近",
+      "哺乳动物线粒体核糖体rRNA相对减少、蛋白成分较多"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "叶绿体总体接近细菌核糖体；哺乳动物线粒体具有12S与16S rRNA的特殊核糖体。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "核糖体接受一般氨酰tRNA的位点为____，转肽前结合肽酰tRNA的位点为____，空载tRNA离开前的位点为____。",
+    "options": [],
+    "answers": [
+      [
+        "A"
+      ],
+      [
+        "P"
+      ],
+      [
+        "E"
+      ]
+    ],
+    "explanation": "起始氨酰tRNA直接进入P位，区别于延伸期通常从A位进入的tRNA。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】核糖体小亚基和大亚基的功能定位，哪些正确？",
+    "options": [
+      "多肽离开通道位于大亚基",
+      "多个辅因子在核糖体上结合",
+      "小亚基只负责合成DNA引物",
+      "小亚基主要参与mRNA解码",
+      "大亚基肽酰转移中心催化肽键形成"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "tRNA反密码子端接触小亚基，CCA/氨基酸端伸入大亚基；tRNA把解码与肽键反应相联系。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "关于核糖体组装及多聚核糖体，哪一项错误？",
+    "options": [
+      "所有核糖体共同连接同一条肽链的不同残基",
+      "rRNA与蛋白可组装成亚基",
+      "终止后亚基可循环使用",
+      "同一mRNA可同时被多个核糖体翻译",
+      "各核糖体通常各自合成一条肽链"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "多聚核糖体提高一份mRNA的利用效率；粗面内质网结合核糖体与分泌、膜及分泌途径蛋白合成有关。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】mRNA的阅读框和非翻译区，哪些正确？",
+    "options": [
+      "所有UTR都必须在RNA剪接中切除",
+      "细菌多顺反子仅能含一个ORF",
+      "ORF通常始于起始密码子、止于终止密码子",
+      "5′及3′UTR通常不直接编码主蛋白序列"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "细菌mRNA可有多个ORF，真核核mRNA通常一个主要ORF；UTR虽不编码主蛋白，仍可调节翻译及稳定性。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "携带同一种氨基酸但结构不完全相同的tRNA称为____；tRNA分别连接氨基酸与识别密码子的功能使其成为____分子。",
+    "options": [],
+    "answers": [
+      [
+        "同工受体tRNA",
+        "同受体tRNA"
+      ],
+      [
+        "接头",
+        "适配体",
+        "双功能接头"
+      ]
+    ],
+    "explanation": "多个同工受体及摆动配对共同满足简并密码子的识别需求。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】tRNA个性及氨酰化特异性，哪些正确？",
+    "options": [
+      "受体茎和反密码子等可包含个性元件",
+      "Ala-tRNA常以G3:U70为重要识别信号",
+      "任何tRNA只凭统一CCA就被所有aaRS任意装载",
+      "正元件有助于被同源aaRS识别",
+      "负元件阻止错误酶氨酰化"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "tRNA个性有时被称为第二套遗传密码；个性可由少数关键核苷酸决定，Ala微螺旋也可保留氨酰化识别能力。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】起始tRNA的特征，哪些正确？",
+    "options": [
+      "起始与延伸Met-tRNA可由不同tRNA承担",
+      "细菌通常使用fMet-tRNA启动",
+      "真核细胞质和古菌通常以未甲酰化Met启动",
+      "起始tRNA在延伸每个AUG时均必须替代延伸tRNA"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "细菌fMet形成专门发生在起始Met-tRNA上；人线粒体同一种Met-tRNA兼任起始与延伸，并可通过甲酰化及因子亲和性区分。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】aaRS催化氨基酸活化的反应，哪些正确？",
+    "options": [
+      "先形成氨酰AMP并释放PPi",
+      "再把氨酰基转移到tRNA末端A",
+      "每次活化消耗一分子ATP生成AMP",
+      "相当于消耗两个高能磷酸键",
+      "每次必须直接水解两分子ATP各生成ADP"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "PPi水解推动反应向前；氨酰基与末端核糖羟基形成高能酯键，为肽键形成储备能量。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "氨基酸活化中间体称为____；氨酰基最终连接到tRNA 3′端____残基的核糖羟基。",
+    "options": [],
+    "answers": [
+      [
+        "氨酰AMP",
+        "氨酰腺苷酸"
+      ],
+      [
+        "A",
+        "腺苷酸",
+        "A76"
+      ]
+    ],
+    "explanation": "末端CCA中的A是氨基酸连接位置；2′与3′羟基之间可发生转酯。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】两类aaRS的典型结构及催化特征，哪些正确？",
+    "options": [
+      "I类含HIGH/KMSKS及Rossmann相关折叠",
+      "I类通常先酰化末端A的2′-OH",
+      "II类通常先酰化3′-OH而PheRS为例外",
+      "所有II类酶都绝不识别任何反密码子信息"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "I类常从受体茎小沟侧结合，II类常从大沟侧结合；这属典型规律，有个别结构与类别例外，不能把反密码子不参与识别泛化为II类。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "aaRS双筛校对的逻辑，哪一项错误？",
+    "options": [
+      "合成位点排除比正确底物更大的侧链",
+      "编辑位点可水解误活化或误装载的较小氨基酸",
+      "可发生转移前或转移后编辑",
+      "编辑位点一定将正确同源氨基酸全部优先水解"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "例如IleRS可能误活化Val，但编辑排除Val；不同aaRS面对的底物相似性不同，未必都需要独立编辑中心。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】翻译方向及共同条件，哪些正确？",
+    "options": [
+      "新残基总添加到多肽N端",
+      "mRNA按5′→3′读取",
+      "多肽按N端→C端延长",
+      "需要Mg²⁺及适合的K⁺条件"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Mg²⁺参与核糖体结构及ATP/GTP相关反应；K⁺参与结构稳定与解码。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】遗传密码的基本性质，哪些正确？",
+    "options": [
+      "三联体编码",
+      "多个同义密码子可编码同一氨基酸",
+      "同一阅读框内通常不重叠且无标点",
+      "标准表中一个有义密码子具有明确氨基酸含义",
+      "简并性意味着每个密码子可随机编码二十种氨基酸"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "标准表64个密码子中61个有义、3个终止；起始、Sec/Pyl再编码及特定系统例外需结合序列和生物环境理解。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "标准终止密码子依次可写为____、____和____；最常见起始密码子为AUG。",
+    "options": [],
+    "answers": [
+      [
+        "UAA"
+      ],
+      [
+        "UAG"
+      ],
+      [
+        "UGA"
+      ]
+    ],
+    "explanation": "终止通常由蛋白释放因子识别，无常规对应氨酰tRNA。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于标准密码表中的疏水氨基酸，哪些配对正确？",
+    "options": [
+      "AUU/AUC/AUA编码Ile",
+      "AUG编码Met",
+      "GUN编码Val",
+      "AUG在标准表内部编码Trp",
+      "UUU/UUC编码Phe",
+      "UUA/UUG及CUN编码Leu"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "N指任一碱基。起始位置可能使用非AUG密码子，但常规细菌起始仍由起始Met/fMet-tRNA解码。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "标准密码表中的羟基及小氨基酸配对，哪一项错误？",
+    "options": [
+      "GCN编码Ala",
+      "GGN编码Gly",
+      "所有以G开头的密码子均编码Gly",
+      "UCN及AGU/AGC编码Ser",
+      "ACN编码Thr",
+      "CCN编码Pro"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "同义密码子多在第三位不同；Ser与Leu、Arg等有跨密码子家族的简并性。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "标准密码表中的酸性、碱性及酰胺氨基酸配对，哪一项错误？",
+    "options": [
+      "CGN及AGA/AGG编码Arg",
+      "CAA编码Lys且AAA编码Gln",
+      "GAU/GAC编码Asp，GAA/GAG编码Glu",
+      "AAU/AAC编码Asn，AAA/AAG编码Lys",
+      "CAU/CAC编码His，CAA/CAG编码Gln"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "第二位及第一位改变常影响氨基酸类别；第三位简并可缓冲部分点突变后果。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】标准密码表剩余芳香与含硫氨基酸，哪些配对正确？",
+    "options": [
+      "UGG与UAA都常规编码Trp",
+      "UGA在标准表常规编码Cys",
+      "UAU/UAC编码Tyr",
+      "UGU/UGC编码Cys",
+      "UGG编码Trp"
+    ],
+    "answers": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Met和Trp在标准表均只有一个有义密码子；UGA再编码Sec需特定系统。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】密码子使用偏好及通用性，哪些正确？",
+    "options": [
+      "遗传密码大体通用支持跨物种表达",
+      "所有物种的每个密码子使用频率完全相等",
+      "不同生物可偏好不同同义密码子",
+      "常用密码子的对应tRNA丰度通常较高",
+      "线粒体及部分核基因可使用改变的密码表"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "稀有密码子可影响翻译速度；例外包括某些线粒体UGA编码Trp、AUA编码Met，以及部分酵母CUG编码Ser。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】标准摆动配对中，哪些反密码子5′第一位与密码子3′第三位配对允许？",
+    "options": [
+      "反密码子U可配密码子A或G",
+      "反密码子I可配密码子A、C或U",
+      "反密码子C通常配G",
+      "反密码子I只能配G",
+      "反密码子G可配密码子C或U"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "密码子和反密码子反向平行；前两对严格，第三对可较灵活，减少所需tRNA种类。线粒体可采用更宽松的超摆动。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "反密码子5′-IGC-3′可按摆动规则识别5′-GC____-3′中的A、C或U。",
+    "options": [],
+    "answers": [
+      [
+        "N",
+        "A/C/U",
+        "A、C、U"
+      ]
+    ],
+    "explanation": "I处于反密码子5′端，面对密码子3′端；对应GCA、GCC、GCU均为Ala密码子。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】核糖体怎样检查正确解码？",
+    "options": [
+      "A1492/A1493及G530参与细菌解码",
+      "摆动位置可容许特定非标准配对",
+      "核糖体能直接逐个证明tRNA上氨基酸的化学名称正确",
+      "小亚基rRNA识别密码子-反密码子前两对的几何形状",
+      "正确配对诱导解码中心构象变化"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "核糖体主要检查反密码子配对，因此误装载tRNA可能带来错误氨基酸；氨基酸本身的选择主要在aaRS层完成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "细菌起始Met-tRNA的甲酰基供体为____；延伸Met-tRNA通常____此甲酰化。",
+    "options": [],
+    "answers": [
+      [
+        "N10-甲酰四氢叶酸",
+        "N¹⁰-甲酰四氢叶酸",
+        "10-甲酰四氢叶酸"
+      ],
+      [
+        "不进行",
+        "不发生",
+        "不需要"
+      ]
+    ],
+    "explanation": "甲硫氨酰tRNA合成酶先生成Met-tRNA，甲酰转移酶识别起始tRNA并形成fMet-tRNA；部分细菌可无该步骤。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Shine-Dalgarno序列如何帮助起始？",
+    "options": [
+      "全部细菌mRNA绝对必须具有SD",
+      "SD是组成Pol II CTD的七肽",
+      "mRNA的SD通常富嘌呤",
+      "与16S rRNA 3′端反SD互补",
+      "其间距使起始密码子落于P位"
+    ],
+    "answers": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "SD是常见核糖体结合位点；有的菌门及无前导mRNA可通过其他机制起始。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "IF1、IF2、IF3的分工，哪一项错误？",
+    "options": [
+      "IF1占据A位附近以支持正确起始",
+      "IF2-GTP帮助起始tRNA及大亚基结合",
+      "IF3阻止过早亚基缔合并参与起始准确性",
+      "IF2与GDP结合的形式是最有效的持续送入延伸tRNA载体"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "起始因子促进30S起始复合物，50S结合及GTP相关构象变化后释放因子，形成70S起始复合物。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "完整细菌起始复合物中的起始tRNA位于____位，第二个待翻译密码子位于____位。",
+    "options": [],
+    "answers": [
+      [
+        "P"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "explanation": "起始tRNA是直接进入P位的特殊氨酰tRNA；A位留给延伸的下一个氨酰tRNA。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌起始中GTP的作用，哪些正确？",
+    "options": [
+      "GTP水解相关变化帮助IF2释放",
+      "每个起始tRNA必须先水解ATP才能与A位永久结合",
+      "IF2结合GTP帮助装配",
+      "大亚基结合可刺激IF2 GTP酶"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "核糖体因子多为GTP酶；核糖体可发挥促进GTP酶活性的作用，因子释放为后续延伸创造条件。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌延伸的一轮包括哪些过程？",
+    "options": [
+      "肽链从P位tRNA转移到A位氨基酸",
+      "tRNA与mRNA移位一个密码子",
+      "每轮都重新使用起始tRNA识别SD",
+      "氨酰tRNA进入A位"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "延伸按进位→转肽→移位循环；结果是新增一个C端残基且P位重新带肽酰tRNA。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】EF-Tu和EF-Ts的作用，哪些正确？",
+    "options": [
+      "EF-Ts直接催化肽键",
+      "EF-Tu主要把已释放蛋白运入细胞核",
+      "EF-Tu-GTP运送一般氨酰tRNA",
+      "正确解码促进GTP水解及EF-Tu释放",
+      "EF-Ts作为交换因子帮助GDP换成GTP"
+    ],
+    "answers": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "初始选择和水解后的校对共同提高准确性；随后氨酰tRNA完全进入肽酰转移中心。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】初始选择与动力学校对有何关系？",
+    "options": [
+      "GTP水解后仍可排除未正确适配的tRNA",
+      "准确性和速度之间存在权衡",
+      "所有tRNA一进入A位就不可逆形成肽键",
+      "GTP水解前可排除非同源tRNA"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "解码中心动态监控配对，并通过GTP酶及适配步骤把错误底物多次筛除。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "肽键形成时，A位氨基酸的____攻击P位肽酰tRNA的____，肽链因此转移到A位tRNA。",
+    "options": [],
+    "answers": [
+      [
+        "α-氨基",
+        "氨基",
+        "α氨基"
+      ],
+      [
+        "酯键羰基碳",
+        "酰基碳",
+        "羰基碳"
+      ]
+    ],
+    "explanation": "转肽反应使用氨酰/肽酰tRNA酯键储存的能量，肽键形成本身不直接水解一分子ATP。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】哪些证据支持肽酰转移酶为核酶？",
+    "options": [
+      "大亚基rRNA构成活性中心",
+      "蛋白去除后某些制备仍保留活性",
+      "RNA酶处理可破坏活性",
+      "23S rRNA突变可改变对相关抗生素的敏感性",
+      "已经证明所有肽键只由核糖体S1蛋白单独催化"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "细菌23S及真核28S rRNA构成保守肽酰转移中心；碎片反应和高分辨率结构提供支持。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】转肽完成后到移位完成，tRNA位置如何变化？",
+    "options": [
+      "EF-G参与这一过程",
+      "两条tRNA都必须离开核糖体后再从头识别起点",
+      "A位肽酰tRNA转至P位",
+      "P位空载tRNA转至E位",
+      "mRNA相对核糖体移动三个核苷酸"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "移动中密码子-反密码子联系维持阅读框；混合位态及亚基运动共同参与，EF-G的GTP循环协调移位与释放。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】EF-G与EF-Tu三元复合物的比较，哪些正确？",
+    "options": [
+      "相互排斥有助于维持进位和移位次序",
+      "二者可在同一A位永久同时送入两个氨基酸",
+      "二者结构上具有分子模拟相似性",
+      "结合区域部分重叠"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "EF-G完成作用并离开后，下一轮EF-Tu-氨酰tRNA才能有效结合。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】一个延伸残基的典型能量成本如何计算？",
+    "options": [
+      "合计约四个高能磷酸键",
+      "肽键形成需额外消耗四分子ATP且上述能量均不计",
+      "氨酰化ATP→AMP相当于两个高能键",
+      "进位及移位各有一个GTP循环"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "此计数针对典型延伸单元，不含起始、终止、校对废耗和后加工能耗。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌释放因子的识别分工，哪些正确？",
+    "options": [
+      "RF1识别UAA及UAG",
+      "RF2识别UAA及UGA",
+      "RF3参与GTP依赖的因子循环",
+      "RF1只识别AUG",
+      "终止密码子必须由起始tRNA识别"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "支原体等改变密码表的体系可不使用相同RF配置；标准细菌终止由蛋白因子而非普通tRNA完成。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "释放因子共有的重要催化模体为____，使肽酰tRNA中的酯键被____水解。",
+    "options": [],
+    "answers": [
+      [
+        "GGQ"
+      ],
+      [
+        "水",
+        "水分子"
+      ]
+    ],
+    "explanation": "GGQ把水及肽酰转移中心排列成适当构象，促使肽链释放；其中Q的甲基化可影响释放效率。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌核糖体循环具有哪些特征？",
+    "options": [
+      "亚基可进入下一轮起始",
+      "部分相邻顺反子可通过再起始实现翻译偶联",
+      "RRF的作用是把完整蛋白重新连接回P位tRNA",
+      "RRF与EF-G协助核糖体解体",
+      "mRNA及空载tRNA得到释放"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "RRF通过tRNA形状模拟参与循环；多顺反子邻近ORF再起始与完全解离后新起始可以并存。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核细胞质起始与细菌相比，哪些正确？",
+    "options": [
+      "通常由SD与16S配对识别每个起始密码子",
+      "起始使用未甲酰化Met-tRNA",
+      "通常需帽依赖的mRNA招募与扫描",
+      "起始因子种类较多",
+      "ATP依赖解链参与扫描"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "真核核转录与细胞质翻译不偶联，起始tRNA先与40S构成预起始复合物；终止循环也采用不同因子。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "eIF4F由帽结合蛋白____、RNA解链酶____及支架蛋白____构成。",
+    "options": [],
+    "answers": [
+      [
+        "eIF4E"
+      ],
+      [
+        "eIF4A"
+      ],
+      [
+        "eIF4G"
+      ]
+    ],
+    "explanation": "eIF4B促进RNA解链；eIF4G联系eIF3及PABPC，有助于mRNA招募和5′/3′端协作。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】mRNA成环模型与翻译效率，哪些正确？",
+    "options": [
+      "成环表示RNA必定共价封闭且无任何自由末端",
+      "eIF4G可联系帽复合物与PABPC",
+      "5′及3′端靠近可支持核糖体再次使用同一mRNA",
+      "3′UTR调控因子可影响起始复合物联系"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "闭环模型是蛋白质介导的空间联系；PAIP等因子可加强PABPC与起始系统的协作。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "43S预起始复合物与eIF2循环，哪一项错误？",
+    "options": [
+      "该三元复合物结合40S及其他起始因子",
+      "eIF3防止过早大亚基结合",
+      "eIF2B帮助GDP/GTP交换",
+      "eIF2B主要给mRNA添加多聚A尾",
+      "eIF2-GTP携带起始Met-tRNA"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "eIF1及eIF1A参与起始准确性；eIF5促进eIF2 GTPase步骤。eIF5B而非eIF2是细菌IF2的主要同源对应。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核扫描与Kozak序列，哪些正确？",
+    "options": [
+      "弱环境AUG可被漏过",
+      "所有第一个AUG都必定被选择",
+      "核糖体必须从3′端向5′端扫描",
+      "小亚基从5′侧向3′扫描",
+      "−3位嘌呤及+4位G有利于常见起始环境"
+    ],
+    "answers": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "AUG周围序列影响起始选择，漏扫可使下游AUG成为起点；mRNA结构及因子调控也参与。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "核糖体可从RNA内部进入的顺式结构缩写为____；这类起始通常可绕过对帽结合蛋白____的依赖。",
+    "options": [],
+    "answers": [
+      [
+        "IRES"
+      ],
+      [
+        "eIF4E"
+      ]
+    ],
+    "explanation": "IRES在部分病毒及细胞RNA中发现，不同IRES对其他因子的要求不同，不能泛称除eIF4E外全部因子均必需。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核起始最后的大亚基结合步骤，哪些正确？",
+    "options": [
+      "eIF5B的GTP循环支持因子释放",
+      "形成起始Met-tRNA位于P位的80S复合物",
+      "60S必须在mRNA扫描以前永久锁定40S",
+      "eIF5促进起始识别相关GTP反应",
+      "eIF5B帮助60S与起始复合物结合"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "起始因子按协调时序退出；eIF5B水解GTP的典型作用与大亚基成功结合后的释放相联系，避免照搬教材逆置顺序。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核延伸因子与细菌因子的功能对应，哪些正确？",
+    "options": [
+      "真菌eEF3可通过ATP依赖过程促进E位tRNA释放",
+      "eEF2的功能是对每条mRNA加帽",
+      "eEF1A对应EF-Tu送入氨酰tRNA",
+      "eEF1B提供核苷酸交换功能",
+      "eEF2对应EF-G促进移位"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "真核延伸仍经历进位、转肽、移位；相关因子磷酸化可调节延伸。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "eRF1/eRF3及ABCE1的作用，哪一项错误？",
+    "options": [
+      "ABCE1为ATP依赖循环因子",
+      "真核必须用细菌RRF才能解离80S",
+      "eRF1识别三种终止密码子",
+      "eRF1中央GGQ模体促进肽链释放",
+      "eRF3为GTP酶并协助终止"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "eRF1 N端的NIKS等参与密码子识别，C端联系eRF3；ABCE1 ATP结合及水解循环协调亚基分离与自身再利用。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】动物线粒体翻译的典型特点，哪些正确？",
+    "options": [
+      "部分物种需进口核编码tRNA",
+      "与细胞质翻译在每个密码子含义上都必定一致",
+      "tRNA种类减少，需较宽松摆动",
+      "存在改变的遗传密码",
+      "有专门mIF2/mIF3等因子"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "人线粒体有22种tRNA；Met-tRNA可兼两职，甲酰化提高起始因子结合而降低延伸因子结合。锥体虫等可进口tRNA。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "叶绿体翻译及RNA编辑，哪一项错误？",
+    "options": [
+      "所有叶绿体mRNA必须采用80S帽扫描",
+      "核糖体及许多因子总体近似细菌",
+      "不是每条mRNA都依赖SD",
+      "核编码激活蛋白可调控特定mRNA翻译",
+      "编辑可补建起始或终止密码子"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "叶绿体及线粒体是半自主系统，仍受核编码因子调控；植物细胞器编辑还可维持保守氨基酸。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】线粒体来源RNA在不同翻译系统的产物为何可能不同？",
+    "options": [
+      "仅因为RNA从线粒体出来便永久改变原DNA序列",
+      "不同系统密码表可不同",
+      "同一序列可在不同起止位置解读",
+      "翻译系统不同却必定产生完全等长相同蛋白"
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "explanation": "Humanin及CYTB-187AA是本章例子，展示线粒体基因信息与细胞质翻译的联系；不将这视为所有线粒体RNA普遍能跨系统翻译。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】古菌翻译有哪些混合特点？",
+    "options": [
+      "所有古菌都必须用真核核输出系统再翻译",
+      "核糖体大小可接近细菌而因子与真核同源",
+      "起始Met一般未甲酰化",
+      "aRF1可识别三种终止密码子",
+      "mRNA常无帽、多顺反子并可与转录偶联"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "古菌核糖体循环与真核接近；aIF5A/eIF5A具有特殊hypusine相关修饰，许多因子组成比真核简化。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "核糖体移位2 nt形成____移框，移位4 nt形成____移框。",
+    "options": [],
+    "answers": [
+      [
+        "−1",
+        "-1"
+      ],
+      [
+        "+1",
+        "正1",
+        "1"
+      ]
+    ],
+    "explanation": "正常每次移动3 nt；程序性移码改变阅读框而不是修改mRNA碱基序列。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】逆转录病毒Gag-Pol程序性移码有何功能？",
+    "options": [
+      "允许核糖体从gag阅读框进入pol",
+      "产生Gag-Pol融合蛋白",
+      "较低移码比例维持结构蛋白多而酶蛋白少",
+      "移码必须在DNA上插入一个永久碱基"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "融合前体随后由蛋白酶加工；RNA滑移序列及下游结构参与调控移码效率。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】RF2自身+1移码如何调节产量？",
+    "options": [
+      "任何终止密码子均由RF2完全相同地识别",
+      "RF2低时内部UGA较难高效终止",
+      "移码可绕过内部终止生成完整RF2",
+      "RF2高时一定提高完整RF2产量"
+    ],
+    "answers": [
+      1,
+      2
+    ],
+    "explanation": "RF2较高时在内部UGA终止形成短肽，较低时有利于+1移码，形成负反馈。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】鸟氨酸脱羧酶抗酶的移码调节体现什么？",
+    "options": [
+      "多胺水平可调节移码",
+      "抗酶促进ODC降解以限制多胺合成",
+      "抗酶的唯一作用是把多胺复制为DNA",
+      "需从ORF1移入ORF2产生完整抗酶"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "ODC-AZ与+1程序性移码共同构成多胺代谢反馈调控，RNA结构参与移码效率控制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】通读、移码及跳跃翻译的区别，哪些正确？",
+    "options": [
+      "三者均必须先由剪接体把DNA内含子切除",
+      "通读把终止密码子解释为氨基酸而继续",
+      "移码改变读取分组",
+      "跳跃翻译漏读内部一段序列后恢复"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "MMLV Gag-Pol可通过UAG通读产生；T4基因60采用翻译旁路，漏读序列仍在RNA上。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】T4基因60跳跃翻译与一般RNA剪接的区别，哪些正确？",
+    "options": [
+      "被跳过的序列保留在mRNA中",
+      "起跳和着陆密码子可由同种tRNA识别",
+      "RNA结构及新生肽可影响旁路效率",
+      "跳跃意味着分支点A先形成2′-5′套索"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "本章称漏读区为翻译水平内含子；L9、茎环、间距及上游肽段等可影响该特定体系。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "硒代半胱氨酸通常把____重新解码，其关键顺式结构为____；吡咯赖氨酸通常把UAG重新解码。",
+    "options": [],
+    "answers": [
+      [
+        "UGA"
+      ],
+      [
+        "SECIS"
+      ]
+    ],
+    "explanation": "细菌SECIS在编码区紧邻下游，真核常位于3′UTR；专门tRNA和延伸因子保障再编码。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌Sec-tRNA形成及参入的因子，哪些正确？",
+    "options": [
+      "selC编码Sec-tRNA",
+      "直接由普通CysRS把游离Sec接到任意tRNA",
+      "SerRS先把Ser接到专门tRNA",
+      "SelA把tRNA上的Ser转为Sec",
+      "SelD提供活化硒供体",
+      "SelB促进Sec-tRNA进入核糖体"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Sec先在tRNA上形成；Sec-tRNA的特殊结构使其偏向专门因子而非一般EF-Tu。真核还需SBP2及eEFSec等。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pyl与Sec的合成和解码区别，哪些正确？",
+    "options": [
+      "Pyl-tRNA反密码子CUA识别UAG",
+      "Sec通常先从Ser-tRNA途径形成",
+      "Pyl必须从Ser-tRNA经SelA转变形成",
+      "所有含Pyl基因都必定需要同一PYLIS结构",
+      "PylRS可直接氨酰化游离Pyl和专门tRNA"
+    ],
+    "answers": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "pylT编码专门tRNA，pylS编码PylRS；教材给出的PYLIS模型并非可泛化的绝对必需条件，题库明确这一限制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细胞为何需要翻译质量控制？",
+    "options": [
+      "mRNA可含提前终止或缺少终止密码子",
+      "强结构或损伤可造成核糖体停滞",
+      "rRNA缺陷可破坏核糖体功能",
+      "任何异常mRNA都会自动生成完全正常蛋白"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "质量控制处理异常RNA、抢救被困核糖体并清除异常肽，避免无功能或有害产物累积。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】tmRNA的双重功能及反式翻译，哪些正确？",
+    "options": [
+      "tRNA样部分可携带Ala",
+      "内部ORF作新的翻译模板",
+      "SmpB和EF-Tu帮助进入停滞核糖体",
+      "追加标签并提供新的终止密码子",
+      "tmRNA先必须变成双链DNA才能作用"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "GU识别信号使tmRNA可被AlaRS充电；肽链转到tmRNA上的Ala后核糖体继续读tmRNA编码区。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】反式翻译后的异常蛋白及核糖体命运，哪些正确？",
+    "options": [
+      "ClpAP/ClpXP等识别并降解异常蛋白",
+      "被抢救的异常蛋白必定成为永久稳定功能蛋白",
+      "核糖体可正常终止并循环",
+      "新加C端标签为降解信号"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "大肠杆菌tmRNA追加标签兼具释放核糖体及标记异常产物两个功能。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】ArfA与ArfB怎样在无tmRNA途径中抢救核糖体？",
+    "options": [
+      "ArfB自身含GGQ模体",
+      "可识别缺少完整mRNA占据的相关通道",
+      "二者均通过加入一段新mRNA模板完成十肽标签",
+      "ArfA借助RF2的GGQ模体"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "替代抢救因子可直接促进肽酰tRNA水解；机制不同于tmRNA模板切换。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "NMD、NSD、NGD、NRD分别针对提前终止mRNA、____mRNA、翻译停滞mRNA及____。",
+    "options": [],
+    "answers": [
+      [
+        "无终止密码子",
+        "缺少终止密码子"
+      ],
+      [
+        "无功能rRNA",
+        "异常rRNA",
+        "缺陷rRNA"
+      ]
+    ],
+    "explanation": "四类系统按主要底物异常区别，既涉及RNA降解，也与核糖体抢救及新生肽质量控制相联系。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】EJC如何参与经典NMD识别？",
+    "options": [
+      "剪接在连接点上游约20–24 nt沉积EJC",
+      "正常翻译途中可移去编码区EJC",
+      "提前终止后下游残余EJC可促进NMD",
+      "所有EJC的残留都必定导致所有物种同一种NMD"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "脊椎动物常见50–55 nt规则是终止密码子相对下游外显子连接点的位置判据，EJC依赖不是全部NMD的唯一机制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】UPF及SMG参与NMD的作用，哪些正确？",
+    "options": [
+      "UPF1可参与终止复合物识别",
+      "SMG1磷酸化UPF1促进后续反应",
+      "脱帽、去尾及外切降解可清除RNA",
+      "UPF1主要催化把mRNA连接为环状DNA",
+      "UPF2/UPF3联系下游EJC"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "NMD还可定向调节部分正常RNA的丰度；RNA清除限制截短异常蛋白生成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】无终止mRNA为何会导致异常翻译？",
+    "options": [
+      "末端无正常终止信号易使核糖体停滞",
+      "每条无终止RNA都不能招募任何起始核糖体",
+      "核糖体可继续进入A尾",
+      "AAA可编码Lys而产生多赖氨酸相关异常"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "酵母Ski7及外体可参与3′端降解，亦有脱帽/Xrn1途径；无终止与提前终止是不同异常。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】NGD的底物及因子，哪些正确？",
+    "options": [
+      "Pelota/Dom34与Hbs1相关因子参与抢救",
+      "内切及后续双向外切降解可清除异常RNA",
+      "NGD只作用于已经顺利释放的成熟蛋白",
+      "强RNA结构、稀有密码子或损伤可造成停滞"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "核糖体碰撞及不同体系的专门因子还参与监测；本章用停滞与因子招募概括机制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】NRD及古菌质量控制，哪些正确？",
+    "options": [
+      "小/大亚基缺陷可触发不同rRNA清除过程",
+      "大亚基缺陷清除与泛素及蛋白酶体系统有关",
+      "古菌有aPelota等与真核相似的抢救蛋白",
+      "古菌普遍使用与细菌完全相同的tmRNA标签系统"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "古菌可由aEF1A等承担部分Hbs1样功能；NRD处理核糖体RNA本身，而非仅mRNA终止信号。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "醛诱导RNA-蛋白交联的清除机制，哪一项错误？",
+    "options": [
+      "交联修复必须先把全部染色体复制一次",
+      "RNA上的共价交联可使核糖体停滞",
+      "GCN1/RNF14相关系统可识别翻译障碍",
+      "RNF14产生相关K6泛素链",
+      "VCP的ATP依赖去折叠参与清除"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "保留机制型专栏的RPC检测与泛素/去折叠过程，省略发现人物及健康推测。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌翻译抑制剂与作用位点，哪些配对正确？",
+    "options": [
+      "氯霉素作用于大亚基肽酰转移中心",
+      "红霉素作用于大亚基多肽通道",
+      "四环素专门把DNA上的T转换成U",
+      "链霉素可引起解码错误",
+      "四环素阻碍氨酰tRNA进入"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "林可霉素等也作用大亚基；部分抗生素可影响细胞器翻译。具体敏感性随生物及药物而异。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "白喉毒素催化eEF2的____修饰，靶位点为由His修饰形成的____。",
+    "options": [],
+    "answers": [
+      [
+        "ADP-核糖基化",
+        "ADP核糖基化"
+      ],
+      [
+        "白喉酰胺",
+        "diphthamide"
+      ]
+    ],
+    "explanation": "eEF2失活抑制移位；古菌aEF2的相关修饰可带来相似敏感性。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "蓖麻毒素与α-帚曲霉素对核糖体的作用，哪一项错误？",
+    "options": [
+      "蓖麻毒素使SRL中的关键A脱嘌呤",
+      "α-帚曲霉素可切割SRL相关rRNA骨架",
+      "受损SRL妨碍延伸因子正常作用",
+      "二者都以同一种DNA外切酶机制降解染色体"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "二者最终均可使核糖体失活，但N-糖苷键断裂与磷酸二酯骨架切割是不同化学反应；编号随rRNA及物种不同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核翻译抑制剂和作用过程，哪些正确？",
+    "options": [
+      "所有两者均是抑制DNA复制的dNTP类似物",
+      "茴香霉素的主要机制是给eEF2加ADP核糖",
+      "放线菌酮影响延伸/移位",
+      "茴香霉素作用肽酰转移中心"
+    ],
+    "answers": [
+      2,
+      3
+    ],
+    "explanation": "本章将两者作用过度并列；题库区分放线菌酮与茴香霉素的主要靶点。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】嘌呤霉素为何可抑制多类翻译系统？",
+    "options": [
+      "结构模拟氨酰tRNA 3′末端",
+      "可进入A位接受肽酰基",
+      "肽酰嘌呤霉素释放使延伸提前终止",
+      "必须先特异结合细菌σ因子才作用"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "核糖体肽酰转移中心保守，嘌呤霉素利用共同反应机制；其小分子没有完整tRNA维持核糖体结合的结构。",
+    "difficulty": "基础"
+  }
+]

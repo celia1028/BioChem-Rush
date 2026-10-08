@@ -1,0 +1,616 @@
+[
+  {
+    "type": "single",
+    "prompt": "两类RNA基因组复制路线的区别，哪一项错误？",
+    "options": [
+      "所有RNA病毒必须先把RNA整合进DNA染色体",
+      "非逆转录RNA病毒主要经RNA→RNA复制",
+      "逆转录病毒经RNA→DNA→RNA",
+      "RNA复制可以依赖互补RNA中间体"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "遗传物质为RNA不等于所有复制策略相同；非逆转录病毒需要RdRP，逆转录病毒需要RT及随后的DNA转录。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "依赖RNA的RNA聚合酶缩写为____，其RNA合成方向为____。",
+    "options": [],
+    "answers": [
+      [
+        "RdRP"
+      ],
+      [
+        "5′→3′",
+        "5'→3'",
+        "5→3"
+      ]
+    ],
+    "explanation": "RdRP也称复制酶，主要由病毒编码，部分复合物包含宿主来源亚基，如Qβ复制酶。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】RdRP催化复制的一般特点，哪些正确？",
+    "options": [
+      "通常缺乏内在校对而容易发生突变",
+      "部分大型RNA病毒有额外核酸酶校对",
+      "大多数RNA病毒在细胞质复制",
+      "任何RNA病毒都绝不进入细胞核",
+      "多数可从头起始，少数需要引物"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "例如脊髓灰质炎病毒可使用蛋白引物；冠状病毒使用额外校对因子；流感病毒的RNA复制在核内进行。放线菌素D不直接抑制RdRP，但RNA酶破坏模板可抑制反应。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】正链、负链及双链RNA的含义，哪些正确？",
+    "options": [
+      "正链非逆转录RNA病毒基因组通常可先翻译出复制蛋白",
+      "双链RNA基因组能直接像单链mRNA一样全部翻译",
+      "正链与mRNA同义",
+      "负链与mRNA互补",
+      "负链及双链RNA病毒通常须携带聚合酶进入宿主"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "聚合酶包装保障不能直接翻译的基因组在新宿主内产生mRNA；病毒基因组链性决定早期复制策略。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】轮状病毒的RNA复制策略包括哪些步骤？",
+    "options": [
+      "病毒必须先把双链RNA逆转录成宿主染色体",
+      "进入后脱去外层衣壳形成核心颗粒",
+      "核心RdRP产生可翻译的正链RNA",
+      "正链RNA与病毒蛋白及RdRP组装",
+      "在新颗粒内部以正链为模板合成负链并形成双链基因组"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "轮状病毒mRNA通常有帽而无多聚A尾；在颗粒内部合成互补负链有利于形成新的dsRNA基因组。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】非逆转录正链RNA病毒常见的复制步骤是什么？",
+    "options": [
+      "再以负链合成新的正链基因组",
+      "先由Pol I将基因组变成28S rRNA",
+      "先翻译基因组RNA产生病毒复制蛋白",
+      "RdRP先合成互补负链"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "HAV、HCV、HEV、脊髓灰质炎、寨卡及冠状病毒是本章正链策略例子；正链可兼有基因组与mRNA用途。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】SARS-CoV-2进入宿主细胞涉及哪些分子过程？",
+    "options": [
+      "相关蛋白酶切割可暴露融合肽",
+      "可经内体途径或细胞表面膜融合进入",
+      "TMPRSS2与内体组织蛋白酶可影响不同入侵途径",
+      "S蛋白直接催化病毒RNA逆转录为DNA",
+      "S蛋白识别ACE2"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "蛋白酶加工后的S蛋白促进膜融合，使RNA进入细胞质；本题考查书中生化机制，不提供疾病防治建议。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】冠状病毒非结构蛋白如何产生？",
+    "options": [
+      "切割产生RdRP、解链酶等复制相关蛋白",
+      "所有非结构蛋白都必须由单个独立宿主基因编码",
+      "基因组RNA可翻译为pp1a及pp1ab",
+      "PLpro与3CLpro切割多聚蛋白"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "多聚蛋白加工把大型开放阅读框转化为多个功能蛋白；pp1ab生成还涉及程序性移码。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】冠状病毒复制转录和装配有哪些特点？",
+    "options": [
+      "只合成一条不带帽也不带尾的tRNA作为基因组",
+      "负链中间体供新RNA合成",
+      "产生全长基因组及亚基因组RNA",
+      "亚基因组RNA用于表达结构等蛋白",
+      "新颗粒在内质网/高尔基体相关膜系统装配后释放"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "冠状病毒RNA常有帽及A尾；亚基因组RNA呈3′共末端嵌套集合并具有共同前导序列，不把教材“5′端不同”理解为没有共同5′前导。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】流感病毒基因组与复制部位，哪些正确？",
+    "options": [
+      "每个成熟病毒mRNA都可直接等同于全长复制用cRNA",
+      "典型流感A病毒有8个负链RNA节段",
+      "病毒须携带RNA聚合酶",
+      "病毒RNA进入细胞核进行转录复制",
+      "需产生全长互补正链cRNA后再合成负链基因组"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "转录出的mRNA与复制用抗基因组cRNA在末端结构及功能上不同；教材把一部分mRNA作复制模板是简化措辞，题库明确区分。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "流感病毒从宿主RNA获得5′帽片段的过程称为____；包膜上的HA和NA分别是血凝素与____。",
+    "options": [],
+    "answers": [
+      [
+        "帽抢夺",
+        "cap-snatching",
+        "窃帽"
+      ],
+      [
+        "神经氨酸酶",
+        "神经氨酸苷酶"
+      ]
+    ],
+    "explanation": "病毒聚合酶利用宿主带帽短RNA片段启动病毒mRNA合成。HA参与受体识别，NA促进释放。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】流感病毒生活史的蛋白质分工，哪些正确？",
+    "options": [
+      "PB1、PB2、PA组成聚合酶相关复合物",
+      "NP与病毒RNA结合",
+      "HA/NA经内质网和高尔基体运至细胞膜",
+      "新颗粒可从含病毒糖蛋白的膜出芽",
+      "PB1、PB2、PA都只是tRNA反密码子上的三个碱基",
+      "HA参与唾液酸受体识别"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "M1/M2及NS蛋白等参与结构或调控；带有RNA的病毒核蛋白复合物输出后参与装配。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】典型逆转录病毒颗粒有哪些组成特点？",
+    "options": [
+      "包膜来源于宿主膜并带病毒糖蛋白",
+      "核心内含两个正链RNA基因组拷贝",
+      "携带逆转录酶及整合酶等",
+      "可携带宿主tRNA作为逆转录引物",
+      "其遗传物质在所有感染阶段始终只有双链DNA"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "逆转录病毒为RNA基因组病毒，复制时形成DNA中间体；成熟衣壳形态随病毒不同，并非所有均为二十面体。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "逆转录病毒典型结构基因中，____编码内部结构蛋白，____编码包膜糖蛋白；pol编码酶类蛋白。",
+    "options": [],
+    "answers": [
+      [
+        "gag"
+      ],
+      [
+        "env"
+      ]
+    ],
+    "explanation": "Gag产生MA、CA、NC等；Env产生SU/TM类糖蛋白。Pol区产生RT及整合酶，蛋白酶位置和表达细节可随病毒类型不同。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "逆转录病毒RNA中的非编码功能序列，哪一配对错误？",
+    "options": [
+      "PPT为多聚嘌呤区并可提供正链DNA合成引物",
+      "R为两端重复区",
+      "U5/U3分别为5′/3′端特有区",
+      "PBS是直接编码病毒刺突蛋白的完整基因",
+      "PBS为tRNA引物结合位点"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "RNA具有5′帽及3′A尾；逆转录和链转移使DNA两端均形成U3-R-U5的LTR。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】HIV附着与膜融合时各蛋白作用，哪些正确？",
+    "options": [
+      "CCR5或CXCR4可作为辅助受体",
+      "受体结合引起gp120构象变化",
+      "gp41融合肽及其构象变化促使两膜靠近",
+      "CD4是直接催化RNA→DNA的病毒酶",
+      "gp120首先与CD4结合"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "具备合适CD4和辅助受体的辅助T细胞、单核/巨噬细胞等可成为宿主；不同病毒株受体趋向不同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】CCR5缺陷影响HIV感染的机制可如何理解？",
+    "options": [
+      "减少CCR5趋向病毒的细胞进入",
+      "保护程度取决于病毒辅助受体利用",
+      "仍不能排除使用CXCR4等途径的感染",
+      "CCR5缺失保证对所有HIV株绝对免疫"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "此题只保留受体机制，省略人群频率、历史选择及医疗故事；避免将教材个别绝对化表述作为事实。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】HIV逆转录酶具有哪些关键活性？",
+    "options": [
+      "RNA依赖的DNA聚合",
+      "DNA依赖的DNA聚合",
+      "RNase H水解RNA-DNA杂交中的RNA",
+      "3′→5′DNA外切校对与高保真性完全等同于复制酶"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "RT以宿主tRNA引发负链DNA，RNase H降解RNA模板，残留PPT可引发正链DNA；缺乏有效3′校对有利于突变产生。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "HIV负链DNA合成通常以宿主____作为引物；正链DNA合成可由____提供RNA引物。",
+    "options": [],
+    "answers": [
+      [
+        "tRNA-Lys",
+        "tRNALys",
+        "tRNA^Lys",
+        "赖氨酸tRNA",
+        "tRNAᴸʸˢ"
+      ],
+      [
+        "PPT",
+        "多聚嘌呤区"
+      ]
+    ],
+    "explanation": "PBS与tRNA配对，PPT残片抗RNase H处理而保留，引发后续正链DNA合成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】逆转录中链转移的主要意义，哪些正确？",
+    "options": [
+      "每次转移都必须由剪接体切除内含子",
+      "利用两端R序列的同源性进行首次模板转移",
+      "RNA模板降解后可进行DNA链合成与转移",
+      "最终在DNA两端建立相同LTR",
+      "使5′端获得U3内启动子/增强子信息"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "逆转录包括负链强停DNA形成、R介导转移、延长、PPT引发正链、PBS相关转移及补齐；结果与原RNA的两端结构不同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "成熟逆转录病毒DNA两端的LTR按5′→3′排列为____。",
+    "options": [],
+    "answers": [
+      [
+        "U3-R-U5",
+        "U3 R U5",
+        "U3RU5"
+      ]
+    ],
+    "explanation": "LTR中的U3含关键转录调控序列；两端完整LTR保证整合后再转录出带R/U5与U3/R末端的全长RNA。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】AZT在本章作为逆转录机制例子体现什么原理？",
+    "options": [
+      "缺少3′-OH使链不能继续延长",
+      "作用体现核苷类似物的链终止效应",
+      "其作用是给RT额外增加3′校对活性",
+      "胞内磷酸化产物可被RT当作底物"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "AZTTP参入DNA后缺少后续聚合所需的3′羟基；本题为分子机制考查，不涉及用药选择。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】原病毒DNA整合后可能发生什么？",
+    "options": [
+      "与宿主染色体共价连接",
+      "随宿主DNA复制传给子细胞",
+      "可进入低表达的潜伏状态",
+      "也可被宿主Pol II转录",
+      "整合后DNA必须立即全部从宿主染色体脱落"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "整合酶参与插入。插入位置不是严格固定在唯一位点，存在染色质及序列偏好，因此不采用“完全随机”绝对说法。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】逆转录病毒复制容易发生遗传变异的原因及后果，哪些正确？",
+    "options": [
+      "每次转录错误均会精确提高所有病毒适应性",
+      "RT有效校对能力低",
+      "基因复制错误可产生病毒变体",
+      "不同变体的适应性可能不同",
+      "变异可影响对特定抑制剂的敏感性"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "复制错误是变异来源，选择决定哪些变体富集；并非每个突变均有利。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Tat/TAR如何增强HIV表达？",
+    "options": [
+      "Tat将每条RNA直接连接成双链DNA",
+      "Tat结合新生RNA的TAR结构",
+      "招募含CDK9及周期蛋白T的P-TEFb",
+      "促进CTD及暂停相关因子磷酸化",
+      "提高有效延伸并减少过早停止"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "缺乏Tat时启动子近端暂停使全长转录效率低；RNA元件TAR与调控蛋白Tat相互作用建立正调节。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "HIV不同剪接程度RNA的用途，哪一项错误？",
+    "options": [
+      "部分剪接RNA可编码Env等",
+      "未剪接的HIV RNA一律永远不能被翻译",
+      "完全剪接RNA可编码早期调控蛋白",
+      "未剪接全长RNA可翻译Gag/Gag-Pol",
+      "全长RNA也可包装为子代基因组"
+    ],
+    "answers": [
+      1
+    ],
+    "explanation": "同一转录物通过剪接和输出调控分配到蛋白表达或基因组包装；它们都有宿主式加帽加尾加工。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Rev/RRE体系促进哪些过程？",
+    "options": [
+      "Rev携带核定位信号和核输出信号",
+      "CRM1与Ran-GTP参与输出",
+      "细胞质Ran-GTP水解有利于输出复合物解离",
+      "Rev直接替代核糖体催化所有肽键",
+      "Rev识别未完全剪接RNA中的RRE"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Rev先进入核内结合RNA，再通过NES招募输出系统，帮助保留内含子的病毒RNA离开细胞核。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "HIV的Rev结合RNA元件缩写为____；其经典输出受体为____。",
+    "options": [],
+    "answers": [
+      [
+        "RRE"
+      ],
+      [
+        "CRM1",
+        "Exportin 1",
+        "XPO1"
+      ]
+    ],
+    "explanation": "RNA结合可改变Rev信号暴露，使复合物经核孔输出；Ran核质循环赋予转运方向性。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Gag、Gag-Pol及Env的形成和加工，哪些正确？",
+    "options": [
+      "宿主furin切割gp160形成gp120和gp41",
+      "所有切割都由宿主RNase H催化肽键水解",
+      "程序性移码可使全长RNA产生Gag-Pol",
+      "病毒蛋白酶切割Gag/Gag-Pol产生成熟蛋白",
+      "Env前体gp160进入分泌途径糖基化"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Gag形成内部结构，Gag-Pol提供酶；gp41把gp120锚定于病毒/细胞膜，二者分别参与识别和融合。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】HIV颗粒装配、出芽与成熟具有哪些关系？",
+    "options": [
+      "MA脂修饰促进膜定位",
+      "出芽从宿主膜获得包膜",
+      "蛋白酶切割有助于颗粒获得感染性",
+      "没有多聚蛋白切割的颗粒仍必然完全成熟",
+      "NC与RNA包装信号联系",
+      "两个基因组RNA拷贝进入颗粒"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "装配可先发生，蛋白水解成熟在出芽期间及之后继续；抑制蛋白酶主要阻断成熟，而不是把所有装配直接等同于不可发生。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】逆转录在哪些体系中可以出现？",
+    "options": [
+      "端粒酶",
+      "某些细菌或古菌体系",
+      "某些DNA病毒的复制周期",
+      "只有HIV具备RNA指导DNA合成的现象",
+      "逆转录病毒",
+      "逆转座子"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "RT广泛存在；端粒酶使用自身RNA模板延伸DNA，逆转座子通过RNA中间体改变基因组。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】HBV与CaMV为何称为泛逆转录病毒？",
+    "options": [
+      "其病毒颗粒携带DNA基因组",
+      "复制扩增经过RNA中间体",
+      "其聚合酶具有逆转录相关活性",
+      "它们的生活史完全不涉及DNA"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "路线可概括为DNA→RNA→DNA；与RNA基因组逆转录病毒分类及整合要求不同。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "HBV负链DNA起始使用聚合酶N端____残基的羟基；CaMV可使用宿主____作引物。",
+    "options": [],
+    "answers": [
+      [
+        "Tyr",
+        "酪氨酸"
+      ],
+      [
+        "tRNA-Met",
+        "tRNAMet",
+        "甲硫氨酸tRNA",
+        "tRNAᴹᵉᵗ"
+      ]
+    ],
+    "explanation": "HBV属于蛋白引发逆转录，CaMV使用核酸引物；随后RNase H与DNA依赖DNA聚合作用完成相应步骤。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "比较RNA复制、逆转录和DNA转录，哪一项错误？",
+    "options": [
+      "RT的逆转录活性是RNA→DNA",
+      "DNA依赖RNA聚合酶是DNA→RNA",
+      "各过程通常均以5′→3′方式延长新链",
+      "RNA→DNA只能由宿主Pol II催化",
+      "RdRP是RNA→RNA"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "模板种类与产物种类定义聚合反应；需要的底物、引物及校对因不同聚合酶而异。",
+    "difficulty": "基础"
+  }
+]

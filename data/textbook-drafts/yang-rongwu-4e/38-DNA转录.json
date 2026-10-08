@@ -1,0 +1,1106 @@
+[
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于DNA转录及模板链，哪些陈述正确？",
+    "options": [
+      "整个基因组的两条链在所有时刻均被完整转录",
+      "转录是以DNA为模板合成RNA",
+      "同一基因通常只有一条DNA链作转录模板",
+      "RNA序列与编码链相同但以U代替T",
+      "不同基因可分别使用DNA的不同链作模板"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "转录具有选择性与不对称性。模板链又称反义链，编码链又称有义链；二者名称针对特定基因，不能固定赋给整条染色体。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】所有正常DNA转录系统具有哪些共同要求或特征？",
+    "options": [
+      "新核苷酸添加到RNA的5′端",
+      "以ATP、GTP、CTP、UTP为前体",
+      "通常需要Mg²⁺",
+      "RNA按5′→3′方向合成",
+      "可从头起始而不需要引物"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "转录需要DNA模板及局部解链；最先参入的核苷酸通常为嘌呤核苷酸。具有高进行性，并主要在起始阶段受到调控。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "若编码链为5′-ATGCC-3′，该段转录物为5′-____-3′；聚合酶沿模板的____方向移动。",
+    "options": [],
+    "answers": [
+      [
+        "AUGCC"
+      ],
+      [
+        "3′→5′",
+        "3'→5'",
+        "3→5"
+      ]
+    ],
+    "explanation": "RNA与模板链反向互补，与编码链相同而以U代替T。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】为什么转录错误通常比DNA复制错误更容易被细胞容忍？",
+    "options": [
+      "RNA通常寿命有限",
+      "一次转录错误通常只影响部分RNA或蛋白质分子",
+      "RNA聚合酶无DNA聚合酶式的3′外切校对活性",
+      "转录错误会自动永久改变全部后代的基因组"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "复制错误可能稳定遗传；转录错误一般是暂时的。RNA聚合酶虽无3′外切校对，仍可通过回退后RNA内切及焦磷酸解等机制纠错。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】多聚核苷酸磷酸化酶为何不是细胞基因转录的主酶？",
+    "options": [
+      "体外合成RNA时使用NDP",
+      "体外产物序列受NDP种类及浓度影响",
+      "在细胞内主要参与RNA降解",
+      "它精确识别每个基因的启动子并使用四种dNTP",
+      "不需要DNA模板"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "PNP可在体外催化聚合反应，但其反应不能保证模板指导的转录忠实性。真正转录由依赖DNA的RNA聚合酶催化。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "转录形成磷酸二酯键时释放____；其进一步水解可推动聚合反应向前。",
+    "options": [],
+    "answers": [
+      [
+        "焦磷酸",
+        "PPi",
+        "PPᵢ"
+      ]
+    ],
+    "explanation": "RNA链3′-OH进攻进入NTP的α磷酸；双Mg²⁺参与亲核进攻、离去基团释放及过渡态稳定。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "关于大肠杆菌RNA聚合酶亚基，哪一配对错误？",
+    "options": [
+      "核心酶组成为α₂ββ′ω",
+      "β与β′共同构成主要催化结构",
+      "ω有助于组装并稳定β′",
+      "σ因子赋予启动子识别特异性",
+      "核心酶含σ且不含α亚基"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "细菌核心酶负责RNA延伸；加σ因子形成全酶。α参与组装及DNA结合，其CTD还能识别UP元件。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】不同σ因子在细菌转录中的作用是什么？",
+    "options": [
+      "所有σ因子仅能识别同一个完全相同的启动子",
+      "主要σ因子支持管家基因表达",
+      "替代σ因子可选择热激或氮饥饿等特定启动子",
+      "不同σ识别的启动子一致序列可以不同"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "大肠杆菌主要σ⁷⁰负责正常生长所需基因，改变σ可改变RNA聚合酶的基因选择。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌RNA聚合酶的结构为何有利于结合核酸并延伸？",
+    "options": [
+      "通道内必须完全排斥所有磷酸基团",
+      "β和β′之间形成容纳核酸的通道",
+      "核酸结合通道内正电荷有利于结合负电荷骨架",
+      "有NTP进入通道及RNA离开通道",
+      "σ结合可改变核心酶通道构象"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "酶整体类似钳状结构，活性中心位于通道内部；表面电荷与通道内部电荷分布不同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】利福霉素与利链霉素抑制细菌转录的比较，哪些正确？",
+    "options": [
+      "二者均作用于β亚基",
+      "利福霉素阻碍短RNA形成后继续伸长，主要抑制起始",
+      "利链霉素妨碍催化必需的构象变化，抑制延伸",
+      "二者不直接抑制真核核RNA聚合酶",
+      "利福霉素主要通过降解tRNA抑制翻译"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "二者与聚合酶紧密结合，但结合部位并非直接取代催化活性中心的NTP；其选择性解释了抗菌作用。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核细胞核RNA聚合酶的分工，哪些正确？",
+    "options": [
+      "Pol I主要转录大rRNA前体而不转录5S rRNA",
+      "Pol II主要转录mRNA及多种非编码RNA",
+      "Pol III转录tRNA、5S rRNA及U6 snRNA等",
+      "Pol IV和V参与植物RNA指导的DNA甲基化",
+      "所有核RNA只能由Pol II转录"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "核聚合酶在功能上分工；Pol II还合成多数miRNA和lncRNA。植物Pol IV/V与RDR2等参与转座子沉默及基因组完整性维护。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "关于真核Pol II的CTD，哪一陈述错误？",
+    "options": [
+      "含重复七肽YSPTSPS",
+      "磷酸化状态关联起始到延伸的转换",
+      "可招募转录及转录后加工因子",
+      "其重复序列与细菌σ因子完全相同",
+      "位于最大亚基RPB1的羧基端"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "未磷酸化的Pol II有利于起始复合物装配；CTD磷酸化后促进启动子清空，并成为RNA加工因子的结合平台。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pol II CTD中非典型重复位点R1810修饰的作用，哪些符合本章描述？",
+    "options": [
+      "对称二甲基化可促进转录终止",
+      "不对称二甲基化可下调snRNA和snoRNA转录",
+      "三种修饰只能随机降解DNA",
+      "瓜氨酸化可促进延伸"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "CTD不仅由保守七肽重复组成，非一致残基的不同修饰还可招募不同因子，改变转录过程。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于转录抑制剂，哪些描述正确？",
+    "options": [
+      "放线菌素D可抑制原核和真核的DNA转录",
+      "α-鹅膏蕈碱通过与细菌σ因子结合发挥作用",
+      "α-鹅膏蕈碱对Pol II最敏感，对Pol I不敏感",
+      "α-鹅膏蕈碱妨碍Pol II的移位及延伸",
+      "放线菌素D可嵌入DNA的GC碱基对之间"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Pol III对α-鹅膏蕈碱的敏感性低于Pol II；放线菌素D改变DNA结构、阻碍聚合酶移动，Pol I转录的rDNA尤其敏感。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】某些病毒及细胞器的RNA聚合酶具有哪些特点？",
+    "options": [
+      "T7、T3、SP6噬菌体可编码单亚基、启动子高度特异的聚合酶",
+      "线粒体POLRMT由核基因编码且为单亚基酶",
+      "叶绿体同时含核编码及质体编码的两类聚合酶",
+      "所有病毒均编码与细菌α₂ββ′ω相同的核心酶"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "病毒既可利用或改造宿主酶，也可编码自己的聚合酶；线粒体单亚基酶与T7型酶相似。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "σ⁷⁰常见启动子的−35区一致序列是____；−10区Pribnow盒一致序列是____。",
+    "options": [],
+    "answers": [
+      [
+        "TTGACA"
+      ],
+      [
+        "TATAAT"
+      ]
+    ],
+    "explanation": "两个序列的方向、间距及相对于+1起点的位置均影响启动子功能；它们通常相隔约17±1 bp。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于细菌启动子的描述，哪些正确？",
+    "options": [
+      "惯例写出的启动子序列属于编码链",
+      "一致序列是统计结果，个别启动子不必完全相同",
+      "−35与−10区的适当间距有利于同时识别",
+      "一致序列意味着每个活性启动子完全一模一样",
+      "转录起点编号为+1，通常无0位"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "一致性较高的启动子通常较强；增加一致性可产生增效突变，降低一致性可产生减效突变。启动频率改变不等于延伸速度改变。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】UP元件怎样增强某些细菌rRNA基因的转录？",
+    "options": [
+      "富含AT",
+      "与RNA聚合酶α亚基CTD结合",
+      "增强聚合酶与启动子的亲和力",
+      "以成为翻译终止密码子的方式起作用",
+      "位于常见−35区更上游"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "超强rRNA启动子可含−40至−60附近的UP元件；这与σ识别−35/−10区的作用相辅相成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】哪些方法能帮助确定启动子或蛋白质结合区？",
+    "options": [
+      "序列比较及定点突变",
+      "EMSA检测结合引起的迁移变化",
+      "DNase I足迹检测蛋白质保护区",
+      "仅根据蛋白质分子量就能读出启动子碱基序列"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "EMSA证明结合使DNA片段迁移改变；足迹法依靠蛋白质保护结合区不被DNase I切割，再由缺带区定位。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌转录起始时，封闭与开放复合物有何差别？",
+    "options": [
+      "启动子富含AT及DNA负超螺旋有助于解链",
+      "σ可稳定开放后的编码链",
+      "开放复合物意味着整条染色体双链永久分开",
+      "封闭复合物的启动子DNA尚未解链",
+      "开放复合物形成局部转录泡"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "全酶先非特异性结合并扫描DNA，识别启动子后形成封闭复合物，再异构化为开放复合物。开放复合物更稳定，其形成是重要限速步骤。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "细菌转录从封闭复合物转为开放复合物时，局部DNA____，形成约12–17 bp的____。",
+    "options": [],
+    "answers": [
+      [
+        "解链",
+        "解旋"
+      ],
+      [
+        "转录泡",
+        "transcription bubble"
+      ]
+    ],
+    "explanation": "解开的模板链移入活性中心；这是起始到RNA合成的关键转换。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】第一条磷酸二酯键的形成需要哪些条件？",
+    "options": [
+      "两个Mg²⁺参与催化",
+      "释放PPi",
+      "必须先有DNA引物的3′-OH",
+      "与模板前两个碱基互补的两个NTP",
+      "第一个NTP的3′-OH进攻第二个NTP的α磷酸"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "RNA聚合酶可以从头起始；最先加入的NTP保留5′三磷酸，形成第一个键后产生RNA-DNA-聚合酶三元复合物。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】关于无效转录及DNA皱褶，哪些正确？",
+    "options": [
+      "无效起始时聚合酶可保持在启动子处",
+      "DNA皱褶有助于在合成短RNA时维持启动子结合",
+      "较稳定的RNA-DNA杂交与RNA离开通道结合有利于进入延伸",
+      "无效转录是已成熟mRNA的正常翻译",
+      "聚合酶可反复产生并释放约3–8 nt的短RNA"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "起始阶段短RNA与σ和活性中心空间受限有关；当RNA超过约10 nt并形成稳定结构，启动子清空更容易发生。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】启动子清空意味着什么？",
+    "options": [
+      "高亲和性的启动子识别状态发生改变",
+      "σ通常释放或改变结合状态并可再利用",
+      "DNA模板与RNA聚合酶永远完全解离",
+      "聚合酶离开启动子进入延伸"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "教材以σ解离解释从高亲和启动子结合转为非特异性模板上的高进行性延伸；实际σ保留程度可随体系改变，题目不把所有σ必定完全释放当绝对规则。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌转录延伸时的核酸和酶行为，哪些正确？",
+    "options": [
+      "泡前DNA解链而泡后重新双链化",
+      "RNA-DNA杂交为短的A型双螺旋",
+      "NusG等延伸因子可提高进行性",
+      "RNA-DNA杂交双螺旋必须覆盖整个成熟RNA",
+      "转录泡随聚合酶前移"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "转录泡约17 bp，杂交区被酶的壁、舵、顶盖及离开通道限制在短区间；新RNA从离开通道释放。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "受拓扑限制的转录泡前方倾向产生____超螺旋，后方倾向产生____超螺旋。",
+    "options": [],
+    "answers": [
+      [
+        "正"
+      ],
+      [
+        "负"
+      ]
+    ],
+    "explanation": "旋转酶及其他拓扑异构酶解除前后扭转应力，避免超螺旋阻碍聚合酶前进。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】GreA/GreB怎样帮助细菌RNA聚合酶恢复延伸？",
+    "options": [
+      "通过给RNA 5′端加m⁷G帽使其恢复",
+      "作用于暂停或回退的延伸复合物",
+      "与聚合酶共同促进RNA内切",
+      "切掉突出在活性中心外的RNA 3′端",
+      "可同时除去含错误的核苷酸"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "回退后RNA 3′端脱离催化位置；Gre因子促切使新的3′端重新位于活性中心，也提供转录校对。GC丰富区或底物短缺等可引起暂停。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】细菌内在终止子的典型结构及作用有哪些？",
+    "options": [
+      "终止必须由Pol II CTD磷酸化实现",
+      "RNA中富含GC的茎环",
+      "茎环后紧邻一串U",
+      "茎环诱导暂停和转录复合物不稳定",
+      "弱rU-dA配对有助于RNA释放"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "内在终止不依赖Rho。RNA发夹及U串共同促进DNA重新配对、转录泡关闭并释放转录物。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Rho依赖的转录终止具有哪些特征？",
+    "options": [
+      "先结合新生RNA中富C、缺G的rut位点",
+      "沿RNA 5′→3′追赶暂停的聚合酶",
+      "可破坏RNA-DNA杂交使RNA释放",
+      "Rho只识别DNA中的TATA盒并合成RNA",
+      "Rho是同源六聚体ATP依赖解链蛋白"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "热追模型强调Rho结合RNA、耗ATP移动并追赶聚合酶；噬菌体N蛋白等抗终止因子能抑制这一过程。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "细菌的两类转录终止分别称为____终止和____依赖终止。",
+    "options": [],
+    "answers": [
+      [
+        "内在",
+        "简单",
+        "不依赖Rho因子的"
+      ],
+      [
+        "Rho",
+        "ρ",
+        "Rho因子",
+        "ρ因子"
+      ]
+    ],
+    "explanation": "前者主要依靠新生RNA茎环与U串；后者需要蛋白解链酶和ATP。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】真核细胞核转录与细菌相比，有哪些典型特点？",
+    "options": [
+      "需克服染色质和核小体障碍",
+      "需要基础及特异性转录因子",
+      "核转录与细胞质翻译在空间上分隔",
+      "蛋白质mRNA通常为单顺反子",
+      "核糖体通常一边进入细胞核一边翻译刚转录的RNA"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "真核核基因转录还受多种顺式元件控制，产物通常先经加工再运输。细菌转录翻译可偶联，多种功能相关基因可共用转录单位。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】顺式元件与反式因子的区别是什么？",
+    "options": [
+      "顺式元件一定是可自由扩散的蛋白质",
+      "顺式元件是与受调控基因同一DNA分子上的序列",
+      "反式因子通常为能扩散并结合调控序列的蛋白质",
+      "顺式元件往往需结合反式因子才产生调控效应"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "启动子、增强子和沉默子等属于顺式序列；其结合蛋白的编码基因可在另一DNA分子上。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pol I的大rRNA基因启动子与因子，哪些配对正确？",
+    "options": [
+      "核心启动子支持基础转录",
+      "UCE支持高效转录",
+      "UBF结合启动子并促进DNA成环",
+      "SL1含TBP及相关TAF，帮助定位Pol I",
+      "TFIIIA是Pol I转录所有大rRNA的唯一因子"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "哺乳动物Pol I经Rrn3/TIF-IA与UBF/SL1复合物相互作用。核心启动子及UCE富GC而起点附近相对富AT。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "哺乳动物Pol I转录的45S前体加工产生18S、5.8S和____ rRNA；5S rRNA由____转录。",
+    "options": [],
+    "answers": [
+      [
+        "28S"
+      ],
+      [
+        "Pol III",
+        "RNA聚合酶III",
+        "RNA聚合酶Ⅲ"
+      ]
+    ],
+    "explanation": "45S是包含三种大rRNA的共同前体；5S基因转录独立。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "Pol I的延伸、反复起始和终止，哪一项错误？",
+    "options": [
+      "终止位置必须就是成熟28S rRNA的最后一个碱基",
+      "UBF/SL1留在启动子可支持再次招募聚合酶",
+      "延伸需要克服染色质障碍",
+      "TTF-1识别Sal盒并使聚合酶暂停",
+      "PTRF及富T序列参与聚合酶和转录物释放"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "Pol I终止子位于28S编码区下游；大rRNA产生很活跃，重复使用起始复合物有利于满足核糖体生物合成需求。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "Pol III所识别的启动子类型，哪一项错误？",
+    "options": [
+      "tRNA的A、B盒均位于编码区外几十kb的增强子中",
+      "tRNA内部启动子含A盒与B盒",
+      "5S rRNA内部启动子含A盒、中间元件及C盒",
+      "U6 snRNA具有外部启动子",
+      "内部启动子本身也被转录"
+    ],
+    "answers": [
+      0
+    ],
+    "explanation": "tRNA A/B盒对应保守D环与TΨC环序列；U6外部启动子可含DSE、PSE及TATA盒。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pol III转录tRNA与5S rRNA时，各因子的作用有哪些？",
+    "options": [
+      "TFIIIA只是一段DNA序列",
+      "TFIIIC识别tRNA内部A/B盒",
+      "TFIIIB含TBP并定位Pol III",
+      "TFIIIA为5S rRNA转录所需的锌指蛋白",
+      "5S转录可按TFIIIA→TFIIIC→TFIIIB→Pol III组装"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "TFIIIB通常由TBP、BRF及BDP1组成；先由内部结合因子确定其上游位置，再招募Pol III。TFIIIB可保留支持反复起始。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】U6 snRNA外部启动子的转录起始包括哪些关系？",
+    "options": [
+      "外部启动子型TFIIIB可使用BRF2",
+      "必须先由TFIIIA识别tRNA的B盒才能转录U6",
+      "SNAPc识别PSE",
+      "DSE结合因子可增强SNAPc结合",
+      "TFIIIB在TATA盒附近定位聚合酶"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "U6属于Pol III转录的小RNA；外部启动子与内部启动子的因子招募路线不同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pol III转录终止的特点是什么？",
+    "options": [
+      "短的RNA寡聚U序列有利于终止",
+      "模板链上的寡聚A可提供终止信号",
+      "通常不要求细菌内在终止子式的稳定GC发夹",
+      "必须依赖Rho沿RNA追赶Pol III"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Pol III可识别较短的终止T串，生成U串后释放；机制与细菌内在终止有部分相似但不能等同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】哪些属于Pol II的核心启动子元件及相应关系？",
+    "options": [
+      "每个蛋白质基因都必须同时具备五种元件",
+      "TATA盒通常位于−25至−30附近",
+      "Inr跨越转录起点",
+      "BRE可由TFIIB识别",
+      "DPE和MTE位于起点下游并与Inr协同"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "核心启动子帮助招募和定位Pol II；基因可采用不同元件组合，TATA盒并不是所有Pol II启动子必备。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "Pol II下游启动子元件的缩写为____，模体十元件缩写为____；二者的作用均与____元件协同。",
+    "options": [],
+    "answers": [
+      [
+        "DPE"
+      ],
+      [
+        "MTE"
+      ],
+      [
+        "Inr",
+        "起始子"
+      ]
+    ],
+    "explanation": "DPE大致位于+28至+32；MTE位于+18至+27，常依赖Inr功能。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "上游临近元件和上游诱导元件的典型例子，哪一项错误？",
+    "options": [
+      "HRE、HSE、CRE可参与信号诱导",
+      "上游临近元件主要影响转录效率",
+      "CRE是tRNA 3′端必需的CCA序列",
+      "GC盒、CCAAT盒可作为上游临近元件",
+      "GC盒在管家基因启动子中常见"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "UIE响应激素、热激、cAMP、金属或血清等信号；UPE影响起始效率而不是直接指定起点。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】增强子和沉默子通常有哪些性质？",
+    "options": [
+      "部分具有组织特异性",
+      "必须紧贴+1且只能位于编码链的固定方向",
+      "可位于基因上游、下游或内部",
+      "改变方向通常不消除其调控作用",
+      "可在较远距离作用"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "增强子结合激活蛋白，沉默子结合阻遏蛋白；DNA成环使这些蛋白与启动子上的转录机器接触。位置及方向独立性具有具体染色质环境限制。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】增强子作用涉及哪些机制？",
+    "options": [
+      "激活蛋白可招募辅激活蛋白",
+      "染色质重塑及组蛋白乙酰化可提高可及性",
+      "介导蛋白传递增强子与启动子之间的信息",
+      "eRNA可参与因子招募和增强子-启动子联系",
+      "增强子只能通过改变mRNA的终止密码子工作"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "DNA成环、辅激活蛋白及Mediator促进预起始复合物组装；eRNA具有多种可能的促进机制。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "增强体及超级增强子的描述，哪一项错误？",
+    "options": [
+      "增强体是增强子与多种调控蛋白形成的有序复合物",
+      "增强体组装具有协同性",
+      "超级增强子可由增强子簇构成",
+      "超级增强子富集转录因子、辅激活蛋白和相关表观修饰",
+      "超级增强子指长度仅为一个碱基的终止信号"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "超级增强子往往跨越较大区域，具有很强的转录激活能力，参与细胞类型特异性分化及部分肿瘤过程。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】神经限制性沉默子NRSE与NRSF的例子说明什么？",
+    "options": [
+      "非神经细胞中的NRSF可抑制神经特异性基因",
+      "NRSE是直接合成NgCAM蛋白的酶",
+      "顺式沉默子需要反式阻遏因子结合",
+      "NRSF可含锌指结构"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "NgCAM等神经相关基因可通过NRSE/NRSF限制表达组织；沉默子也可位于内含子。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "TFIID及TBP的结构与功能，哪一项错误？",
+    "options": [
+      "TBP结合可引起DNA明显弯曲",
+      "TFIID参与核心启动子识别和其他因子招募",
+      "TBP只能用于Pol II，绝不参与Pol I或III转录",
+      "TFIID含TBP及TAF",
+      "TBP与DNA小沟结合"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "TBP是三类核RNA聚合酶系统共享的基础蛋白；TAF帮助启动子识别及调控，其中部分具有酶活性。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】TFIIA和TFIIB的作用，哪些正确？",
+    "options": [
+      "TFIIB可成为激活蛋白的作用目标",
+      "TFIIB就是新生RNA上的多聚A尾",
+      "TFIIA可稳定TBP与TATA盒结合",
+      "TFIIA可排除部分TBP负调控因子",
+      "TFIIB帮助定位起点并招募Pol II-TFIIF"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "TFIIA和TFIIB分别与TBP不同区域相互作用；TFIIB还识别BRE并确定聚合酶的空间位置。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "TFIIF与TFIIE的功能，哪一项错误？",
+    "options": [
+      "TFIIF参与延伸并减少暂停",
+      "TFIIE可招募TFIIH",
+      "TFIIE调节TFIIH的酶活性",
+      "TFIIE负责把tRNA 3′端CCA切除",
+      "TFIIF结合Pol II并减少非特异DNA结合"
+    ],
+    "answers": [
+      3
+    ],
+    "explanation": "TFIIF协调起始及延伸；TFIIE帮助形成开放的预起始复合物并调节TFIIH。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】TFIIH在Pol II转录起始中有哪些作用或组成？",
+    "options": [
+      "其全部功能只是在细胞质降解蛋白质",
+      "具有ATP相关酶活性并帮助启动子开放",
+      "含XPB和XPD等亚基",
+      "CDK7与周期蛋白H等构成激酶模块",
+      "可促进CTD磷酸化和启动子清空"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "TFIIH还参与核苷酸切除修复。转录中的XPB主要作为DNA转位酶工作，不能把XPB与XPD在转录中的作用完全等同。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "经典Pol II预起始复合物装配时，最先结合核心启动子的因子是____；Pol II常与____一起被招募。",
+    "options": [],
+    "answers": [
+      [
+        "TFIID"
+      ],
+      [
+        "TFIIF"
+      ]
+    ],
+    "explanation": "概括次序为TFIID→TFIIA→TFIIB→Pol II/TFIIF→TFIIE→TFIIH；活细胞内也存在预组装和不同路径。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Mediator介导转录调控的方式，哪些正确？",
+    "options": [
+      "Mediator是一段仅能翻译成tRNA的RNA序列",
+      "桥接激活或阻遏蛋白与Pol II/基础因子",
+      "尾部可与激活蛋白接触",
+      "头部及中部参与连接Pol II",
+      "CDK8等组成的激酶模块可影响转录复合物招募"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Mediator是大型多亚基蛋白复合物，为预起始复合物装配提供支架，其不同构象及模块可产生不同调控结果。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】Pol II启动子清空与CTD循环，哪些正确？",
+    "options": [
+      "磷酸化改变CTD与起始复合物及加工因子的联系",
+      "结束后CTD去磷酸化支持下一轮起始",
+      "CTD一旦被磷酸化便不能再去磷酸化",
+      "起始时CTD较低磷酸化",
+      "CDK7、CDK9等参与CTD磷酸化调控"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "CTD修饰状态动态变化，把起始、延伸、RNA加工、终止及酶再利用相联系。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】NELF、DSIF和P-TEFb如何调控Pol II暂停？",
+    "options": [
+      "P-TEFb含CDK9和周期蛋白T",
+      "P-TEFb磷酸化相关因子后促进有效延伸",
+      "P-TEFb通过将所有NTP变成dNTP解除暂停",
+      "NELF与DSIF可促进启动子近端暂停",
+      "DSIF含Spt4与Spt5"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "暂停既可控制表达时机，也为后加工协调提供机会；Spt5磷酸化后DSIF的作用可由负调节转换为促进延伸。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】TFIIS怎样帮助真核Pol II解除回退？",
+    "options": [
+      "切除错误末端时兼有校对作用",
+      "依靠自身3′外切酶连续降解整个DNA模板",
+      "与Pol II结合",
+      "促进聚合酶的RNA内切活性",
+      "恢复可供继续聚合的RNA 3′端"
+    ],
+    "answers": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "TFIIS酸性残基帮助构建切割活性中心，功能与细菌Gre因子相似；中部负责聚合酶结合，C端含锌相关结构。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】带多聚A尾的Pol II转录物如何终止转录？",
+    "options": [
+      "AAUAAA等加尾信号招募加工因子",
+      "前体RNA先被切开",
+      "聚合酶通常继续转录一段下游序列",
+      "Rat1/Xrn2等5′外切酶降解下游RNA促进终止",
+      "Pol II必须准确停在多聚A尾最后一个A处"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "鱼雷模型将RNA切割与转录终止相联系：外切酶追赶并作用于延伸复合物，促进RNA及聚合酶释放。多聚A尾并非直接按DNA模板合成。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "哺乳动物鱼雷模型中参与降解切割后下游RNA的5′外切酶是____，酵母对应酶常称____。",
+    "options": [],
+    "answers": [
+      [
+        "Xrn2",
+        "XRN2"
+      ],
+      [
+        "Rat1"
+      ]
+    ],
+    "explanation": "切割产生新的RNA 5′端；外切降解及延伸复合物变化共同促使Pol II终止。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】线粒体转录中的因子分工，哪些正确？",
+    "options": [
+      "POLRMT为单亚基聚合酶",
+      "TFAM及TFB2M帮助启动转录",
+      "TEFM提高延伸进行性",
+      "转录产物可同时提供DNA复制的RNA引物",
+      "POLRMT完全不需要任何转录因子"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "这些蛋白由核基因编码。线粒体转录常形成多顺反子RNA，需加工产生单独的成熟RNA；MTERF蛋白参与特定终止及调控。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "人线粒体DNA的轻链启动子缩写为____；重链启动子常写作HSP1和____。",
+    "options": [],
+    "answers": [
+      [
+        "LSP"
+      ],
+      [
+        "HSP2"
+      ]
+    ],
+    "explanation": "教材概括了LSP及两个HSP；其转录产生多顺反子RNA，转录与mtDNA复制引物形成相联系。不同研究对HSP2功能有讨论，题目只要求教材命名。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】叶绿体两类RNA聚合酶及发育调控，哪些正确？",
+    "options": [
+      "质体型酶所需σ因子可由核基因编码",
+      "发育早期与成熟叶绿体对两类酶的使用程度不同",
+      "两种酶所有亚基及因子均由叶绿体DNA编码",
+      "核编码聚合酶属于单亚基型",
+      "质体编码核心聚合酶类似细菌多亚基酶"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "NEP可转录PEP核心亚基基因；PEP成熟后对光合作用相关基因表达尤其重要。部分基因可具有两类启动子。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】古菌转录为何被视为较简化的真核转录系统？",
+    "options": [
+      "TBP及TFB分别识别TATA盒与BRE",
+      "TFE帮助开放复合物形成",
+      "TFS促进回退后RNA切割",
+      "古菌依靠细菌σ⁷⁰作为唯一启动子识别因子",
+      "聚合酶多亚基且结构接近真核Pol II"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "古菌聚合酶最大亚基缺少Pol II式CTD；只有一种主要聚合酶，不受利福霉素抑制，需要转录因子招募。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "single",
+    "prompt": "古菌转录与细菌及真核细胞的比较，哪一项错误？",
+    "options": [
+      "Spt4/5可增强延伸进行性",
+      "某些古菌终止依赖RNA信号，另一些依赖特定蛋白",
+      "所有古菌都必须用TFIIH并水解ATP才能开放启动子",
+      "转录翻译可偶联",
+      "通常不进行真核mRNA式的加帽加尾及剪接组合"
+    ],
+    "answers": [
+      2
+    ],
+    "explanation": "古菌开放复合物可自发形成，TFE促进其形成；许多古菌DNA也与简单组蛋白结构相联系。",
+    "difficulty": "进阶"
+  }
+]

@@ -1,0 +1,479 @@
+[
+  {
+    "type": "multiple",
+    "prompt": "【多选】戊糖磷酸途径的基本特点，正确的有哪些？",
+    "options": [
+      "动物细胞主要在胞质基质进行",
+      "本途径不直接生成ATP",
+      "唯一功能是使葡萄糖立即完整转成两分子丙酮酸",
+      "又称己糖磷酸支路",
+      "通常产生NADPH和核糖-5-磷酸"
+    ],
+    "answers": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "植物相关反应也可在质体进行；PPP与糖酵解通过G6P、F6P、GAP连接。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "PPP分为 ____ 相和 ____ 相；前者产生NADPH，后者的碳骨架转移反应大多可逆。",
+    "options": [],
+    "answers": [
+      [
+        "氧化"
+      ],
+      [
+        "非氧化"
+      ]
+    ],
+    "explanation": "氧化相三步，非氧化相通常计五步。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "氧化相第1步由 ____ 催化G6P和NADP⁺反应，产物含6-磷酸葡糖酸内酯及NADPH。",
+    "options": [],
+    "answers": [
+      [
+        "葡萄糖-6-磷酸脱氢酶",
+        "G6PD"
+      ]
+    ],
+    "explanation": "G6PD是PPP重要限速酶和NADPH供给起点。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "氧化相第2步由 ____ 催化内酯开环水解，形成6-磷酸葡糖酸。",
+    "options": [],
+    "answers": [
+      [
+        "内酯酶",
+        "6-磷酸葡糖酸内酯酶",
+        "gluconolactonase"
+      ]
+    ],
+    "explanation": "水解使后续脱氢脱羧有相应底物。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "氧化相第3步由 ____ 把6-磷酸葡糖酸氧化脱羧为 ____，并形成第二份NADPH。",
+    "options": [],
+    "answers": [
+      [
+        "6-磷酸葡糖酸脱氢酶",
+        "6PGDH"
+      ],
+      [
+        "核酮糖-5-磷酸",
+        "Ru5P"
+      ]
+    ],
+    "explanation": "这一反应放出一个CO₂，使六碳糖变成五碳糖。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】每分子G6P经过PPP氧化相的主要产物包括哪些？",
+    "options": [
+      "2NADPH",
+      "1CO₂",
+      "1核酮糖-5-磷酸",
+      "2ATP由底物水平磷酸化直接形成"
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "氧化相两次使用NADP⁺；此处尚未回收所有戊糖碳。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "PPP氧化相中，第一分子NADPH由 ____ 产生，第二分子NADPH由 ____ 产生。",
+    "options": [],
+    "answers": [
+      [
+        "G6PD",
+        "葡萄糖-6-磷酸脱氢酶"
+      ],
+      [
+        "6PGDH",
+        "6-磷酸葡糖酸脱氢酶"
+      ]
+    ],
+    "explanation": "对应第1步和第3步，第2步是内酯水解。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "核酮糖-5-磷酸经戊糖磷酸 ____ 酶可变为核糖-5-磷酸；经戊糖磷酸 ____ 酶可变为木酮糖-5-磷酸。",
+    "options": [],
+    "answers": [
+      [
+        "异构"
+      ],
+      [
+        "差向异构"
+      ]
+    ],
+    "explanation": "前者酮糖-醛糖互变，后者改变一个手性碳的构型。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】核糖-5-磷酸与木酮糖-5-磷酸分别有何意义？",
+    "options": [
+      "Xu5P可参与碳单位转移反应",
+      "Xu5P在部分细胞中与糖感应信号相关",
+      "两者都只能成为线粒体DNA，不参加任何其他反应",
+      "R5P可作为核苷酸合成前体"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "戊糖既用于合成，也可经可逆非氧化相回流糖酵解。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "第1次转酮酶反应：木酮糖-5-磷酸+核糖-5-磷酸→ ____ + ____。",
+    "options": [],
+    "answers": [
+      [
+        "甘油醛-3-磷酸",
+        "GAP",
+        "G3P"
+      ],
+      [
+        "景天庚酮糖-7-磷酸",
+        "S7P"
+      ]
+    ],
+    "explanation": "转移二碳单位，转酮酶依赖TPP及Mg²⁺。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "第2次碳转移由 ____ 酶把景天庚酮糖-7-磷酸的三碳单位转给GAP，形成 ____ 和F6P。",
+    "options": [],
+    "answers": [
+      [
+        "转醛",
+        "转醛酶"
+      ],
+      [
+        "赤藓糖-4-磷酸",
+        "E4P"
+      ]
+    ],
+    "explanation": "转醛酶机制中Lys可形成席夫碱中间体。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "第3次碳转移：木酮糖-5-磷酸+E4P在 ____ 酶作用下生成GAP和 ____。",
+    "options": [],
+    "answers": [
+      [
+        "转酮",
+        "转酮酶"
+      ],
+      [
+        "果糖-6-磷酸",
+        "F6P"
+      ]
+    ],
+    "explanation": "再次转移二碳单位，使剩余碳回到糖酵解共享的中间物。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "single",
+    "prompt": "转酮酶与转醛酶，错误的是？",
+    "options": [
+      "转酮酶转移二碳单位",
+      "转酮酶需要TPP",
+      "转醛酶转移三碳单位",
+      "转醛酶可经Lys席夫碱中间体",
+      "转酮酶主要把氧分子直接还原成水"
+    ],
+    "answers": [
+      4
+    ],
+    "explanation": "两类反应共同把五碳糖重新排列成F6P与GAP。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "非氧化相完成三份五碳戊糖重排后，碳守恒可写作3×C5→ ____ ×C6+ ____ ×C3。",
+    "options": [],
+    "answers": [
+      [
+        "2"
+      ],
+      [
+        "1"
+      ]
+    ],
+    "explanation": "三份五碳共15个碳，产物2F6P+1GAP也共15个碳。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】PPP与其他糖代谢途径的关系，正确的有哪些？",
+    "options": [
+      "PPP可生成F6P和GAP回到糖酵解",
+      "NADPH需求高时非氧化相可回收部分戊糖碳",
+      "PPP每一轮都直接产生和糖酵解完全相同数量ATP",
+      "G6P可从糖酵解入口分流PPP"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "PPP不要求氧分子直接作为底物，但氧化相使用NADP⁺。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】根据细胞对NADPH、R5P与ATP的需求，PPP可能怎样运行？",
+    "options": [
+      "需要R5P多时可由糖酵解中间物逆向供戊糖",
+      "需要R5P和NADPH时可取氧化相产物",
+      "NADPH需求高时可将过量戊糖转成F6P/GAP",
+      "需要NADPH和ATP时碳骨架可进入糖酵解产能",
+      "不管生理需求如何，PPP所有酶只能按唯一不可改变的净流向运行"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "四种教学模式体现氧化相、非氧化相和糖酵解联动。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】NADPH可用于哪些过程？",
+    "options": [
+      "脂肪酸和胆固醇合成",
+      "核苷酸还原形成脱氧核苷酸的还原力体系",
+      "细胞色素P450单加氧酶相关反应",
+      "维持谷胱甘肽还原态",
+      "作为唯一直接把磷酸基转移给ADP形成ATP的能量货币"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "NADPH提供还原力，不应等同NADH在呼吸链中的主要用途。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "氧化型谷胱甘肽GSSG由谷胱甘肽 ____ 酶利用 ____ 还原回GSH。",
+    "options": [],
+    "answers": [
+      [
+        "还原"
+      ],
+      [
+        "NADPH"
+      ]
+    ],
+    "explanation": "GSH与过氧化物酶协同清除过氧化物，保护红细胞膜和蛋白。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】红细胞对PPP的依赖，正确的有哪些？",
+    "options": [
+      "成熟红细胞有完整线粒体，可随时用TCA大量替代PPP的NADPH",
+      "PPP为成熟红细胞提供重要NADPH",
+      "NADPH支持GSH再生",
+      "GSH帮助降低过氧化物损伤",
+      "G6PD缺乏可增加氧化应激时溶血风险"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "成熟红细胞缺乏线粒体，氧化防御高度依赖PPP。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】NADPH氧化酶在吞噬细胞中的作用，正确的有哪些？",
+    "options": [
+      "可产生超氧阴离子等活性氧相关防御分子",
+      "参与对吞入微生物的杀伤",
+      "它的唯一产物是无需其他反应即可直接得到ATP",
+      "将NADPH电子用于氧分子还原"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "此处NADPH被用于免疫防御，与合成代谢中的还原供体功能并列。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】核糖-5-磷酸与赤藓糖-4-磷酸的用途，正确的有哪些？",
+    "options": [
+      "E4P与PEP可最终通向芳香族氨基酸合成",
+      "人体有完整莽草酸途径，可直接从E4P大量合成所有芳香族必需氨基酸",
+      "R5P是核苷酸骨架前体",
+      "E4P可参与莽草酸途径"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Phe、Tyr、Trp生物合成途径存在于相关微生物及植物等，不可假定人体具有。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "木酮糖-5-磷酸在教材中可促进蛋白磷酸酶 ____ 的活性，进而影响ChREBP等调节蛋白。",
+    "options": [],
+    "answers": [
+      [
+        "PP2A",
+        "蛋白磷酸酶2A"
+      ]
+    ],
+    "explanation": "代谢中间物兼有信号作用，具体影响取决于细胞环境。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】PPP缺乏G6PD可能造成的生化后果，正确的有哪些？",
+    "options": [
+      "红细胞在氧化剂、感染等诱因下更易受到氧化损伤",
+      "G6PD缺乏必然让所有人任何时刻都完全无法合成ATP",
+      "氧化相NADPH形成减少",
+      "GSH再生能力减弱"
+    ],
+    "answers": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "蚕豆病材料作为医学案例支持机制；题目只问生化原理，不作为个人诊疗建议。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】G6PD的经典反馈调控，正确的有哪些？",
+    "options": [
+      "只要NADPH积累，G6PD必定被不可逆蛋白水解",
+      "高NADPH可抑制G6PD",
+      "NADP⁺相对增多时可促进氧化相通量",
+      "NADPH/NADP⁺比例反映还原力需求"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "此调节把NADPH生成与消耗连接起来。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "fill",
+    "prompt": "G6PD氧化相通量的重要指标是胞内 ____ 与 ____ 的相对比例。",
+    "options": [],
+    "answers": [
+      [
+        "NADPH"
+      ],
+      [
+        "NADP⁺"
+      ]
+    ],
+    "explanation": "高NADPH倾向反馈抑制，需求升高使NADP⁺可用性增强。",
+    "difficulty": "基础"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】G6PD可受哪些非经典层面调控？",
+    "options": [
+      "只有改变反应温度，细胞内绝无其他调控方式",
+      "磷酸化等共价修饰",
+      "特定调节蛋白结合",
+      "基因转录及酶量改变"
+    ],
+    "answers": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "教材以Src、PKA、p53/p73和不同组织信号为例说明多层调节。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】p53与PPP流量的关系，正确的有哪些？",
+    "options": [
+      "p53也可通过TIGAR降低F2,6BP并抑制糖酵解",
+      "减少糖酵解可在一定条件下增加G6P进入PPP",
+      "p53在所有机制和所有组织中必定只单向提高G6PD活性",
+      "p53直接结合G6PD的作用可抑制该酶"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "教材强调直接抑制与间接促进PPP两类效应并存。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "fill",
+    "prompt": "TIGAR可降低 ____ 的水平，从而降低PFK1活化，并可能促使部分G6P流向PPP。",
+    "options": [],
+    "answers": [
+      [
+        "果糖-2,6-二磷酸",
+        "F2,6BP",
+        "F-2,6-BP"
+      ]
+    ],
+    "explanation": "TIGAR与p53诱导有关；具体细胞流量仍取决于多个酶和底物。",
+    "difficulty": "进阶"
+  },
+  {
+    "type": "multiple",
+    "prompt": "【多选】GAPDH受到氧化胁迫暂时抑制时，代谢分流的合理结果有哪些？",
+    "options": [
+      "上游碳可更多进入PPP",
+      "NADPH增加可支持还原型抗氧化系统",
+      "无论细胞状态如何，所有葡萄糖只能继续走完全套糖酵解",
+      "糖酵解后半段GAP利用减弱"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "书中糖酵解章节以GAPDH氧化失活和PPP分流说明抗氧化调配。",
+    "difficulty": "进阶"
+  }
+]
