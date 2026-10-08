@@ -3,7 +3,7 @@
   "use strict";
   const subjects = ["糖类", "脂质与生物膜", "蛋白质", "核酸", "维生素", "酶", "生物能学与生物氧化", "糖代谢", "脂代谢", "蛋白质降解和氨基酸代谢", "核酸降解和核苷酸代谢", "物质代谢的相互联系和调节控制", "DNA生物合成", "RNA生物合成", "蛋白质生物合成", "基因表达的调节控制", "现代生物技术"];
   const scheduleSubjects = {
-    "1A": [subjects[0]], "1B": [subjects[1]], "1C": [subjects[2], subjects[9]],
+    "1A": [subjects[0], subjects[1]], "1C": [subjects[2], subjects[9]],
     "1D": [subjects[3], subjects[10]], "2A": [subjects[7], subjects[6]], "2B": [subjects[8]],
     "2C": [subjects[4]], "2D": [subjects[5], subjects[11]],
     DNA: [subjects[12]], RNA: [subjects[13]], PRO: [subjects[14]], REG: [subjects[15], subjects[16]]

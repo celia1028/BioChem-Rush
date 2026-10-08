@@ -13,15 +13,16 @@ function setQuizMode(mode) {
   for (const selector of ["#challenge-growth", ".challenge-offspring", "#challenge-status"]) {
     document.querySelector(selector).hidden = !challenge;
   }
-  const percent = balance.trial.pass_correct_answers / balance.trial.questions * 100;
-  document.querySelector("#challenge-status").textContent = `正确率达到${percent}%才能获得新的酵母`;
+  const percent = balance.trial.pass_percent;
+  document.querySelector("#challenge-status").textContent = state.level >= balance.trial.max_level
+    ? `已达满级 Lv.${balance.trial.max_level}` : `正确率达到${percent}%（至少答对${balance.trial.pass_correct_answers}题）即可升级`;
   const tick = document.querySelector(".challenge-growth-tick");
   tick.style.setProperty("--threshold", `${percent}%`);
   tick.querySelector("span").textContent = `${percent}%`;
 }
 
 function advanceToChallenge() {
-  if (state.dayRemaining !== 0) return;
+  if (state.dayRemaining !== 0 || state.level >= balance.trial.max_level) return;
   if (state.quiz && !state.quiz.finished) return;
   const missing = ChallengeEngine.shortfall(state.resources, balance.trial.cost);
   if (Object.keys(missing).length) {
@@ -61,9 +62,10 @@ function finishChallenge() {
   document.querySelector("#study-page").hidden = true;
   document.querySelector(".game").hidden = false;
   render();
+  const rate = Number(result.percent.toFixed(1));
   const message = result.passed
-    ? `答对 ${result.correct} / ${result.total} 题，正确率 ${result.percent}%。获得 ${balance.trial.success_yeast_reward} 只新酵母！目前共有 ${state.yeastCount} 只，等级 ${state.yeastCount}。`
-    : `答对 ${result.correct} / ${result.total} 题，正确率 ${result.percent}%，本次未升级。返还 ${balance.trial.failure_refund_percent}% 入场物资：${resourceList(result.refund)}。`;
-  showMessage(result.passed ? "试炼通过" : "试炼未通过", `${message}进入下一轮 ${balance.days_per_round} 天。`);
+    ? `答对 ${result.correct} / ${result.total} 题，正确率 ${rate}%。${result.levelGained ? `升级至 Lv.${state.level}！` : `已达满级 Lv.${state.level}。`}`
+    : `答对 ${result.correct} / ${result.total} 题，正确率 ${rate}%，本次未升级。返还 ${balance.trial.failure_refund_percent}% 入场物资：${resourceList(result.refund)}。`;
+  showMessage(result.passed ? "试炼通过" : "试炼未通过", `${message}${state.campaignComplete ? "本局已通关。" : `进入下一轮 ${balance.days_per_round} 天。`}`);
   window.scrollTo({ top: 0 });
 }

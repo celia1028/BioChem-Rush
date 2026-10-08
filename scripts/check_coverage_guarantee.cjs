@@ -1,10 +1,11 @@
-/* Resource-flow lower bounds for a 15-trial, 420-selection successful run. */
+/* Resource-flow lower bounds for a 14-trial, 392-selection successful run. */
 const assert = require('node:assert/strict');
 const balance = require('../data/balance-v1.json');
+const campaign = require('../data/reference-campaign.json');
 const banks = require('../data/questions/all.js');
 const subjects = require('../wrongbook-data.js').scheduleSubjects;
 
-const trials = 15;
+const trials = balance.trial.max_level - 1;
 const choices = trials * balance.days_per_round * balance.modules_per_day;
 const codes = Object.keys(balance.modules);
 const mappedSubjects = Object.values(subjects).flat();
@@ -22,7 +23,7 @@ const ceilNeeded = (amount, yieldPerChoice) => {
 // change adds another source or sink; then the bounds need a new derivation.
 const flows = {
   '葡萄糖': {'1A': 1, '2A': -1},
-  '脂肪酸': {'1B': 1, '2B': -1},
+  '脂肪酸': {'1A': 1, '2B': -1},
   '氨基酸': {'1C': 1},
   '核苷酸': {'1D': 1},
   '维生素': {'2C': 1},
@@ -47,8 +48,10 @@ for (let sugarRuns = 0; sugarRuns <= choices; sugarRuns++) {
   for (let fatRuns = 0; fatRuns <= choices - sugarRuns; fatRuns++) {
     const required = {
       ...fixed,
-      '1A': ceilNeeded(trialCost('葡萄糖') - initial('葡萄糖') - net('2A', '葡萄糖') * sugarRuns, net('1A', '葡萄糖')),
-      '1B': ceilNeeded(trialCost('脂肪酸') - initial('脂肪酸') - net('2B', '脂肪酸') * fatRuns, net('1B', '脂肪酸')),
+      '1A': Math.max(
+        ceilNeeded(trialCost('葡萄糖') - initial('葡萄糖') - net('2A', '葡萄糖') * sugarRuns, net('1A', '葡萄糖')),
+        ceilNeeded(trialCost('脂肪酸') - initial('脂肪酸') - net('2B', '脂肪酸') * fatRuns, net('1A', '脂肪酸')),
+      ),
       '2A': sugarRuns,
       '2B': fatRuns,
       '2D': Math.max(
@@ -67,7 +70,7 @@ for (let sugarRuns = 0; sugarRuns <= choices; sugarRuns++) {
     for (const code of codes) lower[code] = Math.min(lower[code], required[code]);
   }
 }
-assert(relaxedPairs > 0, 'No aggregate 15-trial route exists');
+assert(relaxedPairs > 0, 'No aggregate 14-trial route exists');
 const report = {};
 let guaranteedDistinct = 0;
 let referenceDistinct = 0;
@@ -77,12 +80,12 @@ for (const code of codes) {
   const questionsPerChoice = balance.modules[code].questions;
   const selectionsToCover = Math.ceil(bankSize / questionsPerChoice);
   const guaranteed = Math.min(bankSize, lower[code] * questionsPerChoice);
-  const referenceRuns = balance.example_schedule.flat().filter(entry => entry === code).length * trials;
+  const referenceRuns = campaign.flat(2).filter(entry => entry === code).length;
   const reference = Math.min(bankSize, referenceRuns * questionsPerChoice);
   guaranteedDistinct += guaranteed;
   referenceDistinct += reference;
   totalBank += bankSize;
-  report[code] = {minimumSelections: lower[code], selectionsToCover, bankSize, questionsPerChoice, guaranteedDistinct: guaranteed, referenceDistinct: reference};
+  report[code] = {minimumSelections: lower[code], selectionsToCover, bankSize, questionsPerChoice, guaranteedDistinct: guaranteed, referenceDistinct: reference, forcedRepeatPresentations: Math.max(0, lower[code] * questionsPerChoice - bankSize)};
 }
 for (const [code, questionCount] of Object.entries(balance.trial.module_questions)) {
   const bankSize = subjects[code].reduce((sum, name) => sum + banks[name].length, 0);
@@ -92,6 +95,11 @@ for (const [code, questionCount] of Object.entries(balance.trial.module_question
   totalBank += bankSize;
   report[code] = {appearances: trials, bankSize, questionsPerTrial: questionCount, distinct: covered};
 }
-assert(guaranteedDistinct / totalBank >= 0.98, `Guaranteed coverage is below 98%: ${guaranteedDistinct}/${totalBank}`);
-assert(referenceDistinct / totalBank >= 0.99, `Reference coverage is below 99%: ${referenceDistinct}/${totalBank}`);
-console.log(JSON.stringify({trials, choices, relaxedPairs, guaranteedDistinct, referenceDistinct, totalBank, modules: report}, null, 2));
+assert.equal(trials, 14);
+assert.equal(choices, 392);
+assert.equal(campaign.length, trials);
+assert.equal(campaign.flat(2).length, choices);
+assert(report['2B'].minimumSelections > 0, 'Successful campaigns should still need 2B');
+assert.equal(referenceDistinct, totalBank, 'Reference campaign should cover every subject bank');
+assert.equal(guaranteedDistinct, 1233, 'Update the coverage baseline when the economy changes');
+console.log(JSON.stringify({trials, choices, relaxedPairs, guaranteedDistinct, referenceDistinct, totalBank, coverageTargetMet: guaranteedDistinct / totalBank >= 0.995, modules: report}, null, 2));

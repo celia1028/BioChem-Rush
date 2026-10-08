@@ -4,10 +4,14 @@ const balance = window.BIOCHEM_BALANCE;
 const dialog = document.querySelector("#detail-dialog");
 const moduleButtons = [...document.querySelectorAll(".module")];
 const groupTabs = [...document.querySelectorAll('[role="tab"]')];
-const state = { group: 1, selected: [], resources: {}, yeastCount: 1, dayRemaining: 7, quiz: null, questionAttempts: new Map() };
+const state = { group: 1, selected: [], resources: {}, level: 1, dayRemaining: 7, campaignComplete: false, quiz: null, questionAttempts: new Map() };
 const shortNames = {
-  "1A": "糖", "1B": "脂肪", "1C": "蛋白质与氨基酸", "1D": "核酸与核苷酸",
+  "1A": "糖类和脂肪", "1C": "蛋白质与氨基酸", "1D": "核酸与核苷酸",
   "2A": "糖代谢", "2B": "脂代谢", "2C": "维生素", "2D": "酶与代谢调控"
+};
+const moduleIcons = {
+  "1A": ["grapes", "butter"], "1C": ["milk", "egg"], "1D": ["dna"],
+  "2A": ["grapes"], "2B": ["butter"], "2C": ["lemon"], "2D": ["enzyme"]
 };
 const shortResources = { "糖代谢酶系": "糖酶", "脂代谢酶系": "脂酶" };
 
@@ -42,7 +46,7 @@ function missingResources(code, reserved) {
 }
 
 function render() {
-  renderYeastMeter();
+  renderLevelMeter();
   document.querySelector("#day").textContent = String(state.dayRemaining).padStart(2, "0");
   document.querySelector(".day-panel").setAttribute("aria-label", `距离试炼还有 ${state.dayRemaining} 天`);
   const reserved = reservedResources();
@@ -57,43 +61,61 @@ function render() {
     const code = state.selected[index];
     slot.replaceChildren();
     slot.classList.toggle("filled", Boolean(code));
-    slot.setAttribute("aria-label", code ? `第 ${index + 1} 格，${code} ${balance.modules[code].name}` : `第 ${index + 1} 格，尚未选择`);
+    slot.setAttribute("aria-label", code ? `第 ${index + 1} 格，${balance.modules[code].name}` : `第 ${index + 1} 格，尚未选择`);
     slot.title = code ? balance.modules[code].name : "尚未选择";
     if (code) {
-      const codeLabel = document.createElement("strong");
-      codeLabel.textContent = code;
+      const icons = document.createElement("span");
+      icons.className = "record-icons";
+      icons.setAttribute("aria-hidden", "true");
+      for (const icon of moduleIcons[code]) {
+        const image = document.createElement("img");
+        image.src = `assets/icons/${icon}.svg`;
+        image.alt = "";
+        image.width = 32;
+        image.height = 32;
+        icons.append(image);
+      }
       const name = document.createElement("span");
-      name.textContent = `${shortNames[code]} · ${balance.modules[code].questions} 题`;
-      slot.append(codeLabel, name);
+      name.className = "record-name";
+      name.textContent = shortNames[code];
+      slot.append(icons, name);
     }
   });
   groupTabs.forEach((tab, index) => {
     tab.setAttribute("aria-selected", String(index + 1 === state.group));
     tab.tabIndex = index + 1 === state.group ? 0 : -1;
   });
-  document.querySelector("#module-grid").setAttribute("aria-labelledby", `group-${state.group}`);
+  const moduleGrid = document.querySelector("#module-grid");
+  moduleGrid.setAttribute("aria-labelledby", `group-${state.group}`);
+  moduleGrid.classList.toggle("has-merged-module", state.group === 1);
   moduleButtons.forEach(button => {
     const code = `${state.group}${button.dataset.letter}`;
     const module = balance.modules[code];
+    button.hidden = !module;
+    if (!module) {
+      button.disabled = true;
+      delete button.dataset.code;
+      return;
+    }
     const missing = missingResources(code, reserved);
     button.dataset.code = code;
-    button.disabled = full || missing.length > 0 || state.dayRemaining === 0;
-    button.setAttribute("aria-label", `添加 ${code} ${module.name}`);
+    button.disabled = state.campaignComplete || full || missing.length > 0 || state.dayRemaining === 0;
+    button.setAttribute("aria-label", `添加 ${module.name}`);
     button.querySelector(".module-name").textContent = shortNames[code];
     button.querySelector(".module-cost").textContent = missing.length && !full
-      ? missing.join(" · ") : `消耗 ${resourceList(module.cost, true)} · ${module.questions} 题`;
-    button.title = `${code} ${module.name} · ${module.questions} 题\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
+      ? missing.join(" · ") : `消耗 ${resourceList(module.cost, true)}`;
+    button.title = `${module.name}\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
   });
   const gameOver = !Object.keys(balance.modules).some(code => !missingResources(code, Object.fromEntries(Object.keys(state.resources).map(name => [name, 0]))).length);
-  document.querySelector("#reset-schedule").disabled = state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver);
-  document.querySelector("#reset-schedule").textContent = gameOver && state.dayRemaining > 0 ? "重新开始" : "重置模块";
-  document.querySelector("#start-schedule").disabled = state.dayRemaining > 0 && !full;
-  document.querySelector("#start-schedule").textContent = state.dayRemaining === 0 ? "进入试炼" : "开始日程";
+  document.querySelector("#reset-schedule").disabled = !state.campaignComplete && (state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver));
+  document.querySelector("#reset-schedule").textContent = state.campaignComplete || (gameOver && state.dayRemaining > 0) ? "重新开始" : "重置模块";
+  document.querySelector("#start-schedule").disabled = state.campaignComplete || (state.dayRemaining > 0 && !full);
+  document.querySelector("#start-schedule").textContent = state.campaignComplete ? "已通关" : state.dayRemaining === 0 ? "进入试炼" : "开始日程";
   const hasNextOption = Object.keys(balance.modules).some(code => !missingResources(code, reserved).length);
-  document.querySelector("#schedule-hint").textContent = state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 共 ${state.selected.reduce((sum, code) => sum + balance.modules[code].questions, 0)} 题 · 已预留 ${reserved.ATP} ATP`
+  document.querySelector("#schedule-hint").textContent = state.campaignComplete ? "已达到 Lv.15，本局通关。" : state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 共 ${state.selected.reduce((sum, code) => sum + balance.modules[code].questions, 0)} 题`
     : !hasNextOption ? "可用资源不足以排满日程，请重置后重新安排。"
-      : state.selected.length ? `还可选择 ${balance.modules_per_day - state.selected.length} 个 · 已预留 ${reserved.ATP} ATP`
-        : "先选 4 个模块，再开始答题。选择时预留物资。";
+      : state.selected.length ? `还可选择 ${balance.modules_per_day - state.selected.length} 个`
+        : "";
 }
 
 function selectGroup(group, focus = false) {
@@ -121,7 +143,8 @@ document.querySelector("#reset-schedule").addEventListener("click", () => {
   if (document.querySelector("#reset-schedule").textContent === "重新开始") {
     state.resources = { ...balance.initial_resources };
     state.dayRemaining = balance.days_per_round;
-    state.yeastCount = 1;
+    state.level = 1;
+    state.campaignComplete = false;
     state.quiz = null;
     state.questionAttempts = new Map();
   }
@@ -139,15 +162,15 @@ dialog.addEventListener("close", () => {
 });
 document.querySelector("#dialog-done").addEventListener("click", () => dialog.close());
 
-function renderYeastMeter() {
-  const maximum = Math.max(10, Math.ceil(state.yeastCount / 10) * 10);
+function renderLevelMeter() {
+  const maximum = balance.trial.max_level;
   const meter = document.querySelector(".thermometer");
   meter.setAttribute("aria-valuemax", maximum);
-  meter.setAttribute("aria-valuenow", state.yeastCount);
-  meter.setAttribute("aria-valuetext", `${state.yeastCount} 只酵母，等级 ${state.yeastCount}`);
-  document.querySelector(".thermometer-fill").style.height = `${state.yeastCount / maximum * 100}%`;
-  document.querySelector("#yeast-count").textContent = state.yeastCount;
-  document.querySelector("#level-label").textContent = `Lv.${state.yeastCount}`;
+  meter.setAttribute("aria-valuenow", state.level);
+  meter.setAttribute("aria-valuetext", `等级 Lv.${state.level}，满级 Lv.${maximum}`);
+  document.querySelector(".thermometer-fill").style.height = `${(state.level - 1) / (maximum - 1) * 100}%`;
+  document.querySelector("#level-value").textContent = state.level;
+  document.querySelector("#level-label").textContent = `Lv.${state.level}`;
   document.querySelectorAll(".thermometer-ticks span").forEach((tick, index) => {
     tick.textContent = Math.round(maximum - index * (maximum - 1) / 3);
   });

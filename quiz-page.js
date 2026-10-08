@@ -1,6 +1,49 @@
 "use strict";
 
 const wrongbookKey = window.BIOCHEM_PREVIEW ? "biochem-rush.preview-wrongbook.v1" : "biochem-rush.wrongbook.v1";
+const pixelLetters = {
+  A: "01110/10001/10001/11111/10001/10001/10001",
+  B: "11110/10001/10001/11110/10001/10001/11110",
+  C: "01111/10000/10000/10000/10000/10000/01111",
+  D: "11110/10001/10001/10001/10001/10001/11110",
+  E: "11111/10000/10000/11110/10000/10000/11111",
+  F: "11111/10000/10000/11110/10000/10000/10000",
+  G: "01111/10000/10000/10111/10001/10001/01111",
+  H: "10001/10001/10001/11111/10001/10001/10001",
+  I: "11111/00100/00100/00100/00100/00100/11111",
+  J: "00111/00010/00010/00010/10010/10010/01100",
+  K: "10001/10010/10100/11000/10100/10010/10001",
+  L: "10000/10000/10000/10000/10000/10000/11111",
+  M: "10001/11011/10101/10101/10001/10001/10001",
+  N: "10001/11001/10101/10011/10001/10001/10001",
+  O: "01110/10001/10001/10001/10001/10001/01110",
+  P: "11110/10001/10001/11110/10000/10000/10000",
+  Q: "01110/10001/10001/10001/10101/10010/01101",
+  R: "11110/10001/10001/11110/10100/10010/10001",
+  S: "01111/10000/10000/01110/00001/00001/11110",
+  T: "11111/00100/00100/00100/00100/00100/00100",
+  U: "10001/10001/10001/10001/10001/10001/01110",
+  V: "10001/10001/10001/10001/10001/01010/00100",
+  W: "10001/10001/10001/10101/10101/10101/01010",
+  X: "10001/10001/01010/00100/01010/10001/10001",
+  Y: "10001/10001/01010/00100/00100/00100/00100",
+  Z: "11111/00001/00010/00100/01000/10000/11111"
+};
+
+function pixelOptionLetter(letter) {
+  const bitmap = pixelLetters[letter];
+  if (!bitmap) return document.createTextNode(letter);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.classList.add("pixel-letter");
+  svg.setAttribute("viewBox", "0 0 5 7");
+  svg.setAttribute("shape-rendering", "crispEdges");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", bitmap.split("/").flatMap((row, y) => [...row].flatMap((pixel, x) => pixel === "1" ? [`M${x} ${y}h1v1H${x}z`] : [])).join(""));
+  svg.append(path);
+  return svg;
+}
 let wrongbook = [];
 let wrongbookSaved = true;
 try {
@@ -56,7 +99,7 @@ function renderQuestion() {
   const moduleIndex = QuizEngine.moduleIndex(session);
   document.querySelector("#correct-count").textContent = session.correct;
   document.querySelector("#incorrect-count").textContent = session.incorrect;
-  document.querySelector("#quiz-module-label").textContent = `${session.modules[moduleIndex]} · ${shortNames[session.modules[moduleIndex]]} · ${question.type === "single" ? "单选题" : "多选题"}`;
+  document.querySelector("#quiz-module-label").textContent = `${shortNames[session.modules[moduleIndex]]} · ${question.type === "single" ? "单选题" : "多选题"}`;
   document.querySelector("#quiz-question-count").textContent = `${session.index + 1} / ${session.questions.length}`;
   document.querySelector("#study-title").textContent = question.prompt;
   const images = question.images || (question.image ? [question.image] : []);
@@ -85,7 +128,12 @@ function renderQuestion() {
     input.value = index;
     const circle = document.createElement("span");
     circle.className = "option-circle";
-    circle.textContent = String.fromCharCode(65 + index);
+    const letter = String.fromCharCode(65 + index);
+    circle.append(pixelOptionLetter(letter));
+    const accessibleLetter = document.createElement("span");
+    accessibleLetter.className = "sr-only";
+    accessibleLetter.textContent = `选项 ${letter}`;
+    circle.append(accessibleLetter);
     const value = document.createElement("span");
     value.className = "option-text";
     value.textContent = text;

@@ -47,10 +47,19 @@ button:disabled:hover {
   aspect-ratio:16/9;
   position:relative;
   container-type:inline-size;
-  background:var(--bg);
+  background:#0c2830 url("assets/backgrounds/main-lab-01.png") center / cover no-repeat;
+  image-rendering:pixelated;
   overflow:hidden;
   box-shadow:0 0 0 1px #293128;
   font-size:1.4cqw}
+.game--warm-bg {
+  background-image:url("assets/backgrounds/main-lab-02.png")}
+.game--cool-split {
+  background-image:url("assets/backgrounds/main-lab-01-split.png")}
+.game--warm-bg .diagonal {
+  display:none}
+.game--cool-split .diagonal {
+  display:none}
 .diagonal {
   position:absolute;
   left:22.5%;
@@ -69,6 +78,7 @@ button:disabled:hover {
   align-items:center;
   justify-content:center;
   gap:1.1cqw;
+  background:#071c23ed;
   box-shadow:5px 5px 0 #697362}
 .day-panel span {
   font-size:3cqw;
@@ -92,6 +102,12 @@ button:disabled:hover {
   box-shadow:4px 4px 0 #697362}
 .side-button:nth-child(2) {
   align-self:flex-end}
+.side-button:disabled {
+  opacity:1;
+  background:#081b22;
+  color:#95a7a4;
+  border-color:#81938f;
+  box-shadow:4px 4px 0 #364c4d}
 .yeast-area {
   position:absolute;
   left:21%;
@@ -134,6 +150,7 @@ button:disabled:hover {
   height:3.1cqw;
   flex:1;
   position:relative;
+  background:#071c23ed;
   overflow:hidden}
 .status-fill {
   height:100%;
@@ -150,6 +167,7 @@ button:disabled:hover {
 .secondary-resources {
   margin:2.5cqw 0 0;
   display:grid;
+  background:#071c23ed;
   height:8.3cqw}
 .secondary-resources>div {
   display:grid;
@@ -178,6 +196,7 @@ button:disabled:hover {
   top:4.5%;
   width:43%;
   height:13.4%;
+  background:#071c23ed;
   display:grid;
   grid-template-columns:1fr 1fr;
   grid-template-rows:1fr 1fr}
@@ -206,6 +225,7 @@ button:disabled:hover {
   left:47%;
   top:21%;
   width:43%;
+  background:#071c23ed;
   height:19%}
 .counter-heading {
   height:25%;
@@ -234,6 +254,7 @@ button:disabled:hover {
   left:47%;
   top:47%;
   width:43%;
+  background:#071c23ed;
   height:35%}
 .module-tabs {
   height:18%;
@@ -253,22 +274,33 @@ button:disabled:hover {
   grid-template-columns:1fr 1fr;
   grid-template-rows:1fr 1fr;
   height:82%}
+.module-grid.has-merged-module [data-letter="A"] {
+  grid-column:1 / -1;
+  border-right:0;
+  border-bottom:3px solid var(--ink)}
+.module-grid.has-merged-module [data-letter="B"] {
+  display:none}
+.module-grid.has-merged-module [data-letter="C"] {
+  grid-column:1;
+  grid-row:2;
+  border-right:3px solid var(--ink);
+  border-bottom:0}
+.module-grid.has-merged-module [data-letter="D"] {
+  grid-column:2;
+  grid-row:2;
+  border-bottom:0}
 .module {
   display:grid;
-  grid-template-columns:auto 1fr;
+  grid-template-columns:1fr;
   grid-template-rows:1fr auto;
   align-items:center;
   padding:1.1cqw 1.4cqw;
   text-align:left;
-  gap:.35cqw 1.3cqw}
+  gap:.35cqw}
 .module:nth-child(odd) {
   border-right:3px solid var(--ink)}
 .module:nth-child(-n+2) {
   border-bottom:3px solid var(--ink)}
-.module-letter {
-  font-size:3.5cqw;
-  grid-row:1/3;
-  line-height:1}
 .module-name {
   font-size:1.45cqw;
   line-height:1.4;
@@ -291,6 +323,12 @@ button:disabled:hover {
   font-size:1.4cqw;
   letter-spacing:.12em;
   box-shadow:3px 3px 0 #697362}
+.bottom-actions button:disabled {
+  opacity:1;
+  background:#081b22;
+  color:#95a7a4;
+  border-color:#81938f;
+  box-shadow:3px 3px 0 #364c4d}
 .right-rail {
   position:absolute;
   left:93.5%;
@@ -475,8 +513,6 @@ dialog p {
 .module {
   padding:12px;
   gap:6px 10px}
-.module-letter {
-  font-size:34px}
 .module-name {
   font-size:15px}
 .module-cost {
@@ -558,19 +594,31 @@ dialog p {
 .module-records li.filled {
   align-content:center;
   gap:.5cqw;
-  background:#1c231c;
+  background:#17353d;
   padding:.5cqw;
   text-align:center}
 
-.module-records strong {
-  font-size:2.9cqw;
-  line-height:1.2;
-  color:var(--accent);
-  font-weight:normal}
+.module-records .record-icons {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4cqw;
+  height:2.8cqw}
+.module-records .record-icons img {
+  display:block;
+  width:2.35cqw;
+  height:2.35cqw;
+  object-fit:contain;
+  image-rendering:pixelated}
+.module-records .record-icons img[src$="dna.svg"] {
+  width:2.85cqw;
+  height:2.85cqw}
 
-.module-records li>span {
-  font-size:.85cqw;
-  line-height:1.5}
+.module-records .record-name {
+  font-size:1.05cqw;
+  line-height:1.3;
+  color:#edf0e1;
+  white-space:nowrap}
 
 .module-name {
   font-size:1.25cqw}
@@ -587,17 +635,12 @@ dialog p {
   background:var(--accent)}
 
 
-/* A thermometer, with the colony count inside its bulb. */
+/* Level progress with the current level inside the bulb. */
 .right-rail {
   gap:0;
   top:4.5%;
   height:91%;
   justify-content:flex-start}
-
-.thermometer-title {
-  font-size:.85cqw;
-  letter-spacing:.1em;
-  margin-bottom:1.1cqw}
 
 .thermometer {
   position:relative;
@@ -619,7 +662,7 @@ dialog p {
   right:4px;
   bottom:0;
   background:var(--accent);
-  height:10%}
+  height:0}
 
 .thermometer-ticks {
   position:absolute;
@@ -767,10 +810,10 @@ dialog p {
   left:5%;
   width:90%}
 
-  .module-records strong {
-  font-size:24px}
-.module-records li>span {
-  font-size:9px}
+  .module-records .record-icons { height:27px; gap:4px; }
+  .module-records .record-icons img { width:24px; height:24px; }
+  .module-records .record-icons img[src$="dna.svg"] { width:27px; height:27px; }
+  .module-records .record-name { font-size:9px; }
 .module-records li.filled {
   gap:6px;
   padding:4px}
@@ -797,9 +840,6 @@ dialog p {
   flex-direction:column;
   gap:0}
 
-  .thermometer-title {
-  font-size:8px;
-  margin-bottom:8px}
 .thermometer {
   width:11px}
 
@@ -847,3 +887,110 @@ dialog p {
 
 .side-button { padding: 0; }
 .side-label { white-space: nowrap; }
+
+/* Pixel controls on the laboratory game screen. */
+.game {
+  --ui-surface:#08242ce8;
+  --ui-border:#d2e0d4;
+  --ui-inner:#436a70;
+  --ui-shadow:#163a43}
+.game .day-panel,
+.game .secondary-resources,
+.game .main-resources,
+.game .counter,
+.game .module-panel {
+  border-color:var(--ui-border);
+  background:var(--ui-surface);
+  box-shadow:4px 4px 0 var(--ui-shadow),inset 0 0 0 2px var(--ui-inner)}
+.game .side-button,
+.game .bottom-actions button {
+  border-color:var(--ui-border);
+  background:#0b2931;
+  color:#ecf0df;
+  box-shadow:4px 4px 0 var(--ui-shadow),inset 0 0 0 2px var(--ui-inner)}
+.game .side-button:not(:disabled):hover,
+.game .bottom-actions button:not(:disabled):hover,
+.game .module:not(:disabled):hover,
+.game .module-tabs button:not([aria-selected=true]):hover {
+  background:#1b4850}
+.game .side-button:disabled,
+.game .bottom-actions button:disabled {
+  opacity:1;
+  border-color:#8ea9a1;
+  background:#0c2930;
+  color:#afc0b5;
+  box-shadow:4px 4px 0 #173942,inset 0 0 0 2px #36565c}
+.game .side-icon {
+  width:2.7cqw;
+  height:2.7cqw;
+  flex:none;
+  image-rendering:pixelated}
+.game .side-button:disabled .side-icon {
+  filter:saturate(.55) brightness(.8)}
+.game .resource-icon {
+  width:1.75cqw;
+  height:1.75cqw;
+  image-rendering:pixelated}
+.game .secondary-resources dt,
+.game .main-resources span,
+.game .counter-heading {
+  background:#12313a}
+.game .status-track {
+  border-color:var(--ui-border);
+  background:#0b2931;
+  box-shadow:inset 0 0 0 2px var(--ui-inner)}
+.game .status-emblem {
+  border:0;
+  border-radius:0;
+  background:transparent url("assets/icons/atp-coin.svg") center / contain no-repeat;
+  color:#fff1c2;
+  font-size:1.2cqw;
+  letter-spacing:-.07em;
+  text-shadow:1px 2px 0 #604620}
+.game .module-tabs button,
+.game .module {
+  background:#0b2730;
+  color:#ebf0e3}
+.game .module-tabs [aria-selected=true] {
+  background:#cbdacb;
+  color:#102b32}
+.game .module:disabled {
+  opacity:1;
+  background:#23343a;
+  color:#becbc1}
+.game .bottom-actions .primary-action:not(:disabled) {
+  border-color:#e3efdf;
+  background:#cbdacb;
+  color:#102b32}
+.game .bottom-actions .primary-action:not(:disabled):hover {
+  background:#e1edda}
+.game .module-name {
+  font-size:1.5cqw}
+.game .module-cost {
+  font-size:.9cqw;
+  color:#b6c5b7}
+.game .module-records li {
+  background:#0a222a}
+.game .module-records li.filled {
+  background:#17353d;
+  box-shadow:inset 0 0 0 2px #42646a}
+.game .secondary-resources>div+div,
+.game .secondary-resources dt,
+.game .main-resources>div:nth-child(odd),
+.game .main-resources>div:nth-child(-n+2),
+.game .main-resources span,
+.game .counter-heading,
+.game .module-records li+li,
+.game .module-tabs,
+.game .module-tabs button+button,
+.game .module:nth-child(odd),
+.game .module:nth-child(-n+2) {
+  border-color:#9dbbb0}
+
+@media(max-width:760px) {
+  .game .side-icon { width:20px; height:20px; }
+  .game .resource-icon { width:21px; height:21px; }
+  .game .status-emblem { width:40px; height:40px; font-size:10px; }
+  .game .module-name { font-size:13px; }
+  .game .module-cost { font-size:9px; }
+}

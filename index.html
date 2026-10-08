@@ -6,30 +6,25 @@
   <meta name="theme-color" content="#101413">
   <title>BioChem Rush · 酵母的一天</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="quiz.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=20261009-record-icons">
+  <link rel="stylesheet" href="quiz.css?v=20261009-pixel-quiz">
   <link rel="stylesheet" href="challenge.css?v=3">
   <link rel="stylesheet" href="wrongbook.css?v=3">
-  <link rel="stylesheet" href="start.css?v=1">
+  <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
 </head>
 <body>
   <section class="start-page" id="start-page" aria-label="BioChem Rush 开始界面">
-    <h1 class="start-title" aria-label="BioChem Rush"><span class="start-title-top">BioChem</span><span class="start-title-bottom"><img class="start-emblem" src="assets/biohazard.svg" alt="生物危害标志" width="120" height="120"><span>Rush</span></span></h1>
-    <button class="start-action" id="start-game">开始游戏</button>
-    <button class="start-action" id="exit-game">退出游戏</button>
+    <h1 class="start-title">BioChem Rush</h1>
+    <button class="start-action" id="start-game" type="button">闯关模式</button>
+    <button class="start-action" id="free-mode" type="button">自由模式</button>
   </section>
-  <section class="exit-page" id="exit-page" aria-labelledby="exit-heading" hidden>
-    <h1 id="exit-heading" tabindex="-1">已退出游戏</h1>
-    <p>如果此页面仍未关闭，请手动关闭当前标签页。</p>
-    <button id="return-to-start">返回开始界面</button>
-  </section>
-  <main class="game" aria-label="BioChem Rush 游戏主页" hidden>
+  <main class="game game--cool-split" aria-label="BioChem Rush 游戏主页" hidden>
     <div class="diagonal" aria-hidden="true"></div>
     <header class="day-panel outlined" aria-label="距离试炼还有 7 天" title="距离试炼的剩余天数"><span>DAY</span><strong id="day">07</strong></header>
     <nav class="side-actions" aria-label="快捷功能">
-      <button class="side-button outlined" data-mark="c" aria-label="错题本" title="错题本"><span class="side-symbol" aria-hidden="true">c</span><span class="side-label">错题本</span></button>
-      <button class="side-button outlined" data-mark="b" aria-label="背包（尚未开放）" title="背包 · 尚未开放" disabled><span class="side-symbol" aria-hidden="true">b</span><span class="side-label">背包</span></button>
-      <button class="side-button outlined" data-mark="j" aria-label="图鉴（尚未开放）" title="图鉴 · 尚未开放" disabled><span class="side-symbol" aria-hidden="true">j</span><span class="side-label">图鉴</span></button>
+      <button class="side-button outlined" data-mark="c" aria-label="错题本" title="错题本"><img class="side-icon" src="assets/icons/notebook.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">错题本</span></button>
+      <button class="side-button outlined" data-mark="b" aria-label="排行榜（尚未开放）" title="排行榜 · 尚未开放" disabled><img class="side-icon" src="assets/icons/trophy.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">排行榜</span></button>
+      <button class="side-button outlined" data-mark="j" aria-label="图鉴（尚未开放）" title="图鉴 · 尚未开放" disabled><img class="side-icon" src="assets/icons/open-book.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">图鉴</span></button>
     </nav>
     <section class="yeast-area" aria-label="我的酵母">
       <img class="yeast" src="assets/yeast.svg" alt="头顶小芽的酵母" width="240" height="290">
@@ -37,9 +32,9 @@
     <section class="status-area" aria-label="酵母状态">
       <div class="status-bar" aria-label="可用 ATP，已扣除日程预留"><span class="status-emblem outlined">ATP</span><div class="status-track outlined"><span id="status-value" data-resource="ATP">—</span></div></div>
       <dl class="secondary-resources outlined">
-        <div><dt title="维生素">w</dt><dd><span>维生素</span><strong data-resource="维生素">—</strong></dd></div>
-        <div><dt title="糖代谢酶系">e₁</dt><dd><span>糖代谢酶系</span><strong data-resource="糖代谢酶系">—</strong></dd></div>
-        <div><dt title="脂代谢酶系">e₂</dt><dd><span>脂代谢酶系</span><strong data-resource="脂代谢酶系">—</strong></dd></div>
+        <div><dt title="维生素"><img class="resource-icon" src="assets/icons/lemon.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">维生素</span></dt><dd><span>维生素</span><strong data-resource="维生素">—</strong></dd></div>
+        <div><dt title="糖代谢酶系"><img class="resource-icon" src="assets/icons/candy.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">糖代谢酶系</span></dt><dd><span>糖代谢酶系</span><strong data-resource="糖代谢酶系">—</strong></dd></div>
+        <div><dt title="脂代谢酶系"><img class="resource-icon" src="assets/icons/butter.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">脂代谢酶系</span></dt><dd><span>脂代谢酶系</span><strong data-resource="脂代谢酶系">—</strong></dd></div>
       </dl>
     </section>
     <section class="main-resources outlined" aria-label="可用材料，已扣除日程预留">
@@ -47,46 +42,45 @@
       <div><span title="a">氨基酸</span><strong data-resource="氨基酸">—</strong></div><div><span title="h">核苷酸</span><strong data-resource="核苷酸">—</strong></div>
     </section>
     <section class="counter outlined" aria-label="今日模块记录">
-      <div class="counter-heading"><span>今日模块 · 按顺序进行</span><span id="selection-count">0 / 4</span></div>
+      <div class="counter-heading"><span>今日模块</span><span id="selection-count">0 / 4</span></div>
       <ol class="module-records" aria-label="按选择顺序记录的四个模块">
         <li aria-label="第 1 格，尚未选择"></li><li aria-label="第 2 格，尚未选择"></li><li aria-label="第 3 格，尚未选择"></li><li aria-label="第 4 格，尚未选择"></li>
       </ol>
     </section>
-    <p class="schedule-hint" id="schedule-hint" role="status">选择 4 个模块，安排今天的学习。</p>
+    <p class="schedule-hint" id="schedule-hint" role="status"></p>
     <section class="module-panel outlined" aria-label="学习模块">
       <div class="module-tabs" role="tablist" aria-label="模块分组">
-        <button role="tab" aria-selected="true" id="group-1" aria-controls="module-grid">1 · 基础物质</button>
-        <button role="tab" aria-selected="false" id="group-2" aria-controls="module-grid" tabindex="-1">2 · 代谢与调控</button>
+        <button role="tab" aria-selected="true" id="group-1" aria-controls="module-grid">基础物质</button>
+        <button role="tab" aria-selected="false" id="group-2" aria-controls="module-grid" tabindex="-1">代谢与调控</button>
       </div>
       <div class="module-grid" id="module-grid" role="tabpanel" aria-labelledby="group-1">
-        <button class="module" data-letter="A"><span class="module-letter">A</span><span class="module-name"></span><span class="module-cost"></span></button>
-        <button class="module" data-letter="B"><span class="module-letter">B</span><span class="module-name"></span><span class="module-cost"></span></button>
-        <button class="module" data-letter="C"><span class="module-letter">C</span><span class="module-name"></span><span class="module-cost"></span></button>
-        <button class="module" data-letter="D"><span class="module-letter">D</span><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="A"><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="B"><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="C"><span class="module-name"></span><span class="module-cost"></span></button>
+        <button class="module" data-letter="D"><span class="module-name"></span><span class="module-cost"></span></button>
       </div>
     </section>
     <footer class="bottom-actions"><button class="outlined" id="reset-schedule" data-mark="bottom-left" disabled>重置模块</button><button class="outlined primary-action" id="start-schedule" data-mark="bottom-right" disabled>开始日程</button></footer>
-    <aside class="right-rail" aria-label="酵母数量与等级">
-      <span class="thermometer-title">酵母</span>
-      <div class="thermometer" role="meter" aria-label="酵母数量" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-valuetext="1 只酵母，等级 1">
+    <aside class="right-rail" aria-label="等级进度">
+      <div class="thermometer" role="meter" aria-label="等级进度" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" aria-valuetext="等级 Lv.1，满级 Lv.15">
         <div class="rail-track outlined"><div class="thermometer-fill"></div></div>
-        <div class="thermometer-ticks" aria-hidden="true"><span>10</span><span>7</span><span>4</span><span>1</span></div>
+        <div class="thermometer-ticks" aria-hidden="true"><span>15</span><span>10</span><span>6</span><span>1</span></div>
       </div>
-      <div class="thermometer-bulb outlined"><strong id="yeast-count">1</strong></div>
+      <div class="thermometer-bulb outlined"><strong id="level-value">1</strong></div>
       <span class="level-label" id="level-label">Lv.1</span>
     </aside>
   </main>
   <section class="quiz-page" id="study-page" aria-label="答题页面" hidden>
     <aside class="quiz-sidebar" aria-label="酵母与答题记录">
-      <div class="quiz-portrait outlined"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
-      <div class="quiz-counter outlined" aria-label="当天答对题数"><span aria-hidden="true">✓</span><strong id="correct-count">0</strong></div>
-      <div class="quiz-counter outlined" aria-label="当天答错题数"><span aria-hidden="true">×</span><strong id="incorrect-count">0</strong></div>
+      <div class="quiz-portrait"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
+      <div class="quiz-counter outlined" aria-label="当天答对题数"><span class="quiz-counter-icon" aria-hidden="true"><img src="assets/icons/check-pixel.svg" alt="" width="28" height="28"></span><strong id="correct-count">0</strong></div>
+      <div class="quiz-counter outlined" aria-label="当天答错题数"><span class="quiz-counter-icon" aria-hidden="true"><img src="assets/icons/cross-pixel.svg" alt="" width="28" height="28"></span><strong id="incorrect-count">0</strong></div>
       <p class="quiz-day">DAY <strong id="study-day">07</strong></p>
       <div class="challenge-growth" id="challenge-growth" hidden>
         <div class="challenge-growth-track" role="meter" aria-label="试炼正确率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="challenge-growth-fill" id="challenge-growth-fill"></div><span class="challenge-growth-tick" aria-hidden="true"><span>75%</span></span></div>
         <output class="challenge-percentage" id="challenge-percentage">0%</output>
       </div>
-      <div class="challenge-offspring quiz-portrait outlined" hidden><img src="assets/yeast.svg" alt="试炼中的第二只酵母" width="240" height="290"></div>
+      <div class="challenge-offspring quiz-portrait" hidden><img src="assets/yeast.svg" alt="试炼中的第二只酵母" width="240" height="290"></div>
     </aside>
     <div class="challenge-status outlined" id="challenge-status" aria-live="polite" hidden></div>
     <header class="quiz-progress-area" aria-label="今日模块">
@@ -130,18 +124,17 @@
     </div>
   </section>
   <p class="book-storage-note" id="book-storage-note" role="status" hidden>浏览器存储暂不可用，本次新增的错题仅保留在当前页面。</p>
-  <p class="page-caption" hidden>BIOCHEM RUSH <span>·</span> 一只酵母的生化之旅</p>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
-  <script src="data/balance-v1.js?v=20261002-coverage-balance" defer></script>
+  <script src="data/balance-v1.js?v=20261009-balance11" defer></script>
   <script src="data/questions/all.js?v=1" defer></script>
   <script src="question-bank.js?v=20261002-balanced" defer></script>
-  <script src="wrongbook-data.js?v=2" defer></script>
+  <script src="wrongbook-data.js?v=20261008-merged-module" defer></script>
   <script src="quiz-engine.js?v=20261001-counts" defer></script>
-  <script src="challenge-engine.js?v=20261001-counts" defer></script>
-  <script src="app.js?v=20261002-coverage" defer></script>
-  <script src="quiz-page.js?v=20261002-coverage" defer></script>
-  <script src="challenge-page.js?v=20261002-coverage" defer></script>
+  <script src="challenge-engine.js?v=20261009-vitamin" defer></script>
+  <script src="app.js?v=20261009-record-icons" defer></script>
+  <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
+  <script src="challenge-page.js?v=20261008-14-rounds" defer></script>
   <script src="wrongbook-page.js?v=2" defer></script>
-  <script src="start-page.js" defer></script>
+  <script src="start-page.js?v=20261009-no-caption" defer></script>
 </body>
 </html>
