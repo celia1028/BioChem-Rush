@@ -4,7 +4,7 @@ const balance = window.BIOCHEM_BALANCE;
 const dialog = document.querySelector("#detail-dialog");
 const moduleButtons = [...document.querySelectorAll(".module")];
 const groupTabs = [...document.querySelectorAll('[role="tab"]')];
-const state = { group: 1, selected: [], resources: {}, level: 1, dayRemaining: 7, campaignComplete: false, quiz: null, questionAttempts: new Map() };
+const state = { group: 1, selected: [], resources: {}, level: 1, dayRemaining: 7, campaignComplete: false, storyActive: false, quiz: null, questionAttempts: new Map() };
 const shortNames = {
   "1A": "糖类和脂肪", "1C": "蛋白质与氨基酸", "1D": "核酸与核苷酸",
   "2A": "糖代谢", "2B": "脂代谢", "2C": "维生素", "2D": "酶与代谢调控"
@@ -99,7 +99,7 @@ function render() {
     }
     const missing = missingResources(code, reserved);
     button.dataset.code = code;
-    button.disabled = state.campaignComplete || full || missing.length > 0 || state.dayRemaining === 0;
+    button.disabled = state.storyActive || state.campaignComplete || full || missing.length > 0 || state.dayRemaining === 0;
     button.setAttribute("aria-label", `添加 ${module.name}`);
     button.querySelector(".module-name").textContent = shortNames[code];
     button.querySelector(".module-cost").textContent = missing.length && !full
@@ -107,12 +107,12 @@ function render() {
     button.title = `${module.name}\n消耗：${resourceList(module.cost)}\n答完获得：${resourceList(module.reward)}${missing.length ? `\n当前可用资源不足：${missing.join("，")}` : ""}`;
   });
   const gameOver = !Object.keys(balance.modules).some(code => !missingResources(code, Object.fromEntries(Object.keys(state.resources).map(name => [name, 0]))).length);
-  document.querySelector("#reset-schedule").disabled = !state.campaignComplete && (state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver));
+  document.querySelector("#reset-schedule").disabled = state.storyActive || (!state.campaignComplete && (state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver)));
   document.querySelector("#reset-schedule").textContent = state.campaignComplete || (gameOver && state.dayRemaining > 0) ? "重新开始" : "重置模块";
-  document.querySelector("#start-schedule").disabled = state.campaignComplete || (state.dayRemaining > 0 && !full);
+  document.querySelector("#start-schedule").disabled = state.storyActive || state.campaignComplete || (state.dayRemaining > 0 && !full);
   document.querySelector("#start-schedule").textContent = state.campaignComplete ? "已通关" : state.dayRemaining === 0 ? "进入试炼" : "开始日程";
   const hasNextOption = Object.keys(balance.modules).some(code => !missingResources(code, reserved).length);
-  document.querySelector("#schedule-hint").textContent = state.campaignComplete ? "已达到 Lv.15，本局通关。" : state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 共 ${state.selected.reduce((sum, code) => sum + balance.modules[code].questions, 0)} 题`
+  document.querySelector("#schedule-hint").textContent = state.storyActive ? "" : state.campaignComplete ? "已达到 Lv.15，本局通关。" : state.dayRemaining === 0 ? "本轮学习完成，可以进入试炼。" : gameOver ? "物资不足以进入任何模块，本次游戏结束。" : full ? `日程已排好 · 共 ${state.selected.reduce((sum, code) => sum + balance.modules[code].questions, 0)} 题`
     : !hasNextOption ? "可用资源不足以排满日程，请重置后重新安排。"
       : state.selected.length ? `还可选择 ${balance.modules_per_day - state.selected.length} 个`
         : "";

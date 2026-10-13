@@ -53,6 +53,7 @@
 
 #start-game { top: 52%; }
 #free-mode { top: 68%; }
+#replay-story { top: 84%; height: 7%; font-size: 1.5cqw; }
 
 .start-action:hover {
   background: #22525a;
@@ -90,4 +91,5 @@
 
   #start-game { top: 52%; }
   #free-mode { top: 71%; }
+  #replay-story { top: 86%; height: 8%; font-size: 14px; }
 }

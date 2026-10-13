@@ -1,0 +1,257 @@
+.story-scene {
+  position:relative;
+  width:min(1280px,100%);
+  aspect-ratio:16/9;
+  overflow:hidden;
+  container-type:inline-size;
+  background:#101b28;
+  image-rendering:pixelated;
+  box-shadow:0 0 0 1px #293128;
+}
+.story-scene[hidden],.story-layer[hidden],.story-dialog[hidden] {display:none!important}
+
+.story-scene--lab {
+  background:#071b21 url("assets/backgrounds/main-lab-01.png") center / cover no-repeat;
+}
+
+.story-city {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 52% 32%, #304262 0, #151d35 33%, #070c1c 76%),
+    #070c1c;
+}
+.story-city::before {
+  content:"";
+  position:absolute;
+  inset:31% 0 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 17px, #56a2ad 17px 20px, transparent 20px 43px),
+    repeating-linear-gradient(0deg, transparent 0 20px, #4d5266 20px 23px, transparent 23px 45px),
+    linear-gradient(#182d43,#07121d);
+  clip-path:polygon(0 57%,5% 57%,5% 37%,11% 37%,11% 59%,17% 59%,17% 24%,23% 24%,23% 53%,28% 53%,28% 35%,35% 35%,35% 64%,40% 64%,40% 12%,47% 12%,47% 49%,52% 49%,52% 30%,58% 30%,58% 60%,63% 60%,63% 19%,70% 19%,70% 54%,76% 54%,76% 28%,83% 28%,83% 57%,88% 57%,88% 36%,95% 36%,95% 55%,100% 55%,100% 100%,0 100%);
+  opacity:.83;
+}
+.story-city::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:19%;
+  background:repeating-linear-gradient(90deg,#07121d 0 6%,#143a45 6% 6.3%,#07121d 6.3% 12%),linear-gradient(#112c36,#07121d);
+  border-top:4px solid #3b7990;
+  box-shadow:0 -10px 40px #55d0dd44;
+}
+.story-scene--lab .story-city {display:none}
+.story-location {
+  position:absolute;
+  left:3%;
+  top:3%;
+  z-index:4;
+  margin:0;
+  padding:7px 12px;
+  color:#d9f5e9;
+  background:#071b25db;
+  border:2px solid #5198a8;
+  font-size:clamp(12px,1.35cqw,18px);
+  letter-spacing:.1em;
+}
+
+.story-actor {
+  position:absolute;
+  width:288px;
+  height:288px;
+  image-rendering:pixelated;
+  pointer-events:none;
+  visibility:hidden;
+  z-index:2;
+}
+.story-actor--luca {
+  left:24%;
+  top:-48%;
+  transition:top 900ms ease-out,left 720ms ease-in;
+}
+.story-scene--city .story-actor--luca.is-visible {visibility:visible}
+.story-scene--city .story-actor--luca.is-entered {top:15%}
+.story-scene--city .story-actor--luca.is-exiting {left:-29%}
+.story-actor--robot {
+  left:108%;
+  top:71%;
+  transition:left 900ms ease-out,top 900ms ease-out;
+}
+.story-scene--city .story-actor--robot.is-visible {visibility:visible}
+.story-scene--city .story-actor--robot.is-entered {left:59%;top:19%}
+.story-scene--lab .story-actor--luca {left:24%;top:19%;visibility:visible;transition:none}
+.story-actor--lv1 {left:56%;top:21%;opacity:0;transform:scale(.55);transition:opacity 600ms,transform 600ms}
+.story-scene--lab .story-actor--lv1.is-visible {visibility:visible;opacity:1;transform:scale(1)}
+
+.story-summon {
+  position:absolute;
+  left:59%;
+  top:32%;
+  width:18cqw;
+  height:18cqw;
+  opacity:0;
+  border:5px solid #fbeead;
+  border-radius:50%;
+  box-shadow:0 0 35px 22px #ffdf6588,inset 0 0 30px #fff9ca;
+  pointer-events:none;
+  z-index:3;
+}
+.story-summon.is-active {animation:story-summon 950ms ease-out forwards}
+@keyframes story-summon {
+  0% {opacity:0;transform:scale(.3) rotate(0)}
+  40% {opacity:1;transform:scale(1.25) rotate(90deg)}
+  100% {opacity:0;transform:scale(1.7) rotate(180deg)}
+}
+.game.story-resource-granted .status-area,
+.game.story-resource-granted .main-resources {animation:story-resource-gift 1050ms ease-out}
+@keyframes story-resource-gift {
+  0%,100% {filter:brightness(1)}
+  35% {filter:brightness(1.8) drop-shadow(0 0 12px #ffe89a)}
+}
+
+.story-layer {
+  position:absolute;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  container-type:inline-size;
+}
+.story-layer--tutorial:not(.has-spotlight)::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#020b12aa;
+}
+.story-spotlight {
+  position:absolute;
+  z-index:1;
+  border:4px solid #ffe89a;
+  box-shadow:0 0 0 200vmax #020b12b8,0 0 24px 8px #ffe89a99;
+  border-radius:3px;
+  pointer-events:none;
+}
+.story-skip {
+  position:absolute;
+  top:3%;
+  right:3%;
+  z-index:3;
+  padding:9px 14px;
+  background:#071c23ed;
+  border:2px solid #d2e0d4;
+  box-shadow:3px 3px 0 #163a43;
+  font-size:14px;
+  pointer-events:auto;
+}
+.story-dialog {
+  position:absolute;
+  left:3%;
+  right:3%;
+  bottom:3%;
+  z-index:2;
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  width:94%;
+  min-height:176px;
+  max-height:32%;
+  padding:18px 56px 18px 18px;
+  overflow-y:auto;
+  text-align:left;
+  background:#071b25f2;
+  border:4px solid #e4f0d7;
+  box-shadow:5px 5px 0 #1d4a53,inset 0 0 0 3px #41636a;
+  color:#f4f0df;
+  cursor:pointer;
+  pointer-events:auto;
+}
+.story-dialog:hover {background:#09232cf7}
+.story-dialog:focus-visible {outline:3px solid #ffe89a;outline-offset:5px}
+.story-portrait {
+  display:block;
+  width:96px;
+  height:96px;
+  flex:none;
+  image-rendering:pixelated;
+  background:#15333b;
+  border:2px solid #a8c0ad;
+}
+.story-dialog-copy {
+  display:block;
+  flex:1;
+  min-width:0;
+  padding-top:2px;
+  font-size:19px;
+  line-height:1.55;
+}
+.story-dialog-copy strong {
+  display:block;
+  margin-bottom:7px;
+  color:#d9f5a9;
+  font-size:18px;
+}
+#story-text {display:block;white-space:pre-wrap}
+.story-next {
+  position:absolute;
+  right:19px;
+  bottom:17px;
+  color:#d9f5a9;
+  font-size:13px;
+}
+
+@media(min-width:761px) {
+  .game .story-layer.has-spotlight .story-dialog {
+    right:auto;
+    width:43%;
+    min-height:210px;
+    max-height:39%;
+    padding-right:34px;
+  }
+  .game .story-layer.has-spotlight .story-dialog-copy {font-size:17px}
+}
+
+@media(max-width:760px) {
+  .game.story-active {margin-bottom:180px}
+  .story-scene {
+    aspect-ratio:auto;
+    height:min(720px,calc(100svh - 80px));
+    min-height:420px;
+  }
+  .story-actor {width:22.5cqw;height:22.5cqw}
+  .story-scene--lab {background-size:auto 100%;background-position:center}
+  .story-scene .story-actor--luca {left:9%}
+  .story-scene--city .story-actor--luca.is-exiting {left:-30%}
+  .story-scene .story-actor--robot {left:108%}
+  .story-scene--city .story-actor--robot.is-entered {left:62%}
+  .story-scene .story-actor--lv1 {left:63%}
+  .story-dialog {
+    left:12px;
+    right:12px;
+    bottom:12px;
+    width:calc(100% - 24px);
+    min-height:184px;
+    max-height:47%;
+    gap:10px;
+    padding:12px 28px 30px 10px;
+    border-width:3px;
+  }
+  .story-dialog-copy {font-size:14px;line-height:1.5}
+  .story-dialog-copy strong {font-size:15px;margin-bottom:4px}
+  .story-portrait {width:96px;height:96px}
+  .story-next {right:8px;bottom:8px;font-size:11px}
+  .story-skip {top:12px;right:12px;font-size:12px}
+  .game .story-layer {position:fixed;inset:0;z-index:100}
+  .game .story-dialog {position:fixed}
+  .game .story-skip {position:fixed}
+  .game .story-spotlight {position:fixed}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .story-actor {transition:none!important}
+  .story-summon.is-active {animation:none;opacity:.7}
+  .game.story-resource-granted .status-area,
+  .game.story-resource-granted .main-resources {animation:none}
+}

@@ -11,12 +11,31 @@
   <link rel="stylesheet" href="challenge.css?v=3">
   <link rel="stylesheet" href="wrongbook.css?v=3">
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
+  <link rel="stylesheet" href="story.css?v=20261013-intro">
 </head>
 <body>
   <section class="start-page" id="start-page" aria-label="BioChem Rush 开始界面">
     <h1 class="start-title">BioChem Rush</h1>
     <button class="start-action" id="start-game" type="button">闯关模式</button>
     <button class="start-action" id="free-mode" type="button">自由模式</button>
+    <button class="start-action start-action--replay" id="replay-story" type="button" hidden>重看剧情</button>
+  </section>
+  <section class="story-scene story-scene--city" id="story-scene" aria-label="开场剧情" hidden>
+    <div class="story-city" aria-hidden="true"></div>
+    <p class="story-location" id="story-location">聖華历 4099 年 · 机器世界</p>
+    <div class="story-summon" aria-hidden="true"></div>
+    <canvas class="story-actor story-actor--luca" id="story-luca" width="96" height="96" aria-hidden="true"></canvas>
+    <canvas class="story-actor story-actor--robot" id="story-robot" width="96" height="96" aria-hidden="true"></canvas>
+    <canvas class="story-actor story-actor--lv1" id="story-lv1" width="96" height="96" aria-hidden="true"></canvas>
+    <div class="story-layer" id="story-layer">
+      <div class="story-spotlight" id="story-spotlight" aria-hidden="true" hidden></div>
+      <button class="story-skip" id="story-skip" type="button">跳过剧情</button>
+      <button class="story-dialog" id="story-dialog" type="button" aria-label="剧情台词">
+        <canvas class="story-portrait" id="story-portrait" width="96" height="96" aria-hidden="true"></canvas>
+        <span class="story-dialog-copy"><strong id="story-speaker"></strong><span id="story-text"></span></span>
+        <span class="story-next" id="story-next" aria-hidden="true"></span>
+      </button>
+    </div>
   </section>
   <main class="game game--cool-split" aria-label="BioChem Rush 游戏主页" hidden>
     <div class="diagonal" aria-hidden="true"></div>
@@ -135,6 +154,7 @@
   <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
   <script src="challenge-page.js?v=20261008-14-rounds" defer></script>
   <script src="wrongbook-page.js?v=2" defer></script>
+  <script src="story.js?v=20261013-intro" defer></script>
   <script src="start-page.js?v=20261009-no-caption" defer></script>
 </body>
 </html>

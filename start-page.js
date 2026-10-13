@@ -3,13 +3,22 @@
 const startPage = document.querySelector("#start-page");
 const pageCaption = document.querySelector(".page-caption");
 
-document.querySelector("#start-game").addEventListener("click", () => {
+function enterCampaign({ focus = true } = {}) {
   startPage.hidden = true;
   document.querySelector(".game").hidden = false;
   if (pageCaption) pageCaption.hidden = false;
-  document.querySelector("#group-1").focus({ preventScroll: true });
+  if (focus) document.querySelector("#group-1").focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
+}
+
+document.querySelector("#start-game").addEventListener("click", () => {
+  if (window.StoryIntro?.shouldPlay()) window.StoryIntro.start(enterCampaign);
+  else enterCampaign();
 });
+
+const replayStory = document.querySelector("#replay-story");
+replayStory.hidden = !window.StoryIntro || window.StoryIntro.shouldPlay();
+replayStory.addEventListener("click", () => window.StoryIntro.start(enterCampaign));
 
 // Dedicated development fixtures intentionally bypass the title screen.
 if (window.BIOCHEM_PREVIEW) {
