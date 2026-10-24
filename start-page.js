@@ -19,6 +19,13 @@ document.querySelector("#start-game").addEventListener("click", () => {
 const replayStory = document.querySelector("#replay-story");
 replayStory.hidden = !window.StoryIntro || window.StoryIntro.shouldPlay();
 replayStory.addEventListener("click", () => window.StoryIntro.start(enterCampaign));
+document.querySelector("#campaign-home").addEventListener("click", () => {
+  document.querySelector(".game").hidden = true;
+  startPage.hidden = false;
+  replayStory.hidden = !window.StoryIntro || window.StoryIntro.shouldPlay();
+  window.scrollTo({ top: 0 });
+  document.querySelector("#start-game").focus({ preventScroll: true });
+});
 
 // Dedicated development fixtures intentionally bypass the title screen.
 if (window.BIOCHEM_PREVIEW) {

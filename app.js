@@ -108,6 +108,7 @@ function render() {
   });
   const gameOver = !Object.keys(balance.modules).some(code => !missingResources(code, Object.fromEntries(Object.keys(state.resources).map(name => [name, 0]))).length);
   document.querySelector("#reset-schedule").disabled = state.storyActive || (!state.campaignComplete && (state.dayRemaining === 0 || (state.selected.length === 0 && !gameOver)));
+  document.querySelector("#campaign-home").disabled = state.storyActive;
   document.querySelector("#reset-schedule").textContent = state.campaignComplete || (gameOver && state.dayRemaining > 0) ? "重新开始" : "重置模块";
   document.querySelector("#start-schedule").disabled = state.storyActive || state.campaignComplete || (state.dayRemaining > 0 && !full);
   document.querySelector("#start-schedule").textContent = state.campaignComplete ? "已通关" : state.dayRemaining === 0 ? "进入试炼" : "开始日程";

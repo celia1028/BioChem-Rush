@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#101413">
   <title>BioChem Rush · 酵母的一天</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261009-record-icons">
+  <link rel="stylesheet" href="styles.css?v=20261024-campaign-home">
   <link rel="stylesheet" href="quiz.css?v=20261009-pixel-quiz">
   <link rel="stylesheet" href="challenge.css?v=3">
   <link rel="stylesheet" href="wrongbook.css?v=3">
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
   <link rel="stylesheet" href="story.css?v=20261013-intro">
+  <link rel="stylesheet" href="free.css?v=1">
 </head>
 <body>
   <section class="start-page" id="start-page" aria-label="BioChem Rush 开始界面">
@@ -79,6 +80,7 @@
         <button class="module" data-letter="D"><span class="module-name"></span><span class="module-cost"></span></button>
       </div>
     </section>
+    <button class="campaign-home outlined" id="campaign-home" type="button">返回开始页</button>
     <footer class="bottom-actions"><button class="outlined" id="reset-schedule" data-mark="bottom-left" disabled>重置模块</button><button class="outlined primary-action" id="start-schedule" data-mark="bottom-right" disabled>开始日程</button></footer>
     <aside class="right-rail" aria-label="等级进度">
       <div class="thermometer" role="meter" aria-label="等级进度" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" aria-valuetext="等级 Lv.1，满级 Lv.15">
@@ -89,6 +91,36 @@
       <span class="level-label" id="level-label">Lv.1</span>
     </aside>
   </main>
+  <section class="free-page free-select-page" id="free-select-page" aria-labelledby="free-select-title" hidden>
+    <header class="free-toolbar"><div><p class="free-eyebrow">BIOCHEM RUSH · FREE STUDY</p><h1 id="free-select-title" tabindex="-1">自由模式</h1></div><button class="free-button" id="free-home" type="button">返回开始页</button></header>
+    <div class="free-select-body">
+      <div class="free-intro"><img src="assets/yeast.svg" alt="我的酵母" width="108" height="130"><div><p>按章节自由刷题</p><span>选择题与填空题 · 题序随机 · 答后查看解析</span></div></div>
+      <div class="free-special-modules" aria-label="个人题库">
+        <button class="free-module free-module--special" id="free-favorites" type="button"><span class="free-module-icon" aria-hidden="true">★</span><span>我的收藏</span><small id="free-favorite-count">0 题</small></button>
+        <button class="free-module free-module--special" id="free-wrongbook" type="button"><span class="free-module-icon" aria-hidden="true">✕</span><span>错题本</span><small id="free-wrong-count">0 题</small></button>
+      </div>
+      <h2 class="free-section-heading">选择章节 <span>杨荣武《生物化学原理》第四版 · 44 章</span></h2>
+      <div class="free-chapter-grid" id="free-chapter-grid" aria-label="章节模块"></div>
+    </div>
+    <p class="free-storage-note" id="free-storage-note" role="status" hidden>浏览器存储暂不可用，收藏和错题仅保留在本次页面中。</p>
+  </section>
+  <section class="free-page free-library-page" id="free-library-page" aria-labelledby="free-library-title" hidden>
+    <header class="free-toolbar"><div><p class="free-eyebrow">BIOCHEM RUSH · FREE STUDY</p><h1 id="free-library-title" tabindex="-1"></h1></div><button class="free-button" id="free-library-back" type="button">返回章节</button></header>
+    <div class="free-library-body"><p id="free-library-summary"></p><button class="free-button free-button--primary" id="free-library-practice" type="button">开始刷题</button><div class="free-library-list" id="free-library-list"></div></div>
+  </section>
+  <section class="free-page free-quiz-page" id="free-quiz-page" aria-labelledby="free-quiz-title" hidden>
+    <header class="free-toolbar"><div><p class="free-eyebrow">BIOCHEM RUSH · FREE STUDY</p><h1 id="free-quiz-title" tabindex="-1"></h1></div><button class="free-button" id="free-quiz-back" type="button">返回章节</button></header>
+    <div class="free-quiz-layout">
+      <aside class="free-quiz-sidebar" aria-label="本轮答题记录"><img src="assets/yeast.svg" alt="我的酵母" width="170" height="205"><div class="free-counter"><span>答对</span><strong id="free-correct-count">0</strong></div><div class="free-counter"><span>答错</span><strong id="free-incorrect-count">0</strong></div></aside>
+      <article class="free-question-card" id="free-question-card">
+        <div class="free-question-meta"><span id="free-question-type"></span><span id="free-question-progress"></span></div>
+        <div class="free-progress-track" aria-hidden="true"><span id="free-progress-fill"></span></div>
+        <div class="free-question-scroll"><h2 id="free-question-prompt"></h2><div id="free-answer-area"></div><section class="free-analysis" id="free-analysis" aria-live="polite" hidden><h3 id="free-result-title"></h3><p id="free-answer-summary"></p><p id="free-explanation"></p></section></div>
+        <footer class="free-question-actions"><button class="free-star" id="free-star" type="button" aria-label="收藏这道题" aria-pressed="false" title="收藏这道题">☆</button><span class="free-answer-hint" id="free-answer-hint" role="status"></span><button class="free-button free-button--primary" id="free-submit" type="button" disabled>提交</button><button class="free-button" id="free-next" type="button" disabled>下一题</button></footer>
+      </article>
+      <div class="free-finish-card" id="free-finish-card" hidden><img src="assets/yeast.svg" alt="我的酵母" width="140" height="170"><h2>本轮完成</h2><p id="free-finish-summary"></p><div><button class="free-button free-button--primary" id="free-restart" type="button">重新开始</button><button class="free-button" id="free-finish-back" type="button">返回章节</button></div></div>
+    </div>
+  </section>
   <section class="quiz-page" id="study-page" aria-label="答题页面" hidden>
     <aside class="quiz-sidebar" aria-label="酵母与答题记录">
       <div class="quiz-portrait"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
@@ -146,15 +178,18 @@
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
   <script src="data/balance-v1.js?v=20261009-balance11" defer></script>
   <script src="data/questions/all.js?v=1" defer></script>
+  <script src="data/free-questions.js?v=1" defer></script>
   <script src="question-bank.js?v=20261002-balanced" defer></script>
   <script src="wrongbook-data.js?v=20261008-merged-module" defer></script>
   <script src="quiz-engine.js?v=20261001-counts" defer></script>
   <script src="challenge-engine.js?v=20261009-vitamin" defer></script>
-  <script src="app.js?v=20261009-record-icons" defer></script>
+  <script src="app.js?v=20261024-campaign-home" defer></script>
   <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
   <script src="challenge-page.js?v=20261008-14-rounds" defer></script>
   <script src="wrongbook-page.js?v=2" defer></script>
   <script src="story.js?v=20261013-intro" defer></script>
-  <script src="start-page.js?v=20261009-no-caption" defer></script>
+  <script src="start-page.js?v=20261024-campaign-home" defer></script>
+  <script src="free-engine.js?v=1" defer></script>
+  <script src="free-mode.js?v=2" defer></script>
 </body>
 </html>
