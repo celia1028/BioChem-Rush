@@ -218,6 +218,27 @@ function submitQuestion() {
   if (session.mode === "challenge") renderChallengeRate();
 }
 
+function showDaySummary(session) {
+  showMessage("今日学习完成", "");
+  dialog.classList.add("is-day-summary");
+  const days = document.createElement("strong");
+  days.className = "summary-number summary-days";
+  days.dataset.dayRemaining = "";
+  days.textContent = state.dayRemaining;
+  const heading = document.createElement("span");
+  heading.textContent = "距离试炼还有";
+  const unit = document.createElement("span");
+  unit.textContent = "天";
+  document.querySelector("#dialog-title").replaceChildren(heading, days, unit);
+  const summary = document.querySelector("#day-summary-template").content.cloneNode(true);
+  summary.querySelector("[data-day-correct]").textContent = session.correct;
+  summary.querySelector("[data-day-incorrect]").textContent = session.incorrect;
+  summary.querySelector(".day-encouragement").textContent = state.dayRemaining === 0
+    ? "积累已就绪，向下一次进化出发。"
+    : session.correct >= session.incorrect ? "每一次学习，都在为进化积蓄力量。" : "今天的失误，也是下一次进化的养分。";
+  document.querySelector("#dialog-content").replaceChildren(summary);
+}
+
 function finishDay() {
   const session = state.quiz;
   if (session.daySettled) return;
@@ -227,10 +248,10 @@ function finishDay() {
   document.querySelector("#study-page").hidden = true;
   document.querySelector(".game").hidden = false;
   render();
-  showMessage("今日学习完成", `答对 ${session.correct} 题，答错 ${session.incorrect} 题。获得：${resourceList(session.rewards)}。${state.dayRemaining ? `距离试炼还有 ${state.dayRemaining} 天。` : "本轮 7 天学习已完成，接下来进入试炼。"}`);
+  showDaySummary(session);
   if (state.dayRemaining === 0) {
     dialog.dataset.action = "challenge";
-    document.querySelector("#dialog-done").textContent = "进入试炼";
+    document.querySelector("#dialog-done").textContent = state.level === 1 && !state.firstTrialIntroSeen ? "继续" : "进入试炼";
   }
   window.scrollTo({ top: 0 });
 }

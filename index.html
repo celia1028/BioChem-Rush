@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#101413">
   <title>BioChem Rush</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261202-character-sync">
+  <link rel="stylesheet" href="styles.css?v=20261202-daily-summary">
   <link rel="stylesheet" href="quiz.css?v=20261202-evolution">
-  <link rel="stylesheet" href="challenge.css?v=20261202-evolution">
+  <link rel="stylesheet" href="challenge.css?v=20261202-pass60">
   <link rel="stylesheet" href="wrongbook.css?v=20261202-character-sync">
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
-  <link rel="stylesheet" href="story.css?v=20261013-intro">
-  <link rel="stylesheet" href="free.css?v=1">
+  <link rel="stylesheet" href="story.css?v=20261202-first-trial">
+  <link rel="stylesheet" href="free.css?v=20261202-character-sync">
   <link rel="stylesheet" href="account.css?v=1">
 </head>
 <body>
@@ -62,6 +62,7 @@
     <canvas class="story-actor story-actor--robot" id="story-robot" width="96" height="96" aria-hidden="true"></canvas>
     <canvas class="story-actor story-actor--lv1" id="story-lv1" width="96" height="96" aria-hidden="true"></canvas>
     <div class="story-layer" id="story-layer">
+      <canvas class="story-trial-luca" id="story-trial-luca" width="96" height="96" aria-hidden="true" hidden></canvas>
       <div class="story-spotlight" id="story-spotlight" aria-hidden="true" hidden></div>
       <button class="story-skip" id="story-skip" type="button">跳过剧情</button>
       <button class="story-dialog" id="story-dialog" type="button" aria-label="剧情台词">
@@ -86,14 +87,14 @@
     <section class="status-area" aria-label="酵母状态">
       <div class="status-bar" aria-label="可用 ATP，已扣除日程预留"><span class="status-emblem outlined">ATP</span><div class="status-track outlined"><span id="status-value" data-resource="ATP">—</span></div></div>
       <dl class="secondary-resources outlined">
-        <div><dt title="维生素"><img class="resource-icon" src="assets/icons/lemon.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">维生素</span></dt><dd><span>维生素</span><strong data-resource="维生素">—</strong></dd></div>
+        <div><dt title="维生素"><img class="resource-icon" src="assets/icons/lemon.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">维生素</span></dt><dd><span>维生素</span><strong data-resource="维生素" data-trial-resource>—</strong></dd></div>
         <div><dt title="糖代谢酶系"><img class="resource-icon" src="assets/icons/candy.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">糖代谢酶系</span></dt><dd><span>糖代谢酶系</span><strong data-resource="糖代谢酶系">—</strong></dd></div>
         <div><dt title="脂代谢酶系"><img class="resource-icon" src="assets/icons/butter.svg" alt="" aria-hidden="true" width="24" height="24"><span class="sr-only">脂代谢酶系</span></dt><dd><span>脂代谢酶系</span><strong data-resource="脂代谢酶系">—</strong></dd></div>
       </dl>
     </section>
-    <section class="main-resources outlined" aria-label="可用材料，已扣除日程预留">
-      <div><span title="t">葡萄糖</span><strong data-resource="葡萄糖">—</strong></div><div><span title="z">脂肪酸</span><strong data-resource="脂肪酸">—</strong></div>
-      <div><span title="a">氨基酸</span><strong data-resource="氨基酸">—</strong></div><div><span title="h">核苷酸</span><strong data-resource="核苷酸">—</strong></div>
+    <section class="main-resources outlined" aria-label="物资库存与进入试炼所需数量">
+      <div><span title="t">葡萄糖</span><strong data-resource="葡萄糖" data-trial-resource>—</strong></div><div><span title="z">脂肪酸</span><strong data-resource="脂肪酸" data-trial-resource>—</strong></div>
+      <div><span title="a">氨基酸</span><strong data-resource="氨基酸" data-trial-resource>—</strong></div><div><span title="h">核苷酸</span><strong data-resource="核苷酸" data-trial-resource>—</strong></div>
     </section>
     <section class="counter outlined" aria-label="今日模块记录">
       <div class="counter-heading"><span>今日模块</span><span id="selection-count">0 / 4</span></div>
@@ -128,7 +129,10 @@
   <section class="free-page free-select-page" id="free-select-page" aria-labelledby="free-select-title" hidden>
     <header class="free-toolbar"><div><p class="free-eyebrow">BIOCHEM RUSH · FREE STUDY</p><h1 id="free-select-title" tabindex="-1">自由模式</h1></div><button class="free-button" id="free-home" type="button">返回开始页</button></header>
     <div class="free-select-body">
-      <div class="free-intro"><img src="assets/yeast.svg" alt="我的酵母" width="108" height="130"><div><p>按章节自由刷题</p><span>选择题与填空题 · 题序随机 · 答后查看解析</span></div></div>
+      <div class="free-intro">
+        <div class="level-character" id="free-select-character" data-level-character role="img" aria-label="Lv.1 角色"><img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false"></div>
+        <div><p>按章节自由刷题</p><span>选择题与填空题 · 题序随机 · 答后查看解析</span></div>
+      </div>
       <div class="free-special-modules" aria-label="个人题库">
         <button class="free-module free-module--special" id="free-favorites" type="button"><span class="free-module-icon" aria-hidden="true">★</span><span>我的收藏</span><small id="free-favorite-count">0 题</small></button>
         <button class="free-module free-module--special" id="free-wrongbook" type="button"><span class="free-module-icon" aria-hidden="true">✕</span><span>错题本</span><small id="free-wrong-count">0 题</small></button>
@@ -145,20 +149,26 @@
   <section class="free-page free-quiz-page" id="free-quiz-page" aria-labelledby="free-quiz-title" hidden>
     <header class="free-toolbar"><div><p class="free-eyebrow">BIOCHEM RUSH · FREE STUDY</p><h1 id="free-quiz-title" tabindex="-1"></h1></div><button class="free-button" id="free-quiz-back" type="button">返回章节</button></header>
     <div class="free-quiz-layout">
-      <aside class="free-quiz-sidebar" aria-label="本轮答题记录"><img src="assets/yeast.svg" alt="我的酵母" width="170" height="205"><div class="free-counter"><span>答对</span><strong id="free-correct-count">0</strong></div><div class="free-counter"><span>答错</span><strong id="free-incorrect-count">0</strong></div></aside>
+      <aside class="free-quiz-sidebar" aria-label="本轮答题记录">
+        <div class="level-character" id="free-quiz-character" data-level-character role="img" aria-label="Lv.1 角色"><img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false"></div>
+        <div class="free-counter"><span>答对</span><strong id="free-correct-count">0</strong></div><div class="free-counter"><span>答错</span><strong id="free-incorrect-count">0</strong></div>
+      </aside>
       <article class="free-question-card" id="free-question-card">
         <div class="free-question-meta"><span id="free-question-type"></span><span id="free-question-progress"></span></div>
         <div class="free-progress-track" aria-hidden="true"><span id="free-progress-fill"></span></div>
         <div class="free-question-scroll"><h2 id="free-question-prompt"></h2><div id="free-answer-area"></div><section class="free-analysis" id="free-analysis" aria-live="polite" hidden><h3 id="free-result-title"></h3><p id="free-answer-summary"></p><p id="free-explanation"></p></section></div>
         <footer class="free-question-actions"><button class="free-star" id="free-star" type="button" aria-label="收藏这道题" aria-pressed="false" title="收藏这道题">☆</button><span class="free-answer-hint" id="free-answer-hint" role="status"></span><button class="free-button free-button--primary" id="free-submit" type="button" disabled>提交</button><button class="free-button" id="free-next" type="button" disabled>下一题</button></footer>
       </article>
-      <div class="free-finish-card" id="free-finish-card" hidden><img src="assets/yeast.svg" alt="我的酵母" width="140" height="170"><h2>本轮完成</h2><p id="free-finish-summary"></p><div><button class="free-button free-button--primary" id="free-restart" type="button">重新开始</button><button class="free-button" id="free-finish-back" type="button">返回章节</button></div></div>
+      <div class="free-finish-card" id="free-finish-card" hidden>
+        <div class="level-character" id="free-finish-character" data-level-character role="img" aria-label="Lv.1 角色"><img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false"></div>
+        <h2>本轮完成</h2><p id="free-finish-summary"></p><div><button class="free-button free-button--primary" id="free-restart" type="button">重新开始</button><button class="free-button" id="free-finish-back" type="button">返回章节</button></div>
+      </div>
     </div>
   </section>
   <section class="quiz-page" id="study-page" aria-label="答题页面" hidden>
     <aside class="quiz-sidebar" aria-label="角色与答题记录">
       <div class="quiz-portrait">
-        <div class="level-character" id="quiz-character" data-level-character role="img" aria-label="Lv.1 角色">
+        <div class="level-character" id="quiz-character" data-level-character data-trial-target role="img" aria-label="Lv.1 角色">
           <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
         </div>
       </div>
@@ -166,10 +176,10 @@
       <div class="quiz-counter outlined" aria-label="当天答错题数"><span class="quiz-counter-icon" aria-hidden="true"><img src="assets/icons/cross-pixel.svg" alt="" width="28" height="28"></span><strong id="incorrect-count">0</strong></div>
       <p class="quiz-day">DAY <strong id="study-day">07</strong></p>
       <div class="challenge-growth" id="challenge-growth" hidden>
-        <div class="challenge-growth-track" role="meter" aria-label="试炼正确率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="challenge-growth-fill" id="challenge-growth-fill"></div><span class="challenge-growth-tick" aria-hidden="true"><span>75%</span></span></div>
+        <div class="challenge-growth-track" role="meter" aria-label="试炼正确率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="challenge-growth-fill" id="challenge-growth-fill"></div><span class="challenge-growth-tick" aria-hidden="true"><span>60%</span></span></div>
         <output class="challenge-percentage" id="challenge-percentage">0%</output>
       </div>
-      <div class="challenge-offspring quiz-portrait" aria-label="试炼中的第二只角色" hidden>
+      <div class="challenge-offspring quiz-portrait" aria-label="当前等级角色" hidden>
         <div class="level-character" id="challenge-character" data-level-character role="img" aria-label="Lv.1 角色">
           <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
         </div>
@@ -221,6 +231,13 @@
     </div>
   </section>
   <p class="book-storage-note" id="book-storage-note" role="status" hidden>浏览器存储暂不可用，本次新增的错题仅保留在当前页面。</p>
+  <template id="day-summary-template">
+    <div class="day-summary-stats">
+      <p class="day-summary-row day-summary-correct">今日答对 <strong class="summary-number" data-day-correct>0</strong> 题</p>
+      <p class="day-summary-row day-summary-incorrect">今日答错 <strong class="summary-number" data-day-incorrect>0</strong> 题</p>
+    </div>
+    <p class="day-encouragement"></p>
+  </template>
   <template id="level-evolution-template">
     <figure class="level-evolution">
       <div class="evolution-stage" aria-hidden="true">
@@ -232,22 +249,22 @@
     </figure>
   </template>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
-  <script src="data/balance-v1.js?v=20261009-balance11" defer></script>
+  <script src="data/balance-v1.js?v=20261202-pass60" defer></script>
   <script src="data/questions/all.js?v=1" defer></script>
   <script src="data/free-questions.js?v=1" defer></script>
   <script src="question-bank.js?v=20261002-balanced" defer></script>
   <script src="wrongbook-data.js?v=20261008-merged-module" defer></script>
   <script src="quiz-engine.js?v=20261001-counts" defer></script>
   <script src="challenge-engine.js?v=20261009-vitamin" defer></script>
-  <script src="app.js?v=20261202-evolution" defer></script>
-  <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
-  <script src="challenge-page.js?v=20261202-evolution" defer></script>
+  <script src="app.js?v=20261202-first-trial" defer></script>
+  <script src="quiz-page.js?v=20261202-first-trial" defer></script>
+  <script src="challenge-page.js?v=20261202-pass60" defer></script>
   <script src="wrongbook-page.js?v=20261202-character-sync" defer></script>
-  <script src="story.js?v=20261013-intro" defer></script>
+  <script src="story.js?v=20261202-first-trial" defer></script>
   <script src="start-page.js?v=20261024-campaign-home" defer></script>
   <script src="free-engine.js?v=1" defer></script>
-  <script src="free-mode.js?v=2" defer></script>
-  <script src="progress-codec.js?v=1" defer></script>
+  <script src="free-mode.js?v=20261202-character-sync" defer></script>
+  <script src="progress-codec.js?v=20261202-first-trial" defer></script>
   <script src="cloud-save.js?v=1" defer></script>
 </body>
 </html>

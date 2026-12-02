@@ -49,6 +49,7 @@
     byId("free-storage-note").hidden = storageAvailable;
   }
   function showPage(page) {
+    renderLevelCharacters();
     byId("start-page").hidden = true;
     pages.forEach(item => { item.hidden = item !== page; });
     window.scrollTo({ top: 0 });

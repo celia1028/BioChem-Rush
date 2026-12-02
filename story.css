@@ -134,6 +134,20 @@
   border-radius:3px;
   pointer-events:none;
 }
+.story-trial-luca {
+  position:absolute;
+  z-index:2;
+  left:20%;
+  top:19%;
+  width:288px;
+  height:288px;
+  opacity:0;
+  transform:translateY(-45px);
+  transition:opacity 550ms,transform 550ms;
+  image-rendering:pixelated;
+  pointer-events:none;
+}
+.story-trial-luca.is-visible {opacity:1;transform:translateY(0)}
 .story-skip {
   position:absolute;
   top:3%;
@@ -211,6 +225,7 @@
     padding-right:34px;
   }
   .game .story-layer.has-spotlight .story-dialog-copy {font-size:17px}
+  .game .story-layer.spotlight-on-left .story-dialog {left:auto;right:3%}
 }
 
 @media(max-width:760px) {
@@ -247,10 +262,12 @@
   .game .story-dialog {position:fixed}
   .game .story-skip {position:fixed}
   .game .story-spotlight {position:fixed}
+  .game .story-trial-luca {position:fixed;left:7%;top:12%;width:35vw;height:35vw}
 }
 
 @media(prefers-reduced-motion:reduce) {
   .story-actor {transition:none!important}
+  .story-trial-luca {transition:none!important}
   .story-summon.is-active {animation:none;opacity:.7}
   .game.story-resource-granted .status-area,
   .game.story-resource-granted .main-resources {animation:none}

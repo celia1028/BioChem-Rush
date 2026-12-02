@@ -213,6 +213,14 @@ button:disabled:hover {
   font-size:1.8cqw;
   padding:0 1.3cqw;
   font-weight:normal}
+.main-resources strong[data-trial-resource] {
+  font-size:1.35cqw;
+  padding:0 .7cqw;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.secondary-resources [data-trial-resource] {
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums}
 .counter {
   position:absolute;
   left:47%;
@@ -398,6 +406,56 @@ dialog p {
   padding:12px;
   margin-top:24px;
   font-size:14px}
+#detail-dialog.is-day-summary {
+  border-color:#bfd7ca;
+  background:linear-gradient(135deg,#08212af2,#12333bf5),url("assets/backgrounds/main-lab-01.png") center / cover;
+  box-shadow:8px 8px 0 #143640,inset 0 0 0 2px #456e72;
+  text-align:center}
+.is-day-summary #dialog-kicker {display:none}
+.is-day-summary #dialog-title {
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:12px;
+  margin:8px 0 28px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:24px;
+  font-weight:600;
+  white-space:nowrap}
+.is-day-summary .summary-number {
+  font-family:Impact,"Arial Narrow",sans-serif;
+  font-size:48px;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+  color:#d8edaa}
+.is-day-summary .summary-days {font-size:80px}
+.day-summary-stats {border-top:1px solid #456e72}
+.is-day-summary .day-summary-row {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:16px;
+  margin:0;
+  padding:18px 0;
+  border-bottom:1px solid #456e72;
+  color:#eef2e7;
+  font-size:20px}
+.day-summary-correct .summary-number {color:#7cda95}
+.day-summary-incorrect .summary-number {color:#f0b7a4}
+.is-day-summary .day-encouragement {margin:26px 0 0;color:#c1d5c8;font-size:14px;line-height:1.8}
+.is-day-summary #dialog-done {
+  border-color:#bfd7ca;
+  background:#143740;
+  box-shadow:inset 0 0 0 2px #456e72}
+@media(max-width:760px) {
+  .main-resources strong[data-trial-resource] {font-size:13px;padding:0 8px}
+  #detail-dialog.is-day-summary {padding:32px 20px 24px}
+  .is-day-summary #dialog-title {gap:8px;font-size:18px;margin:8px 0 24px}
+  .is-day-summary .summary-days {font-size:64px}
+  .is-day-summary .day-summary-row {font-size:18px;gap:12px;padding:16px 0}
+  .is-day-summary .day-encouragement {font-size:12px}
+}
 .detail-row {
   display:flex;
   justify-content:space-between;

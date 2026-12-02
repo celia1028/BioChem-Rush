@@ -74,4 +74,4 @@ assert.equal(trial.begin(poor, config, questions), null);
 assert.equal(JSON.stringify(poor), poorBefore, 'Insufficient funds do not mutate state');
 const early = readyState(); early.dayRemaining = 1;
 assert.equal(trial.begin(early, config, questions), null);
-console.log('PASS: 0/19/20/26 correct boundaries, entry cost, 50% refund, Lv.15 campaign end, insufficient funds and duplicate settlement guards.');
+console.log(`PASS: 0/${config.trial.pass_correct_answers - 1}/${config.trial.pass_correct_answers}/${config.trial.questions} correct boundaries, entry cost, 50% refund, Lv.15 campaign end, insufficient funds and duplicate settlement guards.`);

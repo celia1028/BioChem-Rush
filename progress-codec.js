@@ -31,7 +31,7 @@
       quiz.incorrect=q.results.length-quiz.correct;
       if(quiz.finished&&(!quiz.submitted||quiz.index!==questions.length-1))throw new Error('答题结束状态不正确');
     }
-    return {group:value.group===2?2:1,selected:[...selected],resources:Object.fromEntries(resourceNames.map(k=>[k,value.resources[k]])),level:value.level,dayRemaining:value.dayRemaining,campaignComplete:Boolean(value.campaignComplete),storyActive:false,quiz,questionAttempts:new Map(attempts)};
+    return {group:value.group===2?2:1,selected:[...selected],resources:Object.fromEntries(resourceNames.map(k=>[k,value.resources[k]])),level:value.level,dayRemaining:value.dayRemaining,campaignComplete:Boolean(value.campaignComplete),storyActive:false,firstTrialIntroSeen:Boolean(value.firstTrialIntroSeen)||value.level>1,quiz,questionAttempts:new Map(attempts)};
   }
   function encodeCampaign(state){
     const value=copy({...state,questionAttempts:[...state.questionAttempts],storyActive:false});

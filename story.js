@@ -12,6 +12,7 @@
   const nextLabel = document.querySelector("#story-next");
   const portrait = document.querySelector("#story-portrait");
   const spotlight = document.querySelector("#story-spotlight");
+  const trialLuca = document.querySelector("#story-trial-luca");
   const summon = document.querySelector(".story-summon");
   const actors = {
     luca: document.querySelector("#story-luca"),
@@ -61,8 +62,27 @@
     { speaker: "LUCA", avatar: "luca", text: "维生素是生命存活不可或缺的物质，但是需要的数量较少，你可以偶尔选择这一模块来获得必须的维生素。" },
     { speaker: "LUCA", avatar: "luca", text: "几乎所有生化反应都是在酶的催化下完成的，你可以通过选择这一模块，获得糖代谢和脂代谢酶系。" }
   ];
+  function firstTrialSteps() {
+    return [
+      { action: "trialLucaArrives", speaker: "LUCA", avatar: "luca", text: "七天的准备完成了。第一次快速进化通道即将开启！" },
+      { speaker: "Lv1", avatar: "lv1", text: "终于要进化了吗？我需要带上什么？" },
+      { speaker: "LUCA", avatar: "luca", text: "进入通道会消耗你这七天攒下的大量资源。先核对物资，别空着手进去。" },
+      { action: "trialMainResources", speaker: "LUCA", avatar: "luca", text: "这里显示你拥有的葡萄糖、脂肪酸、氨基酸和核苷酸。斜线后面是进入试炼所需的数量。" },
+      { action: "trialSideResources", speaker: "Lv1", avatar: "lv1", text: "ATP和维生素也要备齐。少了哪一种，都进不了通道，对吗？" },
+      { speaker: "LUCA", avatar: "luca", text: `没错。ATP 至少要 ${balance.trial.cost.ATP}，维生素至少要 ${balance.trial.cost.维生素}。物资不够，这轮就无法进入通道。` },
+      { action: "trialClearSpotlight", speaker: "LUCA", avatar: "luca", text: `进入通道后，你要完成 ${balance.trial.questions} 道题的试炼。至少答对 ${balance.trial.pass_correct_answers} 题，就能快速进化到下一个生命阶段。` },
+      { speaker: "LUCA", avatar: "luca", text: "每题选好答案后点“提交”，看完判分再点“下一题”；最后一题完成后才会结算进化。" },
+      { speaker: "Lv1", avatar: "lv1", text: "如果这次没通过呢？" },
+      { speaker: "LUCA", avatar: "luca", text: `这次不会升级，但会返还 ${balance.trial.failure_refund_percent}% 的入场物资。下一轮还能继续准备。` },
+      { action: "trialEntryButton", speaker: "LUCA", avatar: "luca", text: "准备好就进入试炼吧。通道里的题目，要靠你自己完成！" }
+    ];
+  }
 
   let active = false;
+  let sequence = "opening";
+  let activeSteps = steps;
+  let afterTrialIntro = null;
+  let spotlightTarget = ".module-panel";
   let completed = false;
   let current = -1;
   let busy = false;
@@ -111,6 +131,10 @@
       const frame = reducedMotion.matches ? 0 : Math.floor((performance.now() - actorStarted[name]) / 100) % frameCounts[name];
       drawFrame(canvas, name, frame);
     }
+    if (!trialLuca.hidden) {
+      const frame = reducedMotion.matches ? 0 : Math.floor((performance.now() - actorStarted.luca) / 100) % frameCounts.luca;
+      drawFrame(trialLuca, "luca", frame);
+    }
   }
 
   function pause(ms) {
@@ -119,7 +143,7 @@
 
   function updateSpotlight() {
     if (spotlight.hidden || !active) return;
-    const target = document.querySelector(".module-panel");
+    const target = document.querySelector(spotlightTarget);
     const bounds = target.getBoundingClientRect();
     const parent = layer.getBoundingClientRect();
     const padding = 7;
@@ -131,21 +155,31 @@
 
   function highlightModules(group) {
     selectGroup(group);
+    highlightTarget(".module-panel");
+  }
+
+  function clearSpotlight() {
+    layer.classList.remove("has-spotlight", "spotlight-on-left");
+    spotlight.hidden = true;
+  }
+
+  function highlightTarget(selector) {
+    spotlightTarget = selector;
     layer.classList.add("has-spotlight");
+    layer.classList.toggle("spotlight-on-left", selector === ".status-area");
     spotlight.hidden = false;
     updateSpotlight();
     if (window.matchMedia("(max-width: 760px)").matches) {
-      document.querySelector(".module-panel").scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+      document.querySelector(selector).scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
       window.setTimeout(updateSpotlight, 420);
     }
   }
 
-  function showTutorial() {
-    tutorialShown = true;
+  function attachToGame() {
     if (animationTimer !== null) window.clearInterval(animationTimer);
     animationTimer = null;
     scene.hidden = true;
-    enterGame({ focus: false });
+    if (enterGame) enterGame({ focus: false });
     game.append(layer);
     layer.classList.add("story-layer--tutorial");
     game.classList.add("story-active");
@@ -155,6 +189,11 @@
       child.inert = true;
     }
     state.storyActive = true;
+  }
+
+  function showTutorial() {
+    tutorialShown = true;
+    attachToGame();
     state.resources = Object.fromEntries(Object.keys(balance.initial_resources).map(name => [name, 0]));
     render();
   }
@@ -202,6 +241,21 @@
       highlightModules(1);
     } else if (action === "metabolismModules") {
       highlightModules(2);
+    } else if (action === "trialLucaArrives") {
+      actorStarted.luca = performance.now();
+      trialLuca.hidden = false;
+      drawFrame(trialLuca, "luca", 0);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      trialLuca.classList.add("is-visible");
+      await pause(560);
+    } else if (action === "trialMainResources") {
+      highlightTarget(".main-resources");
+    } else if (action === "trialSideResources") {
+      highlightTarget(".status-area");
+    } else if (action === "trialClearSpotlight") {
+      clearSpotlight();
+    } else if (action === "trialEntryButton") {
+      highlightTarget("#start-schedule");
     }
   }
 
@@ -240,10 +294,10 @@
   async function nextLine() {
     if (!active || busy) return;
     current += 1;
-    if (current >= steps.length) { finish(); return; }
+    if (current >= activeSteps.length) { finish(); return; }
     busy = true;
     dialogButton.hidden = true;
-    const step = steps[current];
+    const step = activeSteps[current];
     const actionToken = token;
     if (step.action) await performAction(step.action, actionToken);
     if (!active || actionToken !== token) return;
@@ -260,31 +314,56 @@
     animationTimer = null;
     scene.hidden = true;
     layer.hidden = true;
+    trialLuca.hidden = true;
+    trialLuca.classList.remove("is-visible");
     nextLabel.textContent = "";
     spotlight.hidden = true;
-    layer.classList.remove("has-spotlight", "story-layer--tutorial");
-    if (!tutorialShown) enterGame({ focus: false });
+    layer.classList.remove("has-spotlight", "spotlight-on-left", "story-layer--tutorial");
+    if (sequence === "opening" && !tutorialShown) enterGame({ focus: false });
     for (const [child, wasInert] of previousInert) child.inert = wasInert;
     previousInert.clear();
     game.classList.remove("story-active", "story-resource-granted");
     state.storyActive = false;
-    state.resources = { ...balance.initial_resources };
-    selectGroup(1);
-    markSeen();
+    if (sequence === "opening") {
+      state.resources = { ...balance.initial_resources };
+      selectGroup(1);
+      markSeen();
+    } else {
+      state.firstTrialIntroSeen = true;
+      render();
+      window.BioChemSave?.changed();
+    }
     window.removeEventListener("scroll", updateSpotlight);
     window.removeEventListener("resize", updateSpotlight);
     window.scrollTo({ top: 0 });
-    document.querySelector("#group-1").focus({ preventScroll: true });
+    if (sequence === "opening") document.querySelector("#group-1").focus({ preventScroll: true });
+    else {
+      const continueToTrial = afterTrialIntro;
+      afterTrialIntro = null;
+      continueToTrial?.();
+    }
   }
 
   function start(onEnterGame) {
     if (active) return;
     active = true;
+    sequence = "opening";
+    activeSteps = steps;
+    spotlightTarget = ".module-panel";
     tutorialShown = false;
     current = -1;
     busy = false;
     token += 1;
     enterGame = onEnterGame;
+    scene.append(layer);
+    clearSpotlight();
+    trialLuca.hidden = true;
+    trialLuca.classList.remove("is-visible");
+    layer.classList.remove("story-layer--tutorial");
+    actors.luca.classList.remove("is-visible", "is-entered", "is-exiting");
+    actors.robot.classList.remove("is-visible", "is-entered");
+    actors.lv1.classList.remove("is-visible");
+    summon.classList.remove("is-active");
     document.querySelector("#start-page").hidden = true;
     scene.hidden = false;
     layer.hidden = false;
@@ -302,11 +381,37 @@
     });
   }
 
+  function startFirstTrial(onComplete) {
+    if (active || state.firstTrialIntroSeen || state.level !== 1) return false;
+    active = true;
+    sequence = "firstTrial";
+    activeSteps = firstTrialSteps();
+    afterTrialIntro = onComplete;
+    enterGame = null;
+    current = -1;
+    busy = false;
+    token += 1;
+    clearSpotlight();
+    layer.hidden = false;
+    dialogButton.hidden = true;
+    attachToGame();
+    render();
+    window.addEventListener("scroll", updateSpotlight);
+    window.addEventListener("resize", updateSpotlight);
+    loadSprites().then(() => {
+      if (!active) return;
+      animateActors();
+      animationTimer = window.setInterval(animateActors, 100);
+      nextLine();
+    });
+    return true;
+  }
+
   dialogButton.addEventListener("click", () => {
     if (!active || busy) return;
     if (visibleCharacters < characters.length) revealLine();
     else nextLine();
   });
   document.querySelector("#story-skip").addEventListener("click", finish);
-  window.StoryIntro = { shouldPlay, start };
+  window.StoryIntro = { shouldPlay, start, startFirstTrial };
 })();

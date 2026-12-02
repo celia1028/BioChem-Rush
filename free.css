@@ -26,8 +26,7 @@
 .free-button:disabled { opacity: .48; }
 .free-select-body { height: calc(100% - 96px); min-height: 550px; overflow-y: auto; padding: 20px 3.6% 35px; scrollbar-color: #6d9894 #102a32; }
 .free-intro { display: flex; align-items: center; gap: 16px; min-height: 90px; margin-bottom: 18px; }
-.free-intro img, .free-quiz-sidebar img, .free-finish-card img { object-fit: contain; image-rendering: pixelated; }
-.free-intro img { width: 75px; height: 90px; }
+.free-intro > .level-character { width: 90px; flex-shrink: 0; }
 .free-intro p { margin: 0 0 6px; font-size: clamp(18px, 1.7cqw, 23px); }
 .free-intro span { color: var(--free-muted); font-size: 13px; }
 .free-special-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 23px; }
@@ -56,7 +55,7 @@
 
 .free-quiz-layout { display: grid; grid-template-columns: 17% minmax(0, 1fr); gap: 22px; height: calc(100% - 96px); min-height: 550px; padding: 23px 3.6% 28px; }
 .free-quiz-sidebar { display: flex; flex-direction: column; align-items: stretch; gap: 17px; }
-.free-quiz-sidebar img { display: block; width: 100%; height: min(27cqw, 220px); }
+.free-quiz-sidebar > .level-character { width: 100%; max-width: 220px; align-self: center; }
 .free-counter { display: flex; align-items: center; justify-content: space-between; min-height: 55px; padding: 8px 15px; border: 3px solid var(--free-border); background: #0d2b35ec; box-shadow: 4px 4px 0 var(--free-shadow), inset 0 0 0 2px #456e72; }
 .free-counter span { color: var(--free-muted); }
 .free-counter strong { font-size: 26px; font-weight: normal; }
@@ -94,10 +93,10 @@
 .free-star.is-starred { color: #ffdc59; text-shadow: 0 0 8px #ffcc43; }
 .free-answer-hint { flex: 1; color: var(--free-muted); font-size: 12px; }
 .free-finish-card { grid-column: 2; align-self: center; justify-self: center; width: min(580px, 100%); padding: 30px; border: 3px solid var(--free-border); background: var(--free-panel); box-shadow: 4px 4px 0 var(--free-shadow), inset 0 0 0 2px #456e72; text-align: center; }
-.free-finish-card img { display: block; margin: 0 auto; }
+.free-finish-card > .level-character { width: min(170px, 100%); margin: 0 auto; }
 .free-finish-card h2 { font-weight: normal; font-size: 25px; }
 .free-finish-card p { color: var(--free-muted); }
-.free-finish-card > div { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
+.free-finish-card > div:not(.level-character) { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
 
 @media (max-width: 760px) {
   .free-page { aspect-ratio: auto; min-height: calc(100svh - 32px); overflow: visible; }
@@ -107,7 +106,7 @@
   .free-toolbar .free-button { font-size: 12px; padding: 7px 9px; white-space: normal; }
   .free-select-body, .free-library-body { height: auto; min-height: 0; overflow: visible; padding: 16px 5% 28px; }
   .free-intro { gap: 8px; }
-  .free-intro img { width: 60px; height: 78px; }
+  .free-intro > .level-character { width: 72px; }
   .free-intro span { font-size: 11px; }
   .free-special-modules { gap: 10px; }
   .free-module--special { min-height: 110px; padding: 13px; font-size: 14px; }
@@ -118,7 +117,7 @@
   .free-chapter-title { font-size: 15px; }
   .free-quiz-layout { display: flex; flex-direction: column; height: auto; min-height: calc(100svh - 116px); gap: 14px; padding: 14px 5% 22px; }
   .free-quiz-sidebar { display: grid; grid-template-columns: 62px 1fr 1fr; gap: 8px; align-items: center; }
-  .free-quiz-sidebar img { width: 62px; height: 68px; }
+  .free-quiz-sidebar > .level-character { width: 62px; }
   .free-counter { min-height: 48px; padding: 5px 8px; font-size: 12px; }
   .free-counter strong { font-size: 19px; }
   .free-question-card { min-height: 550px; padding: 15px 13px; }
@@ -130,5 +129,5 @@
   .free-answer-hint { flex-basis: calc(100% - 65px); }
   .free-question-actions .free-button { flex: 1; padding: 7px; font-size: 13px; }
   .free-finish-card { width: 100%; margin-top: 20px; padding: 22px 12px; }
-  .free-finish-card > div { flex-wrap: wrap; }
+  .free-finish-card > div:not(.level-character) { flex-wrap: wrap; }
 }

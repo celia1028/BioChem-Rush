@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--scenario", choices=["challenge", "round-end", "insufficient"], default="challenge")
+parser.add_argument("--scenario", choices=["challenge", "round-end", "insufficient", "first-trial"], default="challenge")
 scenario = parser.parse_args().scenario
 
 root = Path(__file__).resolve().parents[1]
@@ -15,18 +15,35 @@ window.addEventListener("DOMContentLoaded", () => {
   state.dayRemaining = 0;
   state.quiz = null;
   state.selected = [];
-  document.querySelector(".page-caption").textContent = "试炼测试预览 · 独立测试物资与错题记录";
+  const caption = document.querySelector(".page-caption");
+  if (caption) caption.textContent = "试炼测试预览 · 独立测试物资与错题记录";
   startChallenge();
 });
 </script>
 '''
-html = html.replace('</body>', fixture + '</body>')
-if scenario != "challenge":
-    html = html.replace('state.dayRemaining = 0;', 'state.dayRemaining = 1;')
-    html = html.replace('state.selected = [];', 'state.selected = ["1C", "1C", "1C", "1C"];')
-    html = html.replace('  startChallenge();', '  startQuiz();')
+if scenario == "first-trial":
+    fixture = '''<script>
+window.addEventListener("DOMContentLoaded", () => {
+  state.level = 1;
+  state.dayRemaining = 0;
+  state.firstTrialIntroSeen = false;
+  state.resources = Object.fromEntries(Object.entries(balance.initial_resources).map(([name, amount]) => [name, amount + (balance.trial.cost[name] || 0)]));
+  state.quiz = null;
+  state.selected = [];
+  document.querySelector("#start-page").hidden = true;
+  document.querySelector(".game").hidden = false;
+  render();
+  window.StoryIntro.startFirstTrial(advanceToChallenge);
+});
+</script>
+'''
+elif scenario != "challenge":
+    fixture = fixture.replace('state.dayRemaining = 0;', 'state.dayRemaining = 1;')
+    fixture = fixture.replace('state.selected = [];', 'state.selected = ["1C", "1C", "1C", "1C"];')
+    fixture = fixture.replace('  startChallenge();', '  startQuiz();')
     if scenario == "insufficient":
-        html = html.replace('amount + (balance.trial.cost[name] || 0)', 'amount')
+        fixture = fixture.replace('amount + (balance.trial.cost[name] || 0)', 'amount')
+html = html.replace('</body>', fixture + '</body>')
 (root / "dev").mkdir(exist_ok=True)
 output = root / f"dev/{scenario}-preview.html"
 output.write_text(html)

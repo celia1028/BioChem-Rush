@@ -16,7 +16,7 @@ function setQuizMode(mode) {
   }
   const percent = balance.trial.pass_percent;
   document.querySelector("#challenge-status").textContent = state.level >= balance.trial.max_level
-    ? `已达满级 Lv.${balance.trial.max_level}` : `正确率达到${percent}%（至少答对${balance.trial.pass_correct_answers}题）即可升级`;
+    ? `已达满级 Lv.${balance.trial.max_level}` : `正确率达到${percent}%即可升级`;
   const tick = document.querySelector(".challenge-growth-tick");
   tick.style.setProperty("--threshold", `${percent}%`);
   tick.querySelector("span").textContent = `${percent}%`;

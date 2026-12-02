@@ -100,8 +100,8 @@ window.BIOCHEM_BALANCE = {
       "维生素": 5
     },
     "questions": 26,
-    "pass_percent": 75,
-    "pass_correct_answers": 20,
+    "pass_percent": 60,
+    "pass_correct_answers": 16,
     "failure_refund_percent": 50,
     "max_level": 15,
     "success_level_reward": 1,

@@ -4,7 +4,7 @@ const balance = window.BIOCHEM_BALANCE;
 const dialog = document.querySelector("#detail-dialog");
 const moduleButtons = [...document.querySelectorAll(".module")];
 const groupTabs = [...document.querySelectorAll('[role="tab"]')];
-const state = { group: 1, selected: [], resources: {}, level: 1, dayRemaining: 7, campaignComplete: false, storyActive: false, quiz: null, questionAttempts: new Map() };
+const state = { group: 1, selected: [], resources: {}, level: 1, dayRemaining: 7, campaignComplete: false, storyActive: false, firstTrialIntroSeen: false, quiz: null, questionAttempts: new Map() };
 const shortNames = {
   "1A": "糖类和脂肪", "1C": "蛋白质与氨基酸", "1D": "核酸与核苷酸",
   "2A": "糖代谢", "2B": "脂代谢", "2C": "维生素", "2D": "酶与代谢调控"
@@ -17,6 +17,7 @@ const shortResources = { "糖代谢酶系": "糖酶", "脂代谢酶系": "脂酶
 
 function showMessage(title, message) {
   delete dialog.dataset.action;
+  dialog.classList.remove("is-day-summary");
   document.querySelector("#dialog-done").textContent = "返回主页";
   document.querySelector("#dialog-title").textContent = title;
   document.querySelector("#dialog-kicker").textContent = "BIOCHEM RUSH";
@@ -54,8 +55,17 @@ function render() {
   const full = state.selected.length === balance.modules_per_day;
   document.querySelectorAll("[data-resource]").forEach(element => {
     const name = element.dataset.resource;
-    element.textContent = state.resources[name] - reserved[name];
-    element.title = `${name}：库存 ${state.resources[name]}，日程预留 ${reserved[name]}，可用 ${state.resources[name] - reserved[name]}`;
+    const owned = state.resources[name];
+    const available = owned - reserved[name];
+    const required = balance.trial.cost[name];
+    if (element.hasAttribute("data-trial-resource")) {
+      element.textContent = `${owned}/${required}`;
+      element.setAttribute("aria-label", `${name}：当前拥有 ${owned}，进入试炼需要 ${required}`);
+      element.title = `${name}：当前拥有 ${owned}，试炼需要 ${required}；日程预留 ${reserved[name]}，可用 ${available}`;
+    } else {
+      element.textContent = available;
+      element.title = `${name}：库存 ${owned}，日程预留 ${reserved[name]}，可用 ${available}`;
+    }
   });
   document.querySelector("#selection-count").textContent = `${state.selected.length} / ${balance.modules_per_day}`;
   document.querySelectorAll(".module-records li").forEach((slot, index) => {
@@ -154,13 +164,18 @@ document.querySelector("#reset-schedule").addEventListener("click", () => {
   render();
   groupTabs[state.group - 1].focus();
 });
-document.querySelector("#start-schedule").addEventListener("click", () => state.dayRemaining === 0 ? advanceToChallenge() : startQuiz());
+function enterChallengeWithIntro() {
+  if (state.level === 1 && !state.firstTrialIntroSeen && window.StoryIntro?.startFirstTrial) {
+    window.StoryIntro.startFirstTrial(advanceToChallenge);
+  } else advanceToChallenge();
+}
+document.querySelector("#start-schedule").addEventListener("click", () => state.dayRemaining === 0 ? enterChallengeWithIntro() : startQuiz());
 document.querySelector('[data-mark="c"]').addEventListener("click", () => openWrongbook());
 dialog.addEventListener("close", () => {
   const action = dialog.dataset.action;
   delete dialog.dataset.action;
   document.querySelector("#dialog-done").textContent = "返回主页";
-  if (action === "challenge") advanceToChallenge();
+  if (action === "challenge") enterChallengeWithIntro();
 });
 document.querySelector("#dialog-done").addEventListener("click", () => dialog.close());
 
@@ -178,7 +193,12 @@ function setLevelCharacter(character, level) {
 }
 
 function renderLevelCharacters() {
-  document.querySelectorAll("[data-level-character]").forEach(character => setLevelCharacter(character, state.level));
+  const inTrial = state.quiz?.mode === "challenge" && !state.quiz.finished;
+  document.querySelectorAll("[data-level-character]").forEach(character => {
+    const level = inTrial && character.hasAttribute("data-trial-target")
+      ? Math.min(state.level + 1, balance.trial.max_level) : state.level;
+    setLevelCharacter(character, level);
+  });
 }
 
 function renderLevelMeter() {
