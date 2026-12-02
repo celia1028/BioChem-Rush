@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101413">
-  <title>BioChem Rush · 酵母的一天</title>
+  <title>BioChem Rush</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261024-campaign-home">
+  <link rel="stylesheet" href="styles.css?v=20261202-character-sync">
   <link rel="stylesheet" href="quiz.css?v=20261009-pixel-quiz">
   <link rel="stylesheet" href="challenge.css?v=3">
-  <link rel="stylesheet" href="wrongbook.css?v=3">
+  <link rel="stylesheet" href="wrongbook.css?v=20261202-character-sync">
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
   <link rel="stylesheet" href="story.css?v=20261013-intro">
   <link rel="stylesheet" href="free.css?v=1">
@@ -71,16 +71,17 @@
       </button>
     </div>
   </section>
-  <main class="game game--cool-split" aria-label="BioChem Rush 游戏主页" hidden>
-    <div class="diagonal" aria-hidden="true"></div>
+  <main class="game" aria-label="BioChem Rush 游戏主页" hidden>
     <header class="day-panel outlined" aria-label="距离试炼还有 7 天" title="距离试炼的剩余天数"><span>DAY</span><strong id="day">07</strong></header>
     <nav class="side-actions" aria-label="快捷功能">
       <button class="side-button outlined" data-mark="c" aria-label="错题本" title="错题本"><img class="side-icon" src="assets/icons/notebook.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">错题本</span></button>
       <button class="side-button outlined" data-mark="b" aria-label="排行榜（尚未开放）" title="排行榜 · 尚未开放" disabled><img class="side-icon" src="assets/icons/trophy.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">排行榜</span></button>
       <button class="side-button outlined" data-mark="j" aria-label="图鉴（尚未开放）" title="图鉴 · 尚未开放" disabled><img class="side-icon" src="assets/icons/open-book.svg" alt="" aria-hidden="true" width="32" height="32"><span class="side-label">图鉴</span></button>
     </nav>
-    <section class="yeast-area" aria-label="我的酵母">
-      <img class="yeast" src="assets/yeast.svg" alt="头顶小芽的酵母" width="240" height="290">
+    <section class="yeast-area" aria-label="我的角色">
+      <div class="yeast level-character" id="level-character" data-level-character role="img" aria-label="Lv.1 角色">
+        <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
+      </div>
     </section>
     <section class="status-area" aria-label="酵母状态">
       <div class="status-bar" aria-label="可用 ATP，已扣除日程预留"><span class="status-emblem outlined">ATP</span><div class="status-track outlined"><span id="status-value" data-resource="ATP">—</span></div></div>
@@ -185,7 +186,11 @@
     <header class="book-toolbar"><h1 id="book-heading" tabindex="-1">错题本</h1><button id="book-back-list" hidden>返回列表</button><button id="book-home">返回主页</button></header>
     <div class="book-layout">
       <aside class="book-sidebar" aria-label="错题科目">
-        <div class="book-portrait outlined"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
+        <div class="book-portrait outlined">
+          <div class="level-character" id="book-character" data-level-character role="img" aria-label="Lv.1 角色">
+            <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
+          </div>
+        </div>
         <nav class="book-subjects outlined" id="book-subjects" aria-label="题目科目列表"></nav>
       </aside>
       <section class="book-pane outlined" id="book-list-view" aria-labelledby="book-list-title">
@@ -216,10 +221,10 @@
   <script src="wrongbook-data.js?v=20261008-merged-module" defer></script>
   <script src="quiz-engine.js?v=20261001-counts" defer></script>
   <script src="challenge-engine.js?v=20261009-vitamin" defer></script>
-  <script src="app.js?v=20261024-campaign-home" defer></script>
+  <script src="app.js?v=20261202-character-sync" defer></script>
   <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
   <script src="challenge-page.js?v=20261008-14-rounds" defer></script>
-  <script src="wrongbook-page.js?v=2" defer></script>
+  <script src="wrongbook-page.js?v=20261202-character-sync" defer></script>
   <script src="story.js?v=20261013-intro" defer></script>
   <script src="start-page.js?v=20261024-campaign-home" defer></script>
   <script src="free-engine.js?v=1" defer></script>

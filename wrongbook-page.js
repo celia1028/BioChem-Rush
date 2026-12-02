@@ -6,6 +6,7 @@ const bookList = document.querySelector("#book-questions");
 const bookSubjects = document.querySelector("#book-subjects");
 
 function openWrongbook() {
+  renderLevelCharacters();
   bookView.entries = wrongbook.map(WrongbookData.normalize).reverse();
   if (!bookView.subject) bookView.subject = bookView.entries[0]?.subject || WrongbookData.subjects[0];
   document.querySelector(".game").hidden = true;

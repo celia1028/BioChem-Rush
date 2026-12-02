@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { createApplication } from './app.mjs';
@@ -123,4 +123,82 @@ test('page restores submitted questions and favorites after clearing browser dat
     assert.equal(cold.$('free-star').getAttribute('aria-pressed'),'true','explicit cloud choice restores its favorites');
     assert.deepEqual(errors,[],'scripts must run without runtime errors');
   }finally{for(const c of clients)c.window.close();await app.close();await rm(folder,{recursive:true,force:true});}
+});
+
+test('campaign and wrongbook characters follow opening, trial results, saved levels and restart',async()=>{
+  const folder=await mkdtemp(path.join(tmpdir(),'biochem-characters-'));
+  const app=createApplication({database:path.join(folder,'db.sqlite'),staticDirectory:path.resolve('public'),origin:'http://localhost:4180'});
+  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${app.server.address().port}`;
+  const clients=[],errors=[];
+  async function browser(saved){
+    const virtualConsole=new VirtualConsole();
+    virtualConsole.on('jsdomError',error=>{if(!String(error).includes('Could not parse CSS'))errors.push(error.message);});
+    const dom=await JSDOM.fromURL(base,{resources:'usable',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole,beforeParse(w){
+      w.fetch=async()=>({ok:true,json:async()=>({user:null})});
+      w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
+      w.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});
+      w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+      w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
+      if(saved)w.localStorage.setItem('biochem-rush.progress.v1.guest',saved);
+    }});
+    clients.push(dom);
+    await waitFor(()=>dom.window.BioChemSave&&!dom.window.document.getElementById('start-game').disabled,'campaign ready');
+    return dom.window;
+  }
+  async function character(w,level){
+    assert.equal(w.document.getElementById('level-value').textContent,String(level));
+    w.document.querySelector('[data-mark="c"]').click();
+    assert.equal(w.document.getElementById('wrongbook-page').hidden,false);
+    for(const id of ['level-character','book-character']){
+      const element=w.document.getElementById(id);
+      assert.equal(element.getAttribute('aria-label'),`Lv.${level} 角色`);
+      assert.equal(element.querySelector('img').getAttribute('src'),`assets/characters/Lv${level}.png`);
+      const png=await readFile(path.resolve('public',element.querySelector('img').getAttribute('src')));
+      const count=Number(element.style.getPropertyValue('--character-frame-count'));
+      assert.equal(png.readUInt32BE(16),count*96,'animation must include every frame in the supplied sprite');
+      assert.equal(png.readUInt32BE(20),96);
+      assert.equal(element.style.getPropertyValue('--character-duration'),`${count*100}ms`);
+    }
+    w.document.getElementById('book-home').click();
+  }
+  function trial(w,passed){
+    // Supply entry resources and fast-forward the study days, then use the real trial UI.
+    w.eval('state.resources=Object.fromEntries(Object.keys(balance.initial_resources).map(name=>[name,10000]));state.dayRemaining=0;render();');
+    w.document.getElementById('start-schedule').click();
+    const questions=w.eval('state.quiz.questions');
+    for(const q of questions){
+      const incorrect=q.options.findIndex((_,i)=>!q.answers.includes(i));
+      const answers=passed?q.answers:incorrect>=0?[incorrect]:q.answers.slice(0,-1);
+      for(const i of answers)w.document.querySelectorAll('#quiz-options input')[i].click();
+      w.document.getElementById('submit-answer').click();
+      w.document.getElementById('next-question').click();
+    }
+    assert.equal(w.document.getElementById('dialog-title').textContent,passed?'试炼通过':'试炼未通过');
+    w.document.getElementById('dialog-done').click();
+    assert.equal(w.document.querySelector('.game').hidden,false);
+  }
+  try{
+    const w=await browser();
+    w.document.getElementById('start-game').click();
+    w.document.getElementById('story-skip').click();
+    await character(w,1);
+    trial(w,false);
+    await character(w,1);
+    for(let level=2;level<=15;level++){
+      trial(w,true);
+      await character(w,level);
+      if(level===10){
+        w.BioChemSave.changed();
+        const restored=await browser(w.localStorage.getItem('biochem-rush.progress.v1.guest'));
+        restored.document.getElementById('start-game').click();
+        await character(restored,10);
+        restored.close();
+      }
+    }
+    assert.equal(w.document.getElementById('start-schedule').textContent,'已通关');
+    w.document.getElementById('reset-schedule').click();
+    await character(w,1);
+    assert.deepEqual(errors,[],'character updates must not introduce page errors');
+  }finally{for(const client of clients)client.window.close();await app.close();await rm(folder,{recursive:true,force:true});}
 });

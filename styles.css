@@ -54,20 +54,6 @@ button:disabled:hover {
   font-size:1.4cqw}
 .game--warm-bg {
   background-image:url("assets/backgrounds/main-lab-02.png")}
-.game--cool-split {
-  background-image:url("assets/backgrounds/main-lab-01-split.png")}
-.game--warm-bg .diagonal {
-  display:none}
-.game--cool-split .diagonal {
-  display:none}
-.diagonal {
-  position:absolute;
-  left:22.5%;
-  top:-5%;
-  height:110%;
-  width:5px;
-  background:var(--ink);
-  transform:rotate(20.5deg)}
 .day-panel {
   position:absolute;
   left:2.2%;
@@ -117,12 +103,19 @@ button:disabled:hover {
   display:flex;
   align-items:center;
   justify-content:center}
-.yeast {
+.level-character {
   width:100%;
-  height:100%;
-  object-fit:contain;
-  image-rendering:pixelated;
+  aspect-ratio:1;
+  overflow:hidden;
+  image-rendering:pixelated}
+.yeast {
   animation:breathe 4s ease-in-out infinite}
+.character-frames {
+  display:block;
+  width:calc(var(--character-frame-count,4) * 100%);
+  max-width:none;
+  height:100%;
+  animation:character-frames var(--character-duration,400ms) steps(var(--character-frame-count,4)) infinite}
 .status-area {
   position:absolute;
   left:19.6%;
@@ -418,6 +411,9 @@ dialog p {
   padding:12px 16px;
   background:#21291f;
   border-left:3px solid var(--accent)}
+@keyframes character-frames {
+  to {transform:translateX(-100%)}
+}
 @keyframes breathe {
   0%,100% {
   transform:translateY(0)}
@@ -439,8 +435,6 @@ dialog p {
   overflow:visible;
   font-size:14px;
   --line:3px}
-.diagonal {
-  display:none}
 .day-panel {
   left:5%;
   top:24px;

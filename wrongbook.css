@@ -5,8 +5,8 @@
 .book-toolbar button { padding: 8px 12px; border: 1px solid var(--ink); font-size: 13px; }
 .book-layout { display: grid; grid-template-columns: 16% minmax(0, 1fr); gap: 5%; min-height: 0; }
 .book-sidebar { display: grid; grid-template-rows: minmax(90px, 24%) minmax(0, 1fr); gap: 24px; min-height: 0; }
-.book-portrait { display: grid; place-items: center; }
-.book-portrait img { width: 88%; height: 100%; min-height: 0; object-fit: contain; }
+.book-portrait { display: grid; place-items: center; min-height: 0; overflow: hidden; container-type: size; }
+.book-portrait .level-character { width: min(100cqw, 100cqh); }
 .book-subjects { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .book-subject { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; min-height: 44px; padding: 10px 8px; border-bottom: 2px solid var(--ink); font-size: 13px; line-height: 1.6; }
 .book-subject > span:first-child { overflow-wrap: anywhere; }
