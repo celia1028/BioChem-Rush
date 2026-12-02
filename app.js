@@ -164,19 +164,21 @@ dialog.addEventListener("close", () => {
 });
 document.querySelector("#dialog-done").addEventListener("click", () => dialog.close());
 
-function renderLevelCharacters() {
+function setLevelCharacter(character, level) {
+  if (character.dataset.level === String(level)) return;
   // Each 96px frame lasts 100ms in the supplied sprites; Lv.2 and Lv.10 have different counts.
-  const frameCount = state.level === 2 ? 5 : state.level === 10 ? 3 : 4;
-  document.querySelectorAll("[data-level-character]").forEach(character => {
-    if (character.dataset.level === String(state.level)) return;
-    character.dataset.level = state.level;
-    character.setAttribute("aria-label", `Lv.${state.level} 角色`);
-    character.style.setProperty("--character-frame-count", frameCount);
-    character.style.setProperty("--character-duration", `${frameCount * 100}ms`);
-    const image = character.querySelector("img");
-    image.width = frameCount * 96;
-    image.src = `assets/characters/Lv${state.level}.png`;
-  });
+  const frameCount = level === 2 ? 5 : level === 10 ? 3 : 4;
+  character.dataset.level = level;
+  character.setAttribute("aria-label", `Lv.${level} 角色`);
+  character.style.setProperty("--character-frame-count", frameCount);
+  character.style.setProperty("--character-duration", `${frameCount * 100}ms`);
+  const image = character.querySelector("img");
+  image.width = frameCount * 96;
+  image.src = `assets/characters/Lv${level}.png`;
+}
+
+function renderLevelCharacters() {
+  document.querySelectorAll("[data-level-character]").forEach(character => setLevelCharacter(character, state.level));
 }
 
 function renderLevelMeter() {

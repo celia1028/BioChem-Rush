@@ -125,7 +125,7 @@ test('page restores submitted questions and favorites after clearing browser dat
   }finally{for(const c of clients)c.window.close();await app.close();await rm(folder,{recursive:true,force:true});}
 });
 
-test('campaign and wrongbook characters follow opening, trial results, saved levels and restart',async()=>{
+test('all campaign portraits follow the level and every passed trial animates one evolution',async()=>{
   const folder=await mkdtemp(path.join(tmpdir(),'biochem-characters-'));
   const app=createApplication({database:path.join(folder,'db.sqlite'),staticDirectory:path.resolve('public'),origin:'http://localhost:4180'});
   await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
@@ -150,7 +150,7 @@ test('campaign and wrongbook characters follow opening, trial results, saved lev
     assert.equal(w.document.getElementById('level-value').textContent,String(level));
     w.document.querySelector('[data-mark="c"]').click();
     assert.equal(w.document.getElementById('wrongbook-page').hidden,false);
-    for(const id of ['level-character','book-character']){
+    for(const id of ['level-character','book-character','quiz-character','challenge-character']){
       const element=w.document.getElementById(id);
       assert.equal(element.getAttribute('aria-label'),`Lv.${level} 角色`);
       assert.equal(element.querySelector('img').getAttribute('src'),`assets/characters/Lv${level}.png`);
@@ -162,10 +162,7 @@ test('campaign and wrongbook characters follow opening, trial results, saved lev
     }
     w.document.getElementById('book-home').click();
   }
-  function trial(w,passed){
-    // Supply entry resources and fast-forward the study days, then use the real trial UI.
-    w.eval('state.resources=Object.fromEntries(Object.keys(balance.initial_resources).map(name=>[name,10000]));state.dayRemaining=0;render();');
-    w.document.getElementById('start-schedule').click();
+  function answerQuiz(w,passed){
     const questions=w.eval('state.quiz.questions');
     for(const q of questions){
       const incorrect=q.options.findIndex((_,i)=>!q.answers.includes(i));
@@ -174,7 +171,47 @@ test('campaign and wrongbook characters follow opening, trial results, saved lev
       w.document.getElementById('submit-answer').click();
       w.document.getElementById('next-question').click();
     }
+  }
+  async function daily(w,level){
+    w.eval('state.resources=Object.fromEntries(Object.keys(balance.initial_resources).map(name=>[name,10000]));state.selected=["1A","1C","1D","2A"];state.dayRemaining=7;render();');
+    w.document.getElementById('start-schedule').click();
+    assert.equal(w.document.getElementById('study-page').hidden,false);
+    assert.equal(w.document.getElementById('study-page').classList.contains('is-challenge'),false);
+    assert.equal(w.document.getElementById('quiz-character').dataset.level,String(level));
+    assert.equal(w.document.querySelector('.challenge-offspring').hidden,true);
+    if(level===10){
+      w.BioChemSave.changed();
+      const restored=await browser(w.localStorage.getItem('biochem-rush.progress.v1.guest'));
+      restored.document.getElementById('start-game').click();
+      assert.equal(restored.document.getElementById('study-page').hidden,false);
+      assert.equal(restored.document.querySelector('#quiz-character img').getAttribute('src'),'assets/characters/Lv10.png');
+      assert.equal(restored.document.querySelector('.level-evolution'),null,'restoring a session does not replay a settled evolution');
+      restored.close();
+    }
+    answerQuiz(w,true);
+    assert.equal(w.document.getElementById('dialog-title').textContent,'今日学习完成');
+    assert.equal(w.document.querySelector('.level-evolution'),null,'daily completion does not evolve the character');
+    w.document.getElementById('dialog-done').click();
+  }
+  function trial(w,passed){
+    // Supply entry resources and fast-forward the study days, then use the real trial UI.
+    const previousLevel=w.eval('state.level');
+    w.eval('state.resources=Object.fromEntries(Object.keys(balance.initial_resources).map(name=>[name,10000]));state.dayRemaining=0;render();');
+    w.document.getElementById('start-schedule').click();
+    assert.equal(w.document.getElementById('study-page').classList.contains('is-challenge'),true);
+    assert.equal(w.document.querySelector('.challenge-offspring').hidden,false);
+    assert.equal(w.document.getElementById('quiz-character').dataset.level,String(previousLevel));
+    assert.equal(w.document.getElementById('challenge-character').dataset.level,String(previousLevel));
+    answerQuiz(w,passed);
     assert.equal(w.document.getElementById('dialog-title').textContent,passed?'试炼通过':'试炼未通过');
+    const evolution=w.document.querySelector('.level-evolution');
+    if(passed){
+      w.eval('render();finishChallenge();');
+      assert.equal(w.document.querySelectorAll('.level-evolution').length,1,'duplicate settlement cannot add another evolution');
+      assert.equal(evolution.querySelector('figcaption').textContent,`Lv.${previousLevel} → Lv.${previousLevel+1}`);
+      assert.equal(evolution.querySelector('.evolution-from img').getAttribute('src'),`assets/characters/Lv${previousLevel}.png`);
+      assert.equal(evolution.querySelector('.evolution-to img').getAttribute('src'),`assets/characters/Lv${previousLevel+1}.png`);
+    }else assert.equal(evolution,null,'failed trials cannot evolve the character');
     w.document.getElementById('dialog-done').click();
     assert.equal(w.document.querySelector('.game').hidden,false);
   }
@@ -183,6 +220,7 @@ test('campaign and wrongbook characters follow opening, trial results, saved lev
     w.document.getElementById('start-game').click();
     w.document.getElementById('story-skip').click();
     await character(w,1);
+    await daily(w,1);
     trial(w,false);
     await character(w,1);
     for(let level=2;level<=15;level++){
@@ -194,6 +232,7 @@ test('campaign and wrongbook characters follow opening, trial results, saved lev
         restored.document.getElementById('start-game').click();
         await character(restored,10);
         restored.close();
+        await daily(w,10);
       }
     }
     assert.equal(w.document.getElementById('start-schedule').textContent,'已通关');

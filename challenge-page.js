@@ -6,6 +6,7 @@ Object.assign(shortNames, {
 });
 
 function setQuizMode(mode) {
+  renderLevelCharacters();
   const challenge = mode === "challenge";
   const page = document.querySelector("#study-page");
   page.classList.toggle("is-challenge", challenge);
@@ -57,6 +58,7 @@ function renderChallengeRate() {
 }
 
 function finishChallenge() {
+  const previousLevel = state.level;
   const result = ChallengeEngine.settle(state, balance);
   if (!result) return;
   document.querySelector("#study-page").hidden = true;
@@ -67,5 +69,19 @@ function finishChallenge() {
     ? `答对 ${result.correct} / ${result.total} 题，正确率 ${rate}%。${result.levelGained ? `升级至 Lv.${state.level}！` : `已达满级 Lv.${state.level}。`}`
     : `答对 ${result.correct} / ${result.total} 题，正确率 ${rate}%，本次未升级。返还 ${balance.trial.failure_refund_percent}% 入场物资：${resourceList(result.refund)}。`;
   showMessage(result.passed ? "试炼通过" : "试炼未通过", `${message}${state.campaignComplete ? "本局已通关。" : `进入下一轮 ${balance.days_per_round} 天。`}`);
+  if (result.levelGained) showLevelEvolution(previousLevel, state.level);
   window.scrollTo({ top: 0 });
+}
+
+function showLevelEvolution(previousLevel, nextLevel) {
+  const scene = document.querySelector("#level-evolution-template").content.firstElementChild.cloneNode(true);
+  scene.setAttribute("aria-label", `角色从 Lv.${previousLevel} 升级至 Lv.${nextLevel}`);
+  setLevelCharacter(scene.querySelector(".evolution-from"), previousLevel);
+  setLevelCharacter(scene.querySelector(".evolution-to"), nextLevel);
+  scene.querySelector("figcaption").textContent = `Lv.${previousLevel} → Lv.${nextLevel}`;
+  document.querySelector("#dialog-content").prepend(scene);
+  // Start the transformation only after both sprites are ready. The level is already settled and saved independently.
+  Promise.all([...scene.querySelectorAll("img")].map(image => image.decode ? image.decode().catch(() => {}) : Promise.resolve())).then(() => {
+    if (scene.isConnected && dialog.open) scene.classList.add("is-playing");
+  });
 }

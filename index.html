@@ -7,8 +7,8 @@
   <title>BioChem Rush</title>
   <link rel="icon" href="assets/yeast.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261202-character-sync">
-  <link rel="stylesheet" href="quiz.css?v=20261009-pixel-quiz">
-  <link rel="stylesheet" href="challenge.css?v=3">
+  <link rel="stylesheet" href="quiz.css?v=20261202-evolution">
+  <link rel="stylesheet" href="challenge.css?v=20261202-evolution">
   <link rel="stylesheet" href="wrongbook.css?v=20261202-character-sync">
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
   <link rel="stylesheet" href="story.css?v=20261013-intro">
@@ -156,8 +156,12 @@
     </div>
   </section>
   <section class="quiz-page" id="study-page" aria-label="答题页面" hidden>
-    <aside class="quiz-sidebar" aria-label="酵母与答题记录">
-      <div class="quiz-portrait"><img src="assets/yeast.svg" alt="我的酵母" width="240" height="290"></div>
+    <aside class="quiz-sidebar" aria-label="角色与答题记录">
+      <div class="quiz-portrait">
+        <div class="level-character" id="quiz-character" data-level-character role="img" aria-label="Lv.1 角色">
+          <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
+        </div>
+      </div>
       <div class="quiz-counter outlined" aria-label="当天答对题数"><span class="quiz-counter-icon" aria-hidden="true"><img src="assets/icons/check-pixel.svg" alt="" width="28" height="28"></span><strong id="correct-count">0</strong></div>
       <div class="quiz-counter outlined" aria-label="当天答错题数"><span class="quiz-counter-icon" aria-hidden="true"><img src="assets/icons/cross-pixel.svg" alt="" width="28" height="28"></span><strong id="incorrect-count">0</strong></div>
       <p class="quiz-day">DAY <strong id="study-day">07</strong></p>
@@ -165,7 +169,11 @@
         <div class="challenge-growth-track" role="meter" aria-label="试炼正确率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="challenge-growth-fill" id="challenge-growth-fill"></div><span class="challenge-growth-tick" aria-hidden="true"><span>75%</span></span></div>
         <output class="challenge-percentage" id="challenge-percentage">0%</output>
       </div>
-      <div class="challenge-offspring quiz-portrait" hidden><img src="assets/yeast.svg" alt="试炼中的第二只酵母" width="240" height="290"></div>
+      <div class="challenge-offspring quiz-portrait" aria-label="试炼中的第二只角色" hidden>
+        <div class="level-character" id="challenge-character" data-level-character role="img" aria-label="Lv.1 角色">
+          <img class="character-frames" src="assets/characters/Lv1.png" alt="" aria-hidden="true" width="384" height="96" draggable="false">
+        </div>
+      </div>
     </aside>
     <div class="challenge-status outlined" id="challenge-status" aria-live="polite" hidden></div>
     <header class="quiz-progress-area" aria-label="今日模块">
@@ -213,6 +221,16 @@
     </div>
   </section>
   <p class="book-storage-note" id="book-storage-note" role="status" hidden>浏览器存储暂不可用，本次新增的错题仅保留在当前页面。</p>
+  <template id="level-evolution-template">
+    <figure class="level-evolution">
+      <div class="evolution-stage" aria-hidden="true">
+        <div class="evolution-aura"></div>
+        <div class="level-character evolution-from"><img class="character-frames" alt="" width="384" height="96" draggable="false"></div>
+        <div class="level-character evolution-to"><img class="character-frames" alt="" width="384" height="96" draggable="false"></div>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+  </template>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="close-button" aria-label="关闭">×</button></form><p class="eyebrow" id="dialog-kicker"></p><h1 id="dialog-title"></h1><div id="dialog-content"></div><button id="dialog-done">返回主页</button></dialog>
   <script src="data/balance-v1.js?v=20261009-balance11" defer></script>
   <script src="data/questions/all.js?v=1" defer></script>
@@ -221,9 +239,9 @@
   <script src="wrongbook-data.js?v=20261008-merged-module" defer></script>
   <script src="quiz-engine.js?v=20261001-counts" defer></script>
   <script src="challenge-engine.js?v=20261009-vitamin" defer></script>
-  <script src="app.js?v=20261202-character-sync" defer></script>
+  <script src="app.js?v=20261202-evolution" defer></script>
   <script src="quiz-page.js?v=20261009-pixel-quiz" defer></script>
-  <script src="challenge-page.js?v=20261008-14-rounds" defer></script>
+  <script src="challenge-page.js?v=20261202-evolution" defer></script>
   <script src="wrongbook-page.js?v=20261202-character-sync" defer></script>
   <script src="story.js?v=20261013-intro" defer></script>
   <script src="start-page.js?v=20261024-campaign-home" defer></script>
