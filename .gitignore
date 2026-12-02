@@ -1,2 +1,7 @@
 /dev/*-preview.html
 __pycache__/
+/public/
+/runtime/
+/backups/
+/.env
+/node_modules/

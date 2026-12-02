@@ -52,6 +52,7 @@ try {
 } catch { wrongbookSaved = false; }
 
 function saveWrongbook() {
+  if (window.BioChemSave) { window.BioChemSave.changed(); return; }
   try { localStorage.setItem(wrongbookKey, JSON.stringify(wrongbook)); }
   catch { wrongbookSaved = false; }
 }
@@ -126,6 +127,7 @@ function renderQuestion() {
     input.type = question.type === "single" ? "radio" : "checkbox";
     input.name = "answer";
     input.value = index;
+    input.checked = session.selected.includes(index);
     const circle = document.createElement("span");
     circle.className = "option-circle";
     const letter = String.fromCharCode(65 + index);
@@ -149,12 +151,33 @@ function renderQuestion() {
   document.querySelector("#quiz-feedback").textContent = "";
   document.querySelector("#quiz-feedback").hidden = true;
   document.querySelector("#quiz-feedback").className = "quiz-feedback";
-  document.querySelector("#submit-answer").disabled = true;
-  document.querySelector("#next-question").disabled = true;
+  document.querySelector("#submit-answer").disabled = session.submitted || !session.selected.length;
+  document.querySelector("#next-question").disabled = !session.submitted;
   document.querySelector("#next-question").textContent = session.index === session.questions.length - 1 ? (session.mode === "challenge" ? "完成试炼" : "完成日程") : "下一题";
   renderProgress();
   if (session.mode === "challenge") renderChallengeRate();
+  if (session.submitted) paintSubmittedQuestion();
   document.querySelector("#study-title").focus({ preventScroll: true });
+}
+
+function paintSubmittedQuestion() {
+  const session = state.quiz;
+  const question = session.questions[session.index];
+  const result = session.results[session.index];
+  document.querySelectorAll(".quiz-option").forEach((option, index) => {
+    option.querySelector("input").disabled = true;
+    option.querySelector("input").checked = session.selected.includes(index);
+    const right = question.answers.includes(index);
+    const wrong = session.selected.includes(index) && !right;
+    option.classList.toggle("correct", right);
+    option.classList.toggle("incorrect", wrong);
+    option.querySelector(".option-marker").textContent = right ? "✓ 正确答案" : wrong ? "× 选择有误" : "";
+  });
+  const feedback = document.querySelector("#quiz-feedback");
+  feedback.hidden = false;
+  const answer = question.answers.map(index => String.fromCharCode(65 + index)).join("、");
+  feedback.textContent = result.correct ? "回答正确！" : `回答错误 · 正确答案：${answer} · 已加入错题本`;
+  feedback.className = `quiz-feedback ${result.correct ? "feedback-correct" : "feedback-incorrect"}`;
 }
 
 function submitQuestion() {

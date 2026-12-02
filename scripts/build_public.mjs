@@ -1,0 +1,11 @@
+import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = path.join(root, 'public');
+await rm(output, { recursive: true, force: true });
+await mkdir(path.join(output, 'data/questions'), { recursive: true });
+for (const name of await readdir(root)) if (name === 'index.html' || /\.(js|css)$/.test(name)) await cp(path.join(root, name), path.join(output, name));
+await cp(path.join(root, 'assets'), path.join(output, 'assets'), { recursive: true });
+for (const name of ['balance-v1.js','free-questions.js','questions/all.js']) await cp(path.join(root,'data',name), path.join(output,'data',name));
+console.log('Public game built. Server source, database, drafts, and development fixtures are excluded.');

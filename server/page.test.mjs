@@ -1,0 +1,126 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import { mkdtemp, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { createApplication } from './app.mjs';
+
+const waitFor=async(check,label)=>{
+  const deadline=Date.now()+12000;
+  while(Date.now()<deadline){if(check())return;await new Promise(r=>setTimeout(r,30));}
+  throw new Error(`Timed out: ${label}`);
+};
+test('page restores submitted questions and favorites after clearing browser data',async()=>{
+  const folder=await mkdtemp(path.join(tmpdir(),'biochem-page-'));
+  const app=createApplication({database:path.join(folder,'db.sqlite'),staticDirectory:path.resolve('public'),origin:'http://localhost:4180'});
+  await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
+  const base=`http://127.0.0.1:${app.server.address().port}`;
+  const clients=[];
+  const errors=[];
+  async function browser(){
+    let cookie='';
+    const clientFetch=async(route,options={})=>{
+      const res=await fetch(new URL(route,base),{...options,headers:{...options.headers,Origin:'http://localhost:4180',...(cookie?{Cookie:cookie}:{})}});
+      if(res.headers.get('set-cookie'))cookie=res.headers.get('set-cookie').split(';')[0];
+      return res;
+    };
+    const virtualConsole=new VirtualConsole();
+    virtualConsole.on('jsdomError',error=>{if(!String(error).includes('Could not parse CSS'))errors.push(error.message);});
+    const dom=await JSDOM.fromURL(base,{resources:'usable',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole,beforeParse(w){
+      w.fetch=clientFetch;w.AbortSignal=globalThis.AbortSignal;w.TextEncoder=globalThis.TextEncoder;
+      w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};
+      w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+      w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+      w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'));};
+      w.localStorage.setItem('biochem-rush-opening-seen-v1','1');
+    }});
+    clients.push(dom);
+    const w=dom.window,$=id=>w.document.getElementById(id);
+    await waitFor(()=>w.BioChemSave&&$('account-open')&&!$('account-open').disabled,'page ready');
+    const authenticate=async(register,username,password)=>{
+      $('account-open').click();
+      $(register?'account-register-tab':'account-login-tab').click();
+      $('account-username').value=username;$('account-password').value=password;$('account-confirm').value=password;
+      $('account-form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+      await waitFor(()=>$('account-name').textContent===username&&!$('account-dialog').open,'authentication');
+      await waitFor(()=>$('cloud-status').textContent.includes('云端'),'cloud ready');
+    };
+    const saved=async()=>await(await clientFetch('/api/save')).json();
+    const synced=async()=>await waitFor(()=>$('cloud-status').textContent.startsWith('已同步到云端'),'sync');
+    return {w,$,authenticate,saved,synced,fetch:clientFetch};
+  }
+  try{
+    const a=await browser();
+    a.$('start-game').click();
+    a.w.document.querySelector('.module[data-code="1A"]').click();
+    a.w.document.querySelector('.module[data-code="1C"]').click();
+    a.w.document.querySelector('.module[data-code="1D"]').click();
+    a.$('group-2').click();a.w.document.querySelector('.module[data-code="2A"]').click();
+    assert.equal(a.$('start-schedule').disabled,false);
+    a.$('start-schedule').click();
+    a.w.document.querySelector('#quiz-options input').click();
+    a.$('submit-answer').click();
+    assert.equal(a.$('next-question').disabled,false);
+    const prompt=a.$('study-title').textContent;
+    await a.authenticate(true,'ui-user-a','long-password-for-ui-a');
+    await a.synced();
+    const firstSave=await a.saved();
+    assert.equal(firstSave.data.campaign.quiz.submitted,true);
+    const resources=firstSave.data.campaign.resources;
+    a.w.close();
+
+    // A new DOM has no cookie and no progress storage: equivalent to clearing the browser.
+    const restored=await browser();
+    await restored.authenticate(false,'ui-user-a','long-password-for-ui-a');
+    restored.$('start-game').click();
+    assert.equal(restored.$('study-title').textContent,prompt);
+    assert.equal(restored.$('submit-answer').disabled,true);
+    assert.equal(restored.$('next-question').disabled,false);
+    assert.deepEqual((await restored.saved()).data.campaign.resources,resources,'restoring cannot charge entry cost or grant rewards twice');
+    restored.$('next-question').click();
+    assert.equal(restored.$('quiz-question-count').textContent.startsWith('2 /'),true);
+    await restored.synced();
+
+    const other=await browser();
+    await other.authenticate(true,'ui-user-b','long-password-for-ui-b');
+    await other.synced();
+    assert.equal((await other.saved()).data.campaign.quiz,null,'accounts must not inherit another account progress');
+    other.w.close();
+
+    // Exercise a separate free-mode session and its restored submitted state.
+    restored.w.document.querySelector('.game').hidden=true;
+    restored.$('study-page').hidden=true;restored.$('start-page').hidden=false;
+    restored.$('free-mode').click();
+    restored.w.document.querySelector('#free-chapter-grid button').click();
+    restored.$('free-star').click();
+    const inputs=[...restored.w.document.querySelectorAll('#free-question-card input')];
+    if(inputs[0].type==='text')for(const input of inputs){input.value='test answer';input.dispatchEvent(new restored.w.Event('input',{bubbles:true}));}
+    else inputs[0].click();
+    restored.$('free-submit').click();
+    assert.equal(restored.$('free-next').disabled,false);
+    const freePrompt=restored.$('free-question-prompt').textContent;
+    await restored.synced();
+    const freeSave=await restored.saved();
+    assert.equal(freeSave.data.free.favorites.length,1);
+    assert.equal(freeSave.data.free.session.submitted,true);
+    restored.w.close();
+    const cold=await browser();
+    await cold.authenticate(false,'ui-user-a','long-password-for-ui-a');
+    cold.$('free-mode').click();
+    assert.equal(cold.$('free-question-prompt').textContent,freePrompt);
+    assert.equal(cold.$('free-next').disabled,false);
+    assert.equal(cold.$('free-submit').disabled,true);
+    assert.equal(cold.$('free-star').getAttribute('aria-pressed'),'true');
+    const remote=await cold.saved();
+    const newer=await cold.fetch('/api/save',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:remote.userId,revision:remote.revision,data:remote.data})});
+    assert.equal(newer.status,200);
+    cold.$('free-star').click();
+    await waitFor(()=>cold.$('save-conflict-dialog').open,'conflict UI');
+    cold.$('use-cloud-save').click();
+    await waitFor(()=>!cold.$('save-conflict-dialog').open,'conflict resolved');
+    cold.$('free-mode').click();
+    assert.equal(cold.$('free-star').getAttribute('aria-pressed'),'true','explicit cloud choice restores its favorites');
+    assert.deepEqual(errors,[],'scripts must run without runtime errors');
+  }finally{for(const c of clients)c.window.close();await app.close();await rm(folder,{recursive:true,force:true});}
+});

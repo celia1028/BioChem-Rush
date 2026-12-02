@@ -6,6 +6,13 @@ const pageCaption = document.querySelector(".page-caption");
 function enterCampaign({ focus = true } = {}) {
   startPage.hidden = true;
   document.querySelector(".game").hidden = false;
+  if (state.quiz && !state.quiz.finished) {
+    document.querySelector(".game").hidden = true;
+    document.querySelector("#study-page").hidden = false;
+    setQuizMode(state.quiz.mode);
+    document.querySelector("#study-day").textContent = String(state.quiz.day).padStart(2, "0");
+    renderQuestion();
+  }
   if (pageCaption) pageCaption.hidden = false;
   if (focus) document.querySelector("#group-1").focus({ preventScroll: true });
   window.scrollTo({ top: 0 });

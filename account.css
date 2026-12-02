@@ -1,0 +1,20 @@
+.account-bar { width: min(1280px,100%); display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px; padding:10px 14px; color:#dcf0e7; background:#0d252c; border:1px solid #37606a; font-size:14px; }
+.account-bar button,.account-dialog button { min-height:40px; padding:8px 16px; border:2px solid #9fc2b7; border-radius:0; color:#f1f5df; background:#173e46; font:inherit; cursor:pointer; }
+.account-bar button:hover,.account-dialog button:hover { background:#285761; }
+.account-bar button:disabled,.account-dialog button:disabled { opacity:.6; cursor:wait; }
+#cloud-status { margin-right:auto; }
+.account-dialog { width:min(500px,calc(100% - 28px)); max-height:85svh; overflow-y:auto; padding:26px; border:3px solid #9fc2b7; border-radius:0; background:#0d252c; color:#f1f5df; box-shadow:8px 8px 0 #020b0e; }
+.account-dialog::backdrop { background:#020b0ed9; }
+.account-dialog h2 { font-size:24px; margin:0 38px 18px 0; }
+.account-dialog p { line-height:1.7; font-size:16px; }
+.account-dialog label { display:block; margin:16px 0; font-size:16px; }
+.account-dialog input { display:block; width:100%; margin-top:8px; padding:12px; min-height:46px; border:2px solid #87aca1; border-radius:0; background:#f0f1e4; color:#112b30; font:inherit; }
+.account-dialog small { display:block; margin-top:6px; line-height:1.6; font-size:14px; color:#bed4cd; }
+.account-dialog .account-close { position:absolute; right:14px; top:14px; min-width:40px; padding:4px; }
+.account-dialog .account-tabs { display:flex; gap:12px; margin:12px 0 20px; }
+.account-tabs [aria-pressed="true"] { background:#b4d7a0; color:#102b31; }
+.account-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.account-error { min-height:24px; color:#ffd7b0; }
+.account-note { color:#bed4cd; }
+.account-dialog button:focus-visible,.account-dialog input:focus-visible,.account-bar button:focus-visible { outline:3px solid #d9f79d; outline-offset:3px; }
+@media(max-width:600px) { .account-bar { gap:8px; padding:8px; } #cloud-status { flex-basis:100%; } .account-dialog { padding:22px 18px; } }

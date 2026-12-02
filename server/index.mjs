@@ -1,0 +1,10 @@
+import { createApplication } from './app.mjs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const port = Number(process.env.PORT || 4180);
+const production = process.env.NODE_ENV === 'production';
+if (production && !process.env.APP_ORIGIN) throw new Error('Set APP_ORIGIN before production deployment');
+const app = createApplication({ database: process.env.DATABASE_PATH || path.join(root, 'runtime/biochem.sqlite'), staticDirectory: path.join(root, 'public'), origin: process.env.APP_ORIGIN || `http://127.0.0.1:${port}`, production });
+app.server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`BioChem Rush: http://127.0.0.1:${port}`));
+for (const signal of ['SIGINT','SIGTERM']) process.on(signal, async () => { await app.close(); process.exit(0); });

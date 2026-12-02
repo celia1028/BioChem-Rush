@@ -13,8 +13,41 @@
   <link rel="stylesheet" href="start.css?v=20261009-pixel-start">
   <link rel="stylesheet" href="story.css?v=20261013-intro">
   <link rel="stylesheet" href="free.css?v=1">
+  <link rel="stylesheet" href="account.css?v=1">
 </head>
 <body>
+  <aside class="account-bar" aria-label="账号与存档">
+    <span id="cloud-status" role="status">正在读取存档…</span>
+    <span id="account-name">游客</span>
+    <button id="account-open" type="button">账号与存档</button>
+  </aside>
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <button class="account-close" type="button" aria-label="关闭账号窗口">×</button>
+    <h2 id="account-title">账号与存档</h2>
+    <div id="account-signed-out">
+      <p>登录后自动保存进度，换设备或清除浏览器数据后，登录同一账号即可恢复。</p>
+      <div class="account-tabs" aria-label="登录或注册"><button id="account-login-tab" type="button" aria-pressed="true">登录</button><button id="account-register-tab" type="button" aria-pressed="false">注册</button></div>
+      <form id="account-form">
+        <label>用户名<input id="account-username" name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+"><small>3–24 位字母、数字、下划线或短横线，不区分大小写。</small></label>
+        <label>密码<input id="account-password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128"><small>至少 10 位。请保存好用户名和密码，当前版本暂不支持密码找回。</small></label>
+        <label id="account-confirm-label" hidden>再次输入密码<input id="account-confirm" type="password" autocomplete="new-password" minlength="10" maxlength="128"></label>
+        <p id="account-register-note" class="account-note" hidden>注册时会把当前游客进度保存到新账号。</p>
+        <button id="account-submit" type="submit">登录并读取存档</button>
+      </form>
+    </div>
+    <div id="account-signed-in" hidden>
+      <p id="account-description"></p>
+      <p>闯关进度、资源、错题本和自由模式收藏会自动同步。</p>
+      <div class="account-actions"><button id="account-sync" type="button">立即同步</button><button id="account-logout" type="button">退出登录</button></div>
+    </div>
+    <p class="account-error" id="account-error" role="status"></p>
+  </dialog>
+  <dialog class="account-dialog" id="save-conflict-dialog" aria-labelledby="save-conflict-title">
+    <h2 id="save-conflict-title">发现两份进度</h2>
+    <p id="save-conflict-copy">这台设备和云端都有尚未合并的进度，请选择要保留的一份。选择前两份记录都会保留。</p>
+    <div class="account-actions"><button id="use-cloud-save" type="button">使用云端进度</button><button id="use-local-save" type="button">保留本机进度并上传</button><button id="defer-conflict" type="button">稍后处理</button></div>
+    <p class="account-error" id="save-conflict-error" role="status"></p>
+  </dialog>
   <section class="start-page" id="start-page" aria-label="BioChem Rush 开始界面">
     <h1 class="start-title">BioChem Rush</h1>
     <button class="start-action" id="start-game" type="button">闯关模式</button>
@@ -191,5 +224,7 @@
   <script src="start-page.js?v=20261024-campaign-home" defer></script>
   <script src="free-engine.js?v=1" defer></script>
   <script src="free-mode.js?v=2" defer></script>
+  <script src="progress-codec.js?v=1" defer></script>
+  <script src="cloud-save.js?v=1" defer></script>
 </body>
 </html>

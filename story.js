@@ -76,13 +76,16 @@
   const previousInert = new Map();
 
   function shouldPlay() {
-    if (window.BIOCHEM_PREVIEW || completed) return false;
+    if (window.BIOCHEM_PREVIEW) return false;
+    if (window.BioChemSave) return !window.BioChemSave.hasSeenStory();
+    if (completed) return false;
     try { return localStorage.getItem(seenKey) !== "1"; }
     catch { return true; }
   }
 
   function markSeen() {
     completed = true;
+    if (window.BioChemSave) { window.BioChemSave.markStorySeen(); return; }
     try { localStorage.setItem(seenKey, "1"); }
     catch { /* The opening still works when storage is unavailable. */ }
   }

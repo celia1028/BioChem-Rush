@@ -1,0 +1,18 @@
+{
+  "name": "biochem-rush",
+  "private": true,
+  "version": "0.2.0",
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "build": "node scripts/build_public.mjs",
+    "start": "node server/index.mjs",
+    "test:server": "node --test server/server.test.mjs",
+    "test:page": "node scripts/build_public.mjs && node --test server/page.test.mjs",
+    "backup": "node server/backup.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

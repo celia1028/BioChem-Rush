@@ -32,6 +32,7 @@
   let correct = 0;
   let incorrect = 0;
   let submitted = false;
+  let pendingResponse = null;
   let libraryKind = "favorites";
 
   const byId = id => document.getElementById(id);
@@ -42,6 +43,7 @@
     return node;
   }
   function save(key, value) {
+    if (window.BioChemSave) { window.BioChemSave.changed(); return; }
     try { localStorage.setItem(key, JSON.stringify(value)); }
     catch (_) { storageAvailable = false; }
     byId("free-storage-note").hidden = storageAvailable;
@@ -57,6 +59,8 @@
     byId("free-wrong-count").textContent = countText(wrongbook.size);
   }
   function showSelect() {
+    deck = null;
+    pendingResponse = null;
     updateCounts();
     byId("free-storage-note").hidden = storageAvailable;
     showPage(byId("free-select-page"));
@@ -91,6 +95,7 @@
     return ids.map(id => questionById.get(id)).filter(Boolean);
   }
   function startDeck(source) {
+    pendingResponse = null;
     const questions = questionsFor(source);
     if (!questions.length) return;
     deck = { source, questions: engine.shuffle(questions) };
@@ -294,9 +299,63 @@
     byId("free-library-title").focus({ preventScroll: true });
   }
 
+  function resumeDeck() {
+    if (!deck || position >= deck.questions.length) { showSelect(); return; }
+    const values = pendingResponse || [];
+    const wasSubmitted = submitted;
+    byId("free-quiz-title").textContent = deck.source.title;
+    byId("free-question-card").hidden = false;
+    byId("free-finish-card").hidden = true;
+    showPage(byId("free-quiz-page"));
+    renderQuestion();
+    const question = currentQuestion();
+    if (question.type === "fill") [...byId("free-question-prompt").querySelectorAll("input")].forEach((input,i) => { input.value = values[i] || ""; });
+    else [...byId("free-answer-area").querySelectorAll("input")].forEach(input => { input.checked = values.includes(Number(input.value)); });
+    pendingResponse = null;
+    submitted = wasSubmitted;
+    updateSubmit();
+    if (wasSubmitted) {
+      const right = engine.grade(question, values);
+      markAnswer(question, values);
+      byId("free-result-title").textContent = right ? "回答正确" : "回答错误";
+      byId("free-result-title").className = right ? "is-correct" : "is-incorrect";
+      byId("free-answer-summary").textContent = `正确答案：${engine.answerText(question)}`;
+      byId("free-explanation").textContent = `解析：${question.explanation}`;
+      byId("free-analysis").hidden = false;
+      byId("free-submit").disabled = true;
+      byId("free-next").disabled = false;
+      byId("free-progress-fill").style.width = `${(position + 1) / deck.questions.length * 100}%`;
+    }
+  }
+  window.BioChemFreeProgress = {
+    snapshot() {
+      return { favorites: [...favorites], wrongbook: [...wrongbook.values()], session: deck && position < deck.questions.length ? { source: deck.source, questionIds: deck.questions.map(q => q.id), position, correct, incorrect, submitted, response: pendingResponse || response() } : null };
+    },
+    validate(value) {
+      if (!value || !Array.isArray(value.favorites) || !Array.isArray(value.wrongbook) || value.favorites.length > questionById.size || value.wrongbook.length > questionById.size) throw new Error("无法读取自由模式记录");
+      const saved = value.session;
+      if (saved && (!Array.isArray(saved.questionIds) || saved.questionIds.some(id => !questionById.has(id)) || !Number.isInteger(saved.position) || saved.position < 0 || saved.position >= saved.questionIds.length || !Array.isArray(saved.response) || !Number.isInteger(saved.correct) || !Number.isInteger(saved.incorrect) || saved.correct < 0 || saved.incorrect < 0 || saved.correct + saved.incorrect !== saved.position + (saved.submitted ? 1 : 0) || !saved.source || typeof saved.source.title !== "string")) throw new Error("无法读取自由答题进度");
+    },
+    restore(value) {
+      this.validate(value);
+      favorites.clear();
+      value.favorites.filter(id => questionById.has(id)).forEach(id => favorites.add(id));
+      wrongbook.clear();
+      value.wrongbook.filter(entry => entry && questionById.has(entry.id) && Array.isArray(entry.response)).forEach(entry => wrongbook.set(entry.id, entry));
+      const saved = value.session;
+      deck = saved ? { source: saved.source, questions: saved.questionIds.map(id => questionById.get(id)) } : null;
+      position = saved?.position || 0;
+      correct = saved?.correct || 0;
+      incorrect = saved?.incorrect || 0;
+      submitted = Boolean(saved?.submitted);
+      pendingResponse = saved?.response || [];
+      updateCounts();
+    }
+  };
+
   renderChapters();
   updateCounts();
-  byId("free-mode").addEventListener("click", showSelect);
+  byId("free-mode").addEventListener("click", () => deck ? resumeDeck() : showSelect());
   byId("free-home").addEventListener("click", showHome);
   byId("free-favorites").addEventListener("click", () => showLibrary("favorites"));
   byId("free-wrongbook").addEventListener("click", () => showLibrary("wrong"));
